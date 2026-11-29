@@ -7205,7 +7205,10 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     localStorage.setItem('lc_greet_seen', TODAY);
   } catch(e) {}
   const hidKey = 'lc_greet_hide';
-  const hidden = () => { try { return localStorage.getItem(hidKey) === TODAY; } catch(e) { return false; } };
+  // «до завтра» = до ближайших 5:00 утра (закрыл ночью — утром карточка снова на месте)
+  const dayStart = () => { const d = new Date(); if(d.getHours() < 5) d.setDate(d.getDate() - 1); d.setHours(5, 0, 0, 0); return d.getTime(); };
+  const hidden = () => { try { const v = +localStorage.getItem(hidKey); return !!v && v >= dayStart(); } catch(e) { return false; } };
+  const hide = () => { try { localStorage.setItem(hidKey, String(Date.now())); } catch(e) {} };
 
   function slotOf(h) { return h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 18 ? 'day' : h >= 18 && h < 23 ? 'evening' : 'night'; }
   function holiday(now) {
@@ -7285,7 +7288,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     else if(a === 'dragon') switchTab('pet');
     else if(a === 'prizes') switchTab('shop');
     else if(a === 'pro') switchTab('plans');
-    else if(a === 'later') { try { localStorage.setItem(hidKey, TODAY); } catch(e) {} render(); }
+    else if(a === 'later') { hide(); render(); }
   }
   function render() {
     if(!user) { box.remove(); return; }
@@ -7313,7 +7316,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     const ph = PH[((dn % PH.length) + PH.length) % PH.length];
     const btns = info.btn.map((a, i) => '<button type="button" data-a="' + a + '"' + (i ? ' class="o"' : '') + '>' + pick(TX[a]) + '</button>').join('');
     box.innerHTML = '<button type="button" class="lg-x" aria-label="' + pick(TX.close) + '" title="' + pick(TX.close) + '">✕</button><h2>' + head + '</h2><p class="lg-live">' + info.t + '</p><p class="lg-q">«' + esc(pick(ph)) + '»</p><div class="lg-act">' + btns + '</div>';
-    box.querySelector('.lg-x').onclick = e => { e.stopPropagation(); try { localStorage.setItem(hidKey, TODAY); } catch(x) {} render(); };
+    box.querySelector('.lg-x').onclick = e => { e.stopPropagation(); hide(); render(); };
     box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a, info));
   }
   window.lcGreetRender = render;
