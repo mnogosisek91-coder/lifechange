@@ -8192,7 +8192,7 @@ try{(function(){
   P(/^\. У тебя: (.+)\.$/,function(m){return ". Sizda: "+m[1]+"."},function(m){return ". You have: "+m[1]+"."});
   P(/^Дракон подарил \+(\d+) искр!$/,function(m){return "Ajdaho +"+m[1]+" uchqun hadya qildi!"},function(m){return "The dragon gave +"+m[1]+" sparks!"});
   P(/^(.+) вылупился!$/,function(m){return m[1]+" tuxumdan chiqdi!"},function(m){return m[1]+" has hatched!"});
-  Object.assign(UZ_EXACT,{'Твой баланс:':'Balansingiz:','Выбрано':'Tanlangan','Выбрать':'Tanlash','Звёздное':'Yulduzli','Королевское':'Qirollik','Грозовое':'Momaqaldiroq','Фениксовое':'Feniks','Взрослое':'Katta','Плодоносящее':'Hosilli'});Object.assign(EN_EXACT,{'Твой баланс:':'Your balance:','Выбрано':'Selected','Выбрать':'Select','Звёздное':'Starry','Королевское':'Royal','Грозовое':'Thunder','Фениксовое':'Phoenix','Взрослое':'Mature','Плодоносящее':'Fruiting'});
+  Object.assign(UZ_EXACT,{'Твой баланс:':'Balansingiz:','Выбрано':'Tanlangan','Выбрать':'Tanlash','Звёздное':'Yulduzli','Королевское':'Qirollik','Грозовое':'Momaqaldiroq','Фениксовое':'Feniks','Классическое':'Klassik','Взрослое':'Katta','Плодоносящее':'Hosilli'});Object.assign(EN_EXACT,{'Твой баланс:':'Your balance:','Выбрано':'Selected','Выбрать':'Select','Звёздное':'Starry','Королевское':'Royal','Грозовое':'Thunder','Фениксовое':'Phoenix','Классическое':'Classic','Взрослое':'Mature','Плодоносящее':'Fruiting'});
   P(/^(.+) · (Яйцо|Яйцо с трещинами|Малыш|Подросток|Взрослый|Легендарный)$/,function(m){return m[1]+" · "+UZX[m[2]]},function(m){return m[1]+" · "+ENX[m[2]]});
   P(/^(\d[\d\s]*) самоцветов$/,function(m){return m[1]+" marjon"},function(m){return m[1]+" gems"});
   P(/^Самоцветы: (\d+) шт\.$/,function(m){return "Marjonlar: "+m[1]+" dona"},function(m){return "Gems: "+m[1]});
@@ -9246,23 +9246,21 @@ Object.assign(EN_EXACT, {"Изменить цель…": "Change goal…", "🔑
 <script id="lcTreeSkins">
 (function(){
   var T='assets/tree/';
-  var NAMES={base:'Цветущее',sakura:'Сакура',crystal:'Хрустальное',star:'Звёздное',royal:'Королевское',storm:'Грозовое',fire:'Фениксовое'};
+  var NAMES={base:'Классическое',sakura:'Сакура',crystal:'Хрустальное',star:'Звёздное',royal:'Королевское',storm:'Грозовое',fire:'Фениксовое'};
   var PREV={base:T+'tree5-base.320da82c.webp',sakura:T+'tree5.26957225.webp',crystal:T+'tree5-crystal.acc069c3.webp',star:T+'tree5-star.decd7fd3.webp',royal:T+'tree5-royal.fc0b2b7f.webp',storm:T+'tree5-storm.b412ded4.webp',fire:T+'tree5-fire.9f647102.webp'};
   var GEM='<img class="ic" src="assets/pet/ic-gem.3cc672d8.webp" alt="">';
   var D=null, synced=false;
   function $(i){return document.getElementById(i)}
   function pimg(k,n){try{if(typeof treeSkinSrc==='function')return treeSkinSrc(k,n)}catch(e){}return PREV[k]}
-  var CARS=[];
   function car(el){if(!el)return;var tr=el.querySelector('.ts-trk'),dots=el.querySelectorAll('.ts-dots i'),cap=el.querySelectorAll('.ts-cap em');
-    var o={tr:tr,idx:1,hold:0};
+    var o={tr:tr,idx:2};
     function mark(i){o.idx=i;dots.forEach(function(d,k){d.classList.toggle('on',k===i)});cap.forEach(function(c,k){c.classList.toggle('on',k===i)})}
     o.go=function(i){i=(i+3)%3;mark(i);tr.scrollTo({left:tr.clientWidth*i,behavior:'smooth'})};
     tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==o.idx)mark(i)},{passive:true});
-    ['touchstart','mousedown'].forEach(function(e){tr.addEventListener(e,function(){o.hold=Date.now()+8000},{passive:true})});
-    dots.forEach(function(d,k){d.addEventListener('click',function(ev){ev.stopPropagation();o.hold=Date.now()+8000;o.go(k)})});
-    requestAnimationFrame(function(){if(tr.clientWidth)tr.scrollLeft=tr.clientWidth;else mark(0)});
-    CARS.push(o)}
-  setInterval(function(){var now=Date.now();CARS=CARS.filter(function(o){return o.tr.isConnected});if(document.hidden)return;CARS.forEach(function(o){if(o.hold<now&&o.tr.offsetParent)o.go(o.idx+1)})},3200);
+    dots.forEach(function(d,k){d.addEventListener('click',function(ev){ev.stopPropagation();o.go(k)})});
+    requestAnimationFrame(function(){if(tr.clientWidth)tr.scrollLeft=tr.clientWidth*2;else mark(0)});
+    }
+
   function isUser(){try{return typeof user!=='undefined'&&!!user}catch(e){return false}}
   function fmt(n){try{return Number(n).toLocaleString('ru-RU')}catch(e){return String(n)}}
   function toast(m){var t=$('petToast');if(!t){alert(m);return}t.textContent=m;t.classList.add('pt-on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('pt-on')},2400)}
@@ -9282,7 +9280,7 @@ Object.assign(EN_EXACT, {"Изменить цель…": "Change goal…", "🔑
     cat.forEach(function(it){
       if(!NAMES[it.key])return;
       var on=cur===it.key,d=document.createElement('div');d.className='ts-item'+(on?' ts-on':'');
-      d.innerHTML='<div class="ts-pv ts-car"><div class="ts-trk">'+[4,5,6].map(function(n){return '<img src="'+pimg(it.key,n)+'" alt="" loading="lazy">'}).join('')+'</div><div class="ts-cap"><span><em>Взрослое</em><em class="on">Цветущее</em><em>Плодоносящее</em></span><span class="ts-dots"><i></i><i class="on"></i><i></i></span></div></div><b>'+NAMES[it.key]+'</b>';
+      d.innerHTML='<div class="ts-pv ts-car"><div class="ts-trk">'+[4,5,6].map(function(n){return '<img src="'+pimg(it.key,n)+'" alt="" loading="lazy">'}).join('')+'</div><div class="ts-cap"><span><em>Взрослое</em><em>Цветущее</em><em class="on">Плодоносящее</em></span><span class="ts-dots"><i></i><i></i><i class="on"></i></span></div></div><b>'+NAMES[it.key]+'</b>';
       car(d.querySelector('.ts-car'));
       var meta=document.createElement('div');meta.className='ts-meta';
       var b=document.createElement('button');b.type='button';
