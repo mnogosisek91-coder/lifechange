@@ -7408,6 +7408,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     offTxt: { ru: 'Одно напоминание вечером, если забыл сдать отчёт, и весточка, если давно не заходил. Не чаще раза в день.', uz: 'Hisobotni unutsang kechqurun bitta eslatma, uzoq kirmasang xabar. Kuniga bir martadan ko\'p emas.', en: 'One evening reminder if you forget your report, and a nudge if you\'ve been away. Never more than once a day.' },
     on: { ru: 'Включить уведомления', uz: 'Bildirishnomalarni yoqish', en: 'Turn on notifications' },
     off: { ru: 'Выключить', uz: 'O\'chirish', en: 'Turn off' },
+    sub: { ru: 'Чтобы серия не сгорела', uz: 'Seriya yonib ketmasligi uchun', en: 'So your streak never burns out' },
     onShort: { ru: 'Уведомления включены', uz: 'Bildirishnomalar yoqilgan', en: 'Notifications on' },
     isOn: { ru: '✅ Уведомления включены на этом устройстве', uz: '✅ Bu qurilmada bildirishnomalar yoqilgan', en: '✅ Notifications are on for this device' },
     pStreak: { ru: 'Серия под угрозой (вечером, если нет отчёта)', uz: 'Seriya xavf ostida (kechqurun, hisobot bo\'lmasa)', en: 'Streak at risk (evening, if no report yet)' },
@@ -7468,17 +7469,20 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
 
   function html(compact) {
     const s = state(), note = t => '<p class="note" style="margin:6px 0 0;line-height:1.45">' + t + '</p>';
-    let h = compact ? '' : '<h4 style="margin:0 0 6px">' + T('title') + '</h4>';
-    if(s === 'unsup') return h + note(T('unsup'));
-    if(s === 'ios') return h + note(T('ios'));
-    if(s === 'login') return h + note(T('login'));
-    if(s === 'denied') return h + note(T('denied'));
-    if(s === 'off') return h + note(T('offTxt')) + '<button type="button" class="btn btn-gold" data-pa="on" style="width:auto;margin-top:10px">🔔 ' + T('on') + '</button>';
-    const cb = (k, t) => '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:.88rem;cursor:pointer"><input type="checkbox" data-pp="' + k + '"' + (prefs[k] !== false ? ' checked' : '') + ' style="width:18px;height:18px;margin-top:1px;flex:none"> <span>' + t + '</span></label>';
-    const body = cb('streak', T('pStreak')) + cb('away', T('pAway')) + '<button type="button" class="btn btn-outline" data-pa="off" style="width:auto;margin-top:10px;padding:6px 14px">' + T('off') + '</button>';
-    if(compact) return '<p style="margin:2px 0 0;font-size:.9rem">' + T('isOn') + '</p>' + body;
-    // включено: свёрнуто в маленькую строку с колокольчиком, настройки внутри
-    return '<details class="lc-pacc"><summary>🔔 <span>' + T('onShort') + '</span><i>▾</i></summary><div style="padding:2px 2px 4px">' + body + '</div></details>';
+    const cb = (k, t) => '<label class="lp-cb"><input type="checkbox" data-pp="' + k + '"' + (prefs[k] !== false ? ' checked' : '') + '> <span>' + t + '</span></label>';
+    const offBtn = '<button type="button" class="btn btn-outline" data-pa="off" style="width:auto;margin-top:10px;padding:6px 14px">' + T('off') + '</button>';
+    if(compact) {
+      if(s === 'unsup') return note(T('unsup')); if(s === 'ios') return note(T('ios')); if(s === 'login') return note(T('login')); if(s === 'denied') return note(T('denied'));
+      if(s === 'off') return note(T('offTxt')) + '<button type="button" class="lp-gold" data-pa="on" style="margin-top:10px">🔔 ' + T('on') + '</button>';
+      return '<p style="margin:2px 0 0;font-size:.9rem">' + T('isOn') + '</p>' + cb('streak', T('pStreak')) + cb('away', T('pAway')) + offBtn;
+    }
+    if(s === 'on') return '<details class="lc-pacc"><summary><span class="lp-ic sm">🔔</span><span class="lp-on">' + T('onShort') + '</span><i>▾</i></summary><div class="lp-body">' + cb('streak', T('pStreak')) + cb('away', T('pAway')) + offBtn + '</div></details>';
+    const head = '<div class="lp-head"><span class="lp-ic">🔔</span><div><b>' + T('title').replace('🔔 ', '') + '</b><small>' + T('sub') + '</small></div></div>';
+    if(s === 'unsup') return head + note(T('unsup'));
+    if(s === 'ios') return head + note(T('ios'));
+    if(s === 'login') return head + note(T('login'));
+    if(s === 'denied') return head + note(T('denied'));
+    return head + '<p class="lp-txt">' + T('offTxt') + '</p><button type="button" class="lp-gold" data-pa="on">🔔 ' + T('on') + '</button>';
   }
   function bind(root) {
     root.querySelectorAll('[data-pa]').forEach(b => b.onclick = () => b.dataset.pa === 'on' ? enable() : disable());
@@ -7497,7 +7501,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
       box.innerHTML = html(true); bind(box);
     }
   }
-  try { const st = document.createElement('style'); st.textContent = '#lcPushCard.lc-push-on{padding:10px 14px}#lcPushCard .lc-pacc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}#lcPushCard .lc-pacc>summary::-webkit-details-marker{display:none}#lcPushCard .lc-pacc>summary span{flex:1;color:#7ee2a0}#lcPushCard .lc-pacc>summary i{font-style:normal;opacity:.6;transition:transform .2s}#lcPushCard .lc-pacc[open]>summary i{transform:rotate(180deg)}'; document.head.appendChild(st); } catch(e) {}
+  try { const st = document.createElement('style'); st.textContent = '#lcPushCard{border:1px solid rgba(246,220,154,.38)!important;background:radial-gradient(120% 140% at 0% 0%,rgba(124,58,237,.35),rgba(20,22,48,.92) 60%)!important;border-radius:18px!important;padding:16px 16px 14px!important;box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06)}#lcPushCard.lc-push-on{padding:10px 14px!important}#lcPushCard .lp-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}#lcPushCard .lp-head b{display:block;font-size:1.05rem;color:#f6dc9a}#lcPushCard .lp-head small{display:block;color:var(--text-secondary);font-size:.82rem;margin-top:2px}#lcPushCard .lp-ic,#lcPushFold .lp-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;font-size:28px;line-height:1}#lcPushCard .lp-ic .ic{width:46px;height:46px}#lcPushCard .lp-ic.sm{width:30px;height:30px;font-size:20px}#lcPushCard .lp-ic.sm .ic{width:30px;height:30px}#lcPushCard .lp-txt{margin:0 0 12px;color:var(--text-secondary);font-size:.88rem;line-height:1.5}.lp-gold{display:block;width:100%;border:0;border-radius:14px;padding:12px 16px;font-weight:800;font-size:.95rem;font-family:inherit;cursor:pointer;color:#1b1442;background:linear-gradient(135deg,#fbe7a8,#e9b949 50%,#c8902b);box-shadow:0 6px 18px rgba(233,185,73,.35),inset 0 1px 0 rgba(255,255,255,.55);text-shadow:0 1px 0 rgba(255,255,255,.35)}.lp-gold:active{transform:translateY(1px)}.lp-gold .ic{width:20px;height:20px;vertical-align:-4px}.lp-cb{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:.88rem;cursor:pointer}.lp-cb input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:#e9b949}#lcPushCard .lc-pacc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem}#lcPushCard .lc-pacc>summary::-webkit-details-marker{display:none}#lcPushCard .lp-on{flex:1;color:#7ee2a0}#lcPushCard .lp-on::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;margin-left:8px;vertical-align:middle;box-shadow:0 0 8px #34d399}#lcPushCard .lc-pacc>summary i{font-style:normal;color:#f6dc9a;opacity:.8;transition:transform .2s}#lcPushCard .lc-pacc[open]>summary i{transform:rotate(180deg)}#lcPushCard .lp-body{padding:4px 2px 4px 40px}'; document.head.appendChild(st); } catch(e) {}
   function toast(t) { const d = document.createElement('div'); d.setAttribute('data-notr', ''); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:99999;background:rgba(30,27,75,.97);border:1px solid rgba(167,139,250,.6);color:#fff;padding:10px 16px;border-radius:14px;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:90vw;text-align:center'; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
   window.lcPushRender = render;
 
@@ -7513,7 +7517,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     w.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(5,8,20,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px';
     w.innerHTML = '<div style="width:100%;max-width:440px;background:linear-gradient(160deg,#2a2060,#151b3a);border:1px solid rgba(167,139,250,.5);border-radius:20px;padding:20px 18px 16px;color:#fff;box-shadow:0 -10px 40px rgba(0,0,0,.5);margin-bottom:calc(70px + env(safe-area-inset-bottom,0px))">' +
       '<div style="font-size:42px;line-height:1;margin-bottom:8px">🔔</div><h3 style="margin:0 0 6px;font-size:1.15rem">' + T('askH') + '</h3><p style="margin:0 0 14px;opacity:.85;font-size:.92rem;line-height:1.45">' + T('askB') + '</p>' +
-      '<div style="display:flex;gap:8px"><button type="button" class="btn btn-gold" data-k="y" style="flex:1">' + T('askYes') + '</button><button type="button" class="btn btn-outline" data-k="n" style="flex:1">' + T('askNo') + '</button></div></div>';
+      '<div style="display:flex;gap:8px"><button type="button" class="lp-gold" data-k="y" style="flex:1;width:auto">' + T('askYes') + '</button><button type="button" class="btn btn-outline" data-k="n" style="flex:1">' + T('askNo') + '</button></div></div>';
     const close = () => w.remove();
     w.querySelector('[data-k=y]').onclick = async () => { close(); const ok = await enable(); if(ok) toast(T('done')); };
     w.querySelector('[data-k=n]').onclick = () => { let a = {}; try { a = JSON.parse(ls.get('lc_push_ask')) || {}; } catch(e) {} ls.set('lc_push_ask', JSON.stringify({ n: (a.n || 0) + 1, t: Date.now() })); try { track('push_later'); } catch(e) {} close(); };
