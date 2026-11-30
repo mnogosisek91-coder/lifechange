@@ -6945,7 +6945,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     uz: { all: 'Barchasi', health: 'Salomatlik', dev: 'Rivojlanish', work: 'Ish va pul', office: 'Ofis uchun' },
     en: { all: 'All', health: 'Health', dev: 'Growth', work: 'Work & money', office: 'For the office' }
   };
-  const ORDER = ['all', 'health', 'dev', 'work', 'office'];
+  const ORDER = ['all', 'office', 'health', 'dev', 'work'];
   // «Для офиса»: группа «В ресурсе» целиком + подходящие офису челленджи из других групп
   const OFFICE = new Set(['c23_title', 'c14_title', 'c28_title', 'c35_title', 'c36_title', 'c33_title', 'c42_title', 'c38_title', 'c9_title', 'c7_title', 'c32_title', 'c41_title']);
   const ckey = c => { const b = c.querySelector('[onclick*="openChallengeModal("]'); const m = b && (b.getAttribute('onclick') || '').match(/openChallengeModal\('([a-z0-9_]+)'\)/); if(m) return m[1]; const s = c.querySelector('[data-stk]'); return s ? s.getAttribute('data-stk') : null; };
