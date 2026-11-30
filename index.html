@@ -2968,7 +2968,7 @@ function paintLb() {
             else new Notification('LifeChange', { body });
         }
         setInterval(() => {
-            if(!remTime || !('Notification' in window) || Notification.permission !== 'granted') return;
+            if(window.lcPushOn || !remTime || !('Notification' in window) || Notification.permission !== 'granted') return;
             const n = new Date(), hm = pad2(n.getHours()) + ':' + pad2(n.getMinutes());
             if(hm >= remTime && remFired !== TODAY && reportedToday.size < Math.max(1, activeChallenges.size)) { remFired = TODAY; saveState(); showReminder(); }
         }, 30000);
@@ -7361,6 +7361,151 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
   try { navigator.serviceWorker.startMessages(); } catch(e) {}
 })();
 </script>
+
+<script id="lcPush">
+// ===== Пуш-уведомления (Web Push): подписка, настройки, мягкий запрос после первого отчёта =====
+(function() {
+  'use strict';
+  const VAPID = 'BNQyevyqUUQYq0YWV8oDkILHENRG9g0u2CyAWZvM9qjKap88ZT5ihyRK1kL3N_5V7SLF4FUnr7vGJEYjSHejBso';
+  const $ = id => document.getElementById(id);
+  const L = () => { try { return langMode(); } catch(e) { return 'ru'; } };
+  const T = k => (TX[k] || {})[L()] || (TX[k] || {}).ru || k;
+  const TX = {
+    title: { ru: '🔔 Уведомления', uz: '🔔 Bildirishnomalar', en: '🔔 Notifications' },
+    offTxt: { ru: 'Одно напоминание вечером, если забыл сдать отчёт, и весточка, если давно не заходил. Не чаще раза в день.', uz: 'Hisobotni unutsang kechqurun bitta eslatma, uzoq kirmasang xabar. Kuniga bir martadan ko\'p emas.', en: 'One evening reminder if you forget your report, and a nudge if you\'ve been away. Never more than once a day.' },
+    on: { ru: 'Включить уведомления', uz: 'Bildirishnomalarni yoqish', en: 'Turn on notifications' },
+    off: { ru: 'Выключить', uz: 'O\'chirish', en: 'Turn off' },
+    isOn: { ru: '✅ Уведомления включены на этом устройстве', uz: '✅ Bu qurilmada bildirishnomalar yoqilgan', en: '✅ Notifications are on for this device' },
+    pStreak: { ru: 'Серия под угрозой (вечером, если нет отчёта)', uz: 'Seriya xavf ostida (kechqurun, hisobot bo\'lmasa)', en: 'Streak at risk (evening, if no report yet)' },
+    pAway: { ru: 'Давно не заходил (через 2, 5 и 10 дней)', uz: 'Uzoq kirmading (2, 5 va 10 kundan keyin)', en: 'Been away a while (after 2, 5 and 10 days)' },
+    denied: { ru: 'Уведомления запрещены в браузере. Разреши их: значок замка у адреса сайта → «Уведомления» → «Разрешить», затем обнови страницу.', uz: 'Brauzerda bildirishnomalar taqiqlangan. Ruxsat ber: sayt manzili yonidagi qulf belgisi → «Bildirishnomalar» → «Ruxsat berish», so\'ng sahifani yangila.', en: 'Notifications are blocked in your browser. Allow them: lock icon next to the site address → «Notifications» → «Allow», then reload.' },
+    ios: { ru: 'На iPhone уведомления работают, только если добавить LifeChange на экран «Домой»: в Safari нажми «Поделиться» → «На экран „Домой“» и открой приложение оттуда.', uz: 'iPhone\'da bildirishnomalar faqat LifeChange «Bosh ekran»ga qo\'shilsa ishlaydi: Safari\'da «Ulashish» → «Bosh ekranga» va ilovani o\'sha yerdan och.', en: 'On iPhone, notifications only work if you add LifeChange to your Home Screen: in Safari tap «Share» → «Add to Home Screen» and open it from there.' },
+    unsup: { ru: 'Этот браузер не поддерживает уведомления. Попробуй Chrome.', uz: 'Bu brauzer bildirishnomalarni qo\'llab-quvvatlamaydi. Chrome\'ni sinab ko\'r.', en: 'This browser doesn\'t support notifications. Try Chrome.' },
+    login: { ru: 'Войди в аккаунт, чтобы включить уведомления.', uz: 'Bildirishnomalarni yoqish uchun hisobingga kir.', en: 'Log in to turn on notifications.' },
+    err: { ru: 'Не получилось включить. Попробуй ещё раз чуть позже.', uz: 'Yoqib bo\'lmadi. Birozdan keyin qayta urinib ko\'r.', en: 'Couldn\'t turn on. Please try again a bit later.' },
+    askH: { ru: 'Не дать серии сгореть? 🔥', uz: 'Seriyang yonib ketmasinmi? 🔥', en: 'Keep your streak alive? 🔥' },
+    askB: { ru: 'Пришлём одно напоминание вечером, если забудешь сдать отчёт. Не чаще раза в день, без спама.', uz: 'Hisobotni unutsang, kechqurun bitta eslatma yuboramiz. Kuniga bir martadan ko\'p emas, spamsiz.', en: 'We\'ll send one evening reminder if you forget your report. Once a day at most, no spam.' },
+    askYes: { ru: '🔔 Включить', uz: '🔔 Yoqish', en: '🔔 Turn on' },
+    askNo: { ru: 'Не сейчас', uz: 'Hozir emas', en: 'Not now' },
+    done: { ru: 'Готово! Напомним, если что 🔔', uz: 'Tayyor! Kerak bo\'lsa eslatamiz 🔔', en: 'Done! We\'ll remind you if needed 🔔' }
+  };
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+  const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:';
+  const logged = () => { try { return !!user; } catch(e) { return false; } };
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch(e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} } };
+  let prefs = (() => { try { return JSON.parse(ls.get('lc_push_prefs')) || { streak: true, away: true }; } catch(e) { return { streak: true, away: true }; } })();
+  let subOn = false, busy = false;
+
+  function b64u(s) { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); const a = new Uint8Array(b.length); for(let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  async function reg() { return await navigator.serviceWorker.ready; }
+  async function curSub() { try { return await (await reg()).pushManager.getSubscription(); } catch(e) { return null; } }
+  async function save(sub, withPrefs) {
+    const j = sub.toJSON();
+    const r = await rpc('push_save', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_lang: L(), p_prefs: withPrefs ? prefs : null });
+    if(r && r.prefs) { prefs = r.prefs; ls.set('lc_push_prefs', JSON.stringify(prefs)); }
+    ls.set('lc_push_touch', TODAY); ls.set('lc_push_lang', L());
+  }
+  function state() {
+    if(!supported()) return isIOS && !standalone() ? 'ios' : 'unsup';
+    if(isIOS && !standalone()) return 'ios';
+    if(!logged()) return 'login';
+    if(Notification.permission === 'denied') return 'denied';
+    return subOn && Notification.permission === 'granted' ? 'on' : 'off';
+  }
+  async function enable() {
+    if(busy) return false; busy = true;
+    try {
+      const p = await Notification.requestPermission();
+      if(p !== 'granted') { busy = false; render(); return false; }
+      const r = await reg();
+      const sub = (await r.pushManager.getSubscription()) || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) });
+      await save(sub, true);
+      subOn = true; window.lcPushOn = true; try { track('push_on'); } catch(e) {}
+      busy = false; render(); return true;
+    } catch(e) { busy = false; render(); toast(T('err')); return false; }
+  }
+  async function disable() {
+    if(busy) return; busy = true;
+    try { const sub = await curSub(); if(sub) { const ep = sub.endpoint; await sub.unsubscribe().catch(() => {}); await rpc('push_del', { p_endpoint: ep }).catch(() => {}); } } catch(e) {}
+    subOn = false; window.lcPushOn = false; busy = false; try { track('push_off'); } catch(e) {} render();
+  }
+  async function setPref(k, v) { prefs[k] = v; ls.set('lc_push_prefs', JSON.stringify(prefs)); const sub = await curSub(); if(sub) { try { await save(sub, true); } catch(e) {} } }
+
+  function html(compact) {
+    const s = state(), note = t => '<p class="note" style="margin:6px 0 0;line-height:1.45">' + t + '</p>';
+    let h = compact ? '' : '<h4 style="margin:0 0 6px">' + T('title') + '</h4>';
+    if(s === 'unsup') return h + note(T('unsup'));
+    if(s === 'ios') return h + note(T('ios'));
+    if(s === 'login') return h + note(T('login'));
+    if(s === 'denied') return h + note(T('denied'));
+    if(s === 'off') return h + note(T('offTxt')) + '<button type="button" class="btn btn-gold" data-pa="on" style="width:auto;margin-top:10px">🔔 ' + T('on') + '</button>';
+    const cb = (k, t) => '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:.88rem;cursor:pointer"><input type="checkbox" data-pp="' + k + '"' + (prefs[k] !== false ? ' checked' : '') + ' style="width:18px;height:18px;margin-top:1px;flex:none"> <span>' + t + '</span></label>';
+    return h + '<p style="margin:2px 0 0;font-size:.9rem">' + T('isOn') + '</p>' + cb('streak', T('pStreak')) + cb('away', T('pAway')) + '<button type="button" class="btn btn-outline" data-pa="off" style="width:auto;margin-top:10px;padding:6px 14px">' + T('off') + '</button>';
+  }
+  function bind(root) {
+    root.querySelectorAll('[data-pa]').forEach(b => b.onclick = () => b.dataset.pa === 'on' ? enable() : disable());
+    root.querySelectorAll('[data-pp]').forEach(c => c.onchange = () => setPref(c.dataset.pp, c.checked));
+  }
+  function render() {
+    let card = $('lcPushCard');
+    const anchor = $('streakCard');
+    if(!card && anchor) { card = document.createElement('div'); card.className = 'pcard'; card.id = 'lcPushCard'; card.setAttribute('data-notr', ''); anchor.insertAdjacentElement('afterend', card); }
+    if(card) { card.innerHTML = html(false); bind(card); }
+    // вместо старого «напоминания в браузере» в окне челленджа
+    const fold = document.querySelector('.rem-fold');
+    if(fold) {
+      let box = $('lcPushFold');
+      if(!box) { box = document.createElement('div'); box.id = 'lcPushFold'; box.setAttribute('data-notr', ''); box.style.marginTop = '10px'; const sm = fold.querySelector('summary'); fold.innerHTML = ''; if(sm) { sm.textContent = '🔔 ' + T('title').replace('🔔 ', ''); fold.appendChild(sm); } fold.appendChild(box); }
+      box.innerHTML = html(true); bind(box);
+    }
+  }
+  function toast(t) { const d = document.createElement('div'); d.setAttribute('data-notr', ''); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:99999;background:rgba(30,27,75,.97);border:1px solid rgba(167,139,250,.6);color:#fff;padding:10px 16px;border-radius:14px;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:90vw;text-align:center'; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+  window.lcPushRender = render;
+
+  // мягкий запрос после сданного отчёта (не раньше, чем человеку понравилось)
+  function askAllowed() {
+    if(state() !== 'off' || Notification.permission !== 'default') return false;
+    let a = {}; try { a = JSON.parse(ls.get('lc_push_ask')) || {}; } catch(e) {}
+    return (a.n || 0) < 3 && Date.now() - (a.t || 0) > 3 * 864e5;
+  }
+  function ask() {
+    if(!askAllowed() || $('lcPushAsk')) return;
+    const w = document.createElement('div'); w.id = 'lcPushAsk'; w.setAttribute('data-notr', '');
+    w.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(5,8,20,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px';
+    w.innerHTML = '<div style="width:100%;max-width:440px;background:linear-gradient(160deg,#2a2060,#151b3a);border:1px solid rgba(167,139,250,.5);border-radius:20px;padding:20px 18px 16px;color:#fff;box-shadow:0 -10px 40px rgba(0,0,0,.5);margin-bottom:calc(70px + env(safe-area-inset-bottom,0px))">' +
+      '<div style="font-size:42px;line-height:1;margin-bottom:8px">🔔</div><h3 style="margin:0 0 6px;font-size:1.15rem">' + T('askH') + '</h3><p style="margin:0 0 14px;opacity:.85;font-size:.92rem;line-height:1.45">' + T('askB') + '</p>' +
+      '<div style="display:flex;gap:8px"><button type="button" class="btn btn-gold" data-k="y" style="flex:1">' + T('askYes') + '</button><button type="button" class="btn btn-outline" data-k="n" style="flex:1">' + T('askNo') + '</button></div></div>';
+    const close = () => w.remove();
+    w.querySelector('[data-k=y]').onclick = async () => { close(); const ok = await enable(); if(ok) toast(T('done')); };
+    w.querySelector('[data-k=n]').onclick = () => { let a = {}; try { a = JSON.parse(ls.get('lc_push_ask')) || {}; } catch(e) {} ls.set('lc_push_ask', JSON.stringify({ n: (a.n || 0) + 1, t: Date.now() })); try { track('push_later'); } catch(e) {} close(); };
+    w.onclick = e => { if(e.target === w) w.querySelector('[data-k=n]').click(); };
+    document.body.appendChild(w);
+  }
+  window.lcPushAsk = ask;
+
+  // при входе: подписка жива → раз в день обновляем «был на сайте» и язык; разрешение есть, а подписки нет → тихо оформляем заново
+  async function sync() {
+    if(!supported() || !logged() || Notification.permission !== 'granted' || (isIOS && !standalone())) { subOn = false; window.lcPushOn = false; render(); return; }
+    let sub = await curSub();
+    if(!sub && ls.get('lc_push_prefs')) { try { sub = await (await reg()).pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) }); } catch(e) { sub = null; } }
+    subOn = !!sub; window.lcPushOn = subOn;
+    if(sub && (ls.get('lc_push_touch') !== TODAY || ls.get('lc_push_lang') !== L())) { try { await save(sub, false); } catch(e) {} }
+    render();
+  }
+
+  let lastRep = -1, lastUser = null, lastLang = '';
+  setInterval(() => {
+    const u = logged(), n = reportedToday.size, lg = L();
+    if(u !== lastUser || lg !== lastLang) { lastUser = u; lastLang = lg; sync(); }
+    if(lastRep >= 0 && n > lastRep && u) setTimeout(ask, 2500);
+    lastRep = n;
+  }, 1500);
+  { const _tg = toggleLanguage; toggleLanguage = function() { _tg.apply(this, arguments); setTimeout(render, 150); }; }
+  if(supported()) navigator.serviceWorker.ready.then(sync).catch(() => {}); else render();
+})();
+</script>
+
 
 
 

@@ -39,10 +39,10 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(n => { if (n.ok) { const copy = n.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return n; })));
   }
 });
-// Push с сервера (подключается позже): показываем уведомление
+// Push с сервера (Edge Function push-send): показываем уведомление
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title || 'LifeChange', { body: d.body || '', icon: 'icon-192.png', data: { url: d.url || './' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'LifeChange', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'lc', data: { url: d.url || './' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
