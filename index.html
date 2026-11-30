@@ -283,6 +283,8 @@
         .onb-step.done { opacity:0.6; cursor:default; } .onb-step.done .onb-dot { background:#10b981; border-color:#10b981; color:#fff; } .onb-step.done b { text-decoration:line-through; } .onb-step.done .onb-arrow { visibility:hidden; }
         .feature-link { cursor: pointer; transition: transform .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
         .feature-link:hover, .feature-link:active { transform: translateY(-2px); border-color: #818cf8; }
+        .fi-short{display:none}
+        @media (max-width:640px){body.lc-in .features-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:1.4rem}body.lc-in .feature-item{padding:.8rem .15rem .7rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}body.lc-in .feature-item p{display:none}body.lc-in .feature-item h3{display:none}body.lc-in .fi-short{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;color:#818cf8;font-size:clamp(.62rem,3.05vw,.84rem);letter-spacing:-.01em;line-height:1.2;max-width:100%}body.lc-in .fi-ic{width:32px;height:32px;margin:0}}
         .feature-item p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; }
 
         .card-tag { align-self: flex-start; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 1rem; }
@@ -1034,14 +1036,17 @@
                     <div class="features-grid">
                         <div class="feature-item feature-link" role="button" tabindex="0" onclick="switchTab('challenges')" onkeydown="if(event.key==='Enter')switchTab('challenges')">
                             <h3 data-i18n="f1_title">🎯 Трекинг и Дисциплина</h3>
+                            <span class="fi-short"><svg class="ic fi-ic" aria-hidden="true"><use href="#i-target"/></svg><b>Челленджи</b></span>
                             <p data-i18n="f1_desc">Выбирай направления: от похудения и тренировок до отказа от курения и ежедневного чтения.</p>
                         </div>
                         <div class="feature-item feature-link" role="button" tabindex="0" onclick="switchTab('psychology')" onkeydown="if(event.key==='Enter')switchTab('psychology')">
                             <h3 data-i18n="f2_title">🧠 Психологическая помощь</h3>
+                            <span class="fi-short"><svg class="ic fi-ic" aria-hidden="true"><use href="#i-brain"/></svg><b>Психолог</b></span>
                             <p data-i18n="f2_desc">Консультации психолога с высшим профильным образованием: онлайн-сессии или очные встречи в Ташкенте.</p>
                         </div>
                         <div class="feature-item feature-link" role="button" tabindex="0" onclick="switchTab('shop')" onkeydown="if(event.key==='Enter')switchTab('shop')">
                             <h3 data-i18n="f3_title">🎁 Магазин Вознаграждений</h3>
+                            <span class="fi-short"><svg class="ic fi-ic" aria-hidden="true"><use href="#i-gift"/></svg><b>Награды</b></span>
                             <p data-i18n="f3_desc">Обменивайте искры на брендовый мерч, книги, скидки партнёров, мистери-боксы и подарки.</p>
                         </div>
                     </div>
@@ -9289,6 +9294,12 @@ Object.assign(EN_EXACT, {"Изменить цель…": "Change goal…", "🔑
   render();
 })();
 
+</script>
+<script id="lcFeatCompact">
+(function(){function on(){try{return typeof user!=='undefined'&&!!user}catch(e){return false}}
+function t(){document.body.classList.toggle('lc-in',on())}
+try{var _s=syncUI;syncUI=function(){var r=_s.apply(this,arguments);t();return r}}catch(e){}
+t();window.addEventListener('load',t);})();
 </script>
 <script id="lcChatPop">
 (function(){
