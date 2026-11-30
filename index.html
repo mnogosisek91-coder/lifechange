@@ -6485,7 +6485,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     const m = langMode(), vis = [];
     document.querySelectorAll('#grpL .card').forEach(card => {
       const b = card.querySelector('button[onclick^="openChallengeModal"]'); if(!b) return;
-      const mm = /'(l\d+_title)'/.exec(b.getAttribute('onclick') || ''); if(!mm) return; const k = mm[1];
+      const mm = /\x27(l\d+_title)\x27/.exec(b.getAttribute("onclick") || ""); if(!mm) return; const k = mm[1];
       const hidden = locked(k) || (done(k) >= 30 && !!NEXT[k]);
       card.style.display = hidden ? 'none' : '';
       if(hidden) return; vis.push(k);
@@ -7622,7 +7622,7 @@ window.LC_WIN='assets/audio/win.11664b23.mp3';
   };
   window.treeAdmin=function(cmd,n){
     rpc('tree_admin',{p_cmd:cmd,p_n:n||0}).then(function(r){
-      render(r);var o=$('trAdmOut');if(o)o.textContent='Капель: '+r.balance+' · вылито: '+r.poured+' · этап: '+r.stage+' · урожаев: '+r.harvests+'/10 · увядание: '+r.wilt_days+' дн.';
+      render(r);var o=$('trAdmOut');if(o)o.textContent='Капель: '+r.balance+' · вылито: '+r.poured+' · этап: '+r.stage+' · урожаев: '+r.harvests+'\u002F10 · увядание: '+r.wilt_days+' дн.';
     }).catch(function(e){alert(errMsg(e)||'Ошибка')});
   };
   window.treeState=function(){return S};
@@ -7926,7 +7926,7 @@ async function adminGemHistory(){
     if(!isUser())return;
     rpc('game_get').then(function(g){
       var n=(g.normal||[]).filter(Boolean).length,e=(g.expert||[]).filter(Boolean).length,s=$('petGameSub');
-      if(s)s.innerHTML='Сегодня: '+HI+' '+n+'/3 &nbsp;'+GEM+' '+e+'/3';
+      if(s)s.innerHTML='Сегодня: '+HI+' '+n+'\u002F3 &nbsp;'+GEM+' '+e+'\u002F3';
     }).catch(function(){});
   }
   function gameClose(){
@@ -7968,7 +7968,7 @@ try{(function(){
   function T(s){var m=L()==='uz'?UZX:ENX;return m[s]||s}
   var MOEN={'января':'January','февраля':'February','марта':'March','апреля':'April','мая':'May','июня':'June','июля':'July','августа':'August','сентября':'September','октября':'October','ноября':'November','декабря':'December'};
   function P(re,uz,en){UZ_PAT.push([re,function(m){return uz(m)}]);EN_PAT.push([re,function(m){return en(m)}])}
-  P(/^Этап (\d) из 6 · (.+) · серия (\d+) дн\.$/,function(m){return m[1]+"/6-bosqich · "+UZX[m[2]]+" · seriya "+m[3]+" kun"},function(m){return "Stage "+m[1]+" of 6 · "+(ENX[m[2]]||m[2])+" · streak "+m[3]+" d."});
+  P(/^Этап (\d) из 6 · (.+) · серия (\d+) дн\.$/,function(m){return m[1]+"\u002F6-bosqich · "+UZX[m[2]]+" · seriya "+m[3]+" kun"},function(m){return "Stage "+m[1]+" of 6 · "+(ENX[m[2]]||m[2])+" · streak "+m[3]+" d."});
   P(/^Тепло (\d+) \/ (\d+) до этапа «(.+)»$/,function(m){return "Iliqlik "+m[1]+" / "+m[2]+" · «"+(UZX[m[3]]||m[3])+"» bosqichigacha"},function(m){return "Warmth "+m[1]+" / "+m[2]+" until “"+(ENX[m[3]]||m[3])+"”"});
   P(/^Дней с отчётами (\d+) \/ (\d+) до этапа «Легендарный»$/,function(m){return "Hisobotli kunlar "+m[1]+" / "+m[2]+" · «Afsonaviy» bosqichigacha"},function(m){return "Days with reports "+m[1]+" / "+m[2]+" until “Legendary”"});
   P(/^\+(\d+) тепла из 15$/,function(m){return "+"+m[1]+" iliqlik (15 dan)"},function(m){return "+"+m[1]+" warmth of 15"});
@@ -8218,7 +8218,7 @@ try{Object.assign(UZ_EXACT,{"Первый полив": "Birinchi sug'orish", "П
     if(s0&&s0.plays_left!==undefined&&s0.plays_left<=8)LVL=Math.max(1,Math.min(8,9-s0.plays_left));else{LOC=(LOC%8)+1;LVL=LOC}
     TARGET=LV[LVL-1][0];MOVES=LV[LVL-1][1];C=R=LV[LVL-1][2];
     var gr=$('m3Grid');if(gr)gr.style.gridTemplateColumns='repeat('+C+',1fr)';
-    if($('m3Tgt'))$('m3Tgt').textContent='/ '+TARGET;if($('m3Lvl'))$('m3Lvl').textContent=LTXT[LVL-1];
+    if($('m3Tgt'))$('m3Tgt').textContent='\u002F '+TARGET;if($('m3Lvl'))$('m3Lvl').textContent=LTXT[LVL-1];
     moves=MOVES;got=0;score=0;sel=null;over=false;busy=false;
     newBoard();$('m3End').style.display='none';$('m3DropsRow').style.display='none';render();
   }
@@ -9256,7 +9256,7 @@ async function dropChallenge(k) {
     tab.querySelectorAll('details.grp .card').forEach(card => {
       // ключ карточки: из кнопки «Начать/Продолжить» или, у пройденного челленджа, из серой кнопки «Пройдено» (data-stk)
       const b = card.querySelector('[onclick*="openChallengeModal("]'), f = card.querySelector('[data-stk]');
-      const m = b ? /openChallengeModal\('([a-z0-9_]+)'\)/.exec(b.getAttribute('onclick') || '') : (f ? [0, f.getAttribute('data-stk')] : null); if(!m || !m[1]) return;
+      const m = b ? /openChallengeModal\(\x27([a-z0-9_]+)\x27\)/.exec(b.getAttribute("onclick") || "") : (f ? [0, f.getAttribute('data-stk')] : null); if(!m || !m[1]) return;
       let html;
       if(CH_OF[m[1]]) html = CH_OF[m[1]].slice(1).map(k => chainBtn(k, m[1])).join('');
       else { if(!BY[m[1]]) return; const ks = BY[m[1]].filter(Boolean); if(!ks.length) return; html = ks.map(btnHtml).join(''); }
