@@ -9251,7 +9251,7 @@ Object.assign(EN_EXACT, {"Изменить цель…": "Change goal…", "🔑
   function render(){
     var box=$('tsGrid');if(!box)return;
     $('tsGemsN').textContent=fmt(D?D.gems:(window.lcGems||0));
-    var cat=(D&&D.catalog)||['base','sakura','crystal','star'].map(function(k,i){return {key:k,price_gems:[null,400,700,1000][i],owned:k==='base',default:k==='base'}});
+    var cat=(D&&D.catalog)||['base','sakura','crystal','star','royal','storm','fire'].map(function(k,i){return {key:k,price_gems:[null,400,700,1000,1500,2000,2500][i],owned:k==='base',default:k==='base'}});
     var cur=D?D.skin:'base';
     box.innerHTML='';
     cat.forEach(function(it){
