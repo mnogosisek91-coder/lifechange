@@ -7303,7 +7303,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     const k = m[1] + '_title', p = m[1].replace(/\d+$/, '');
     if(p === 'r') return 'health';
     if(p === 'a' || p === 'd' || p === 'b' || p === 'j' || p === 'p' || p === 'o') return 'work';
-    if(p === 'm' || p === 'l') return 'dev';
+    if(p === 'm' || p === 'l' || p === 'ie' || p === 'ms') return 'dev';
     let g = null; try { g = chalGroup(k); } catch(e) {}
     if(g === 'B' || g === 'D' || g === 'E') return 'health';
     if(g === 'A' || g === 'C' || g === 'F') return 'dev';
