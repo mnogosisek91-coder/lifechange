@@ -3249,9 +3249,10 @@ function paintLb() {
         const ctx = canvas.getContext('2d');
         canvas.width = 640; canvas.height = 640; canvas.style.width = '320px'; canvas.style.height = '320px'; ctx.scale(2, 2);
         /* 8 секторов: искры и самоцветы (g:1). Шансы и выдача — на сервере (spin_wheel), здесь только рисунок; порядок должен совпадать с сервером */
-        const sectors = ["5 ⚡", "5 💎", "10 ⚡", "25 ⚡", "10 💎", "15 ⚡", "30 💎", "50 ⚡"];
+        const sectors = ["5 ⚡", "5 gem", "10 ⚡", "25 ⚡", "10 gem", "15 ⚡", "30 gem", "50 ⚡"];
         const prizes = [{p:5,w:35},{p:5,w:8,g:1},{p:10,w:30},{p:25,w:8},{p:10,w:3,g:1},{p:15,w:13},{p:30,w:1,g:1},{p:50,w:2}];
         let startAngle = 0;
+        const gemImg = new Image(); gemImg.onload = function(){ try { drawWheel(); } catch(e) {} }; gemImg.src = 'assets/pet/ic-gem.3cc672d8.webp';
 
         function drawWheel() {
             const cx = 160, cy = 160, R = 146, n = sectors.length, arc = Math.PI * 2 / n;
@@ -3275,7 +3276,7 @@ function paintLb() {
                 ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
                 ctx.fillStyle = gm ? '#f3e8ff' : hi ? '#f6dc9a' : '#e6e9ff';
                 ctx.font = '700 21px Inter, sans-serif';
-                if (gm) { ctx.font = '19px sans-serif'; ctx.fillText('💎', R - 12, 1); ctx.font = '700 21px Inter, sans-serif'; ctx.fillText('+' + prizes[i].p, R - 40, 0); }
+                if (gm) { if (gemImg.complete && gemImg.naturalWidth) { ctx.drawImage(gemImg, R - 40, -15, 30, 30); } ctx.fillText('+' + prizes[i].p, R - 44, 0); }
                 else ctx.fillText('+' + prizes[i].p, R - 16, 0);
                 ctx.restore();
                 ctx.beginPath(); ctx.arc(cx + Math.cos(a) * 154.5, cy + Math.sin(a) * 154.5, 2.2, 0, Math.PI * 2);
@@ -3505,7 +3506,7 @@ async function spinWheel() {
   playSound('win');
   if(r.kind === 'gems') {
     try { if(typeof r.gems === 'number') window.lcGems = r.gems; window.treeSkinsLoad && window.treeSkinsLoad(); } catch(e) {}
-    return alert('💎 Вы выиграли +' + r.gain + ' самоцветов!');
+    return alert('🎉 Вы выиграли +' + r.gain + ' самоцветов!');
   }
   xpAdd(r.gain); points = r.points; syncUI();
   alert('🎉 Вы выиграли +' + r.gain + ' искр!');
