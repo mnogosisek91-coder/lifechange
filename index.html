@@ -6693,8 +6693,17 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
   { const _tg = toggleLanguage; toggleLanguage = function(){ _tg.apply(this, arguments); setTimeout(render, 60); setTimeout(cards, 130); }; }
   { const _sl = window.setLang; if(typeof _sl === 'function') window.setLang = function(){ const r = _sl.apply(this, arguments); setTimeout(render, 90); setTimeout(cards, 130); return r; }; }
   cards();
+  // группа «Языки + IELTS» — второй после «Дисциплина и утренний старт»
+  function placeL(){
+    try {
+      const L = document.getElementById('grpL'); if(!L) return;
+      const b = document.querySelector('#tab-challenges button[onclick*="\'c5_title\'"]');
+      const A = b && b.closest('details.grp'); if(!A || A === L) return;
+      if(A.nextElementSibling !== L) A.insertAdjacentElement('afterend', L);
+    } catch(e) {}
+  }
+  placeL(); window.addEventListener('load', () => { placeL(); setTimeout(placeL, 1500); setTimeout(placeL, 4000); });
 })();
-
 </script>
 
 <script id="lcAI">
