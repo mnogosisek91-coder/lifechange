@@ -3072,13 +3072,17 @@ function paintLb() {
             const dt = box.querySelector('details.mine-more'); if(dt) dt.addEventListener('toggle', () => { window.__lcMineOpen = dt.open; });
 
         };
+        /* меняем текст кнопки, только если он реально другой: иначе иконка замка каждый раз перерисовывается и «мигает» */
+        function lcSetBtn(b, t) { const n = x => String(x).replace(/[\u{1F512}]/gu, '').replace(/\s+/g, ' ').trim(); if(n(b.textContent) !== n(t)) b.textContent = t; }
+        window.lcSetBtn = lcSetBtn;
         function refreshLocks() {
             document.querySelectorAll('#tab-challenges button[onclick^="openChallengeModal"]').forEach(b => {
                 const k = b.getAttribute('onclick').match(/'(.+?)'/)[1];
+                if(b.closest('#grpL')) return; /* языки и IELTS: кнопки ведут свои модули */
                 const locked = userPlan === 'free' && groupTaken(k);
                 let started = activeChallenges.has(k); try { if(!started && stats && stats.rep_by && stats.rep_by[k] > 0) started = true; } catch(e) {}
                 if(droppedCh.has(k)) started = false;
-                b.textContent = locked ? '🔒 Доступно в PRO' : (started ? 'Продолжить челлендж' : 'Начать челлендж');
+                lcSetBtn(b, locked ? '🔒 Доступно в PRO' : (started ? 'Продолжить челлендж' : 'Начать челлендж'));
                 b.classList.toggle('btn-outline', locked);
             });
             try { window.lcMine(); } catch(e) {}
@@ -6522,11 +6526,11 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
       if(hidden) return; vis.push(k);
       const tx = lvTxt(k, m) || lvTxt(k, 'ru'), n = lvNo(k), fin = !NEXT[k] && done(k) >= 30;
       const hp = card.querySelector('.lc-lvh'), hv = fin ? tx[3] : tx[n - 1]; if(hp && hp.dataset.t !== hv) { hp.dataset.t = hv; hp.textContent = hv; }
-      if(!fin && proOnly(k)) { b.textContent = m === 'uz' ? "🔒 PRO'da davom eting" : (m === 'en' ? '🔒 Continue in PRO' : '🔒 Продолжить в PRO'); b.classList.add('btn-outline'); return; }
+      if(!fin && proOnly(k)) { lcSetBtn(b, m === 'uz' ? "🔒 PRO'da davom eting" : (m === 'en' ? '🔒 Continue in PRO' : '🔒 Продолжить в PRO')); b.classList.add('btn-outline'); return; }
       if(fin) { if(b.dataset.t !== tx[4]) { b.dataset.t = tx[4]; b.textContent = tx[4]; } b.disabled = true; b.classList.add('btn-outline'); b.style.opacity = '.7'; }
-      else if(b.disabled || b.dataset.t || /^🔒/.test(b.textContent)) { delete b.dataset.t; b.disabled = false; b.style.opacity = ''; b.classList.remove('btn-outline'); b.textContent = done(k) > 0 ? (m === 'uz' ? 'Chellenjni davom ettirish' : (m === 'en' ? 'Continue challenge' : 'Продолжить челлендж')) : (m === 'uz' ? 'Boshlash' : (m === 'en' ? 'Start challenge' : 'Начать челлендж')); }
+      else { if(b.dataset.t) delete b.dataset.t; b.disabled = false; b.style.opacity = ''; b.classList.remove('btn-outline'); lcSetBtn(b, done(k) > 0 ? (m === 'uz' ? 'Chellenjni davom ettirish' : (m === 'en' ? 'Continue challenge' : 'Продолжить челлендж')) : (m === 'uz' ? 'Boshlash' : (m === 'en' ? 'Start challenge' : 'Начать челлендж'))); }
     });
-    const cnt = document.querySelector('#grpL .grp-count'); if(cnt) cnt.textContent = '(' + vis.length + ')';
+    const cnt = document.querySelector('#grpL .grp-count'); if(cnt) { const v = '(' + [...document.querySelectorAll('#grpL .card')].filter(c => c.style.display !== 'none').length + ')'; if(cnt.textContent !== v) cnt.textContent = v; }
   }
   function esc(s){ return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
   window.lcLangStep = function(dlt){ if(!currentChallenge || !LANG[currentChallenge]) return; const c = cur(currentChallenge); view = Math.max(1, Math.min(c, (view || c) + dlt)); renderLang(); };
@@ -6610,8 +6614,8 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
       const txt = t.forWho(me.from) + ' · ' + t.goal(me.goal) + ' · ' + t.perDay(me.h);
       if(p.dataset.t !== txt) { p.dataset.t = txt; p.textContent = txt; }
       const b = card.querySelector('button'); if(!b) return;
-      if(proOnly(k)) { const pt = m === 'uz' ? "🔒 PRO'da" : (m === 'en' ? '🔒 In PRO' : '🔒 В PRO'); if(b.textContent !== pt) { b.textContent = pt; b.classList.add('btn-outline'); } }
-      else if(/^🔒/.test(b.textContent) || b.dataset.ie !== String(done(k) > 0)) { b.dataset.ie = String(done(k) > 0); b.classList.remove('btn-outline'); b.textContent = done(k) > 0 ? (m === 'uz' ? 'Chellenjni davom ettirish' : (m === 'en' ? 'Continue challenge' : 'Продолжить челлендж')) : (m === 'uz' ? 'Boshlash' : (m === 'en' ? 'Start challenge' : 'Начать челлендж')); }
+      if(proOnly(k)) { lcSetBtn(b, m === 'uz' ? "🔒 PRO'da" : (m === 'en' ? '🔒 In PRO' : '🔒 В PRO')); b.classList.add('btn-outline'); }
+      else { b.classList.remove('btn-outline'); lcSetBtn(b, done(k) > 0 ? (m === 'uz' ? 'Chellenjni davom ettirish' : (m === 'en' ? 'Continue challenge' : 'Продолжить челлендж')) : (m === 'uz' ? 'Boshlash' : (m === 'en' ? 'Start challenge' : 'Начать челлендж'))); }
     });
     const cnt = document.querySelector('#grpL .grp-count');
     if(cnt) { const vis = [...document.querySelectorAll('#grpL .card')].filter(c => c.style.display !== 'none').length; const v = '(' + vis + ')'; if(cnt.textContent !== v) cnt.textContent = v; }
