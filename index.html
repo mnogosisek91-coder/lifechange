@@ -2128,7 +2128,7 @@
             <button class="btn btn-outline nvi-tree" onclick="closeModal('moreModal'); switchTab('tree')">Моё дерево</button>
             <button class="btn btn-outline nvi-pet" onclick="closeModal('moreModal'); switchTab('pet')">Мой дракон</button>
             <button class="btn btn-outline nvi-games" onclick="closeModal('moreModal'); openModal('gamesModal')">Игры LifeChange</button>
-            <button class="btn btn-outline nvi-about" onclick="closeModal('moreModal'); switchTab('about')">О нас</button>
+            
             <button class="btn btn-outline nvi-chan" onclick="closeModal('moreModal'); joinChannel()">Наш канал</button>
             <button class="btn btn-gold nvi-inst" onclick="installApp()">Установить приложение</button>
         </div>
@@ -5351,6 +5351,7 @@ try { CH_GROUPS.D.push('c33_title'); } catch(e) {}
     render(); strip();
   }
   function strip() {
+    try { const hide = !!(ST && ST.active); document.querySelectorAll('.nvi-letter').forEach(x => { x.style.display = hide ? 'none' : ''; }); } catch(e) {}
     const t = $('letterStripText'), b = $('letterStripBtn'); if(!t || !b) return;
     const a = ST && ST.active;
     if(a && a.ready) { t.innerHTML = '📬 <b>Письмо ждёт тебя</b>'; b.textContent = 'Открыть письмо'; }
