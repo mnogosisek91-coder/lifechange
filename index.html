@@ -3248,8 +3248,9 @@ function paintLb() {
         const canvas = document.getElementById('wheelCanvas');
         const ctx = canvas.getContext('2d');
         canvas.width = 640; canvas.height = 640; canvas.style.width = '320px'; canvas.style.height = '320px'; ctx.scale(2, 2);
-        const sectors = ["5 ⚡", "10 ⚡", "15 ⚡", "20 ⚡", "5 ⚡", "25 ⚡", "10 ⚡", "50 ⚡"];
-        const prizes = [{p:5,w:25},{p:10,w:20},{p:15,w:12},{p:20,w:10},{p:5,w:15},{p:25,w:6},{p:10,w:10},{p:50,w:2}];
+        /* 8 секторов: искры и самоцветы (g:1). Шансы и выдача — на сервере (spin_wheel), здесь только рисунок; порядок должен совпадать с сервером */
+        const sectors = ["5 ⚡", "5 💎", "10 ⚡", "25 ⚡", "10 💎", "15 ⚡", "30 💎", "50 ⚡"];
+        const prizes = [{p:5,w:35},{p:5,w:8,g:1},{p:10,w:30},{p:25,w:8},{p:10,w:3,g:1},{p:15,w:13},{p:30,w:1,g:1},{p:50,w:2}];
         let startAngle = 0;
 
         function drawWheel() {
@@ -3260,9 +3261,10 @@ function paintLb() {
             ctx.beginPath(); ctx.arc(cx, cy, 159, 0, Math.PI * 2); ctx.fillStyle = ring; ctx.fill();
             ctx.beginPath(); ctx.arc(cx, cy, 150, 0, Math.PI * 2); ctx.fillStyle = '#0b1020'; ctx.fill();
             for (let i = 0; i < n; i++) {
-                const a = startAngle + i * arc, hi = prizes[i].p >= 25;
+                const a = startAngle + i * arc, gm = !!prizes[i].g, hi = !gm && prizes[i].p >= 25;
                 const g = ctx.createRadialGradient(cx, cy, 24, cx, cy, R);
-                if (hi) { g.addColorStop(0, '#2e2410'); g.addColorStop(1, '#6a5118'); }
+                if (gm) { g.addColorStop(0, '#2a1450'); g.addColorStop(1, '#7c3aed'); }
+                else if (hi) { g.addColorStop(0, '#2e2410'); g.addColorStop(1, '#6a5118'); }
                 else if (i % 2) { g.addColorStop(0, '#171c40'); g.addColorStop(1, '#262d6a'); }
                 else { g.addColorStop(0, '#1f2558'); g.addColorStop(1, '#313b8c'); }
                 ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a, a + arc); ctx.closePath();
@@ -3271,9 +3273,10 @@ function paintLb() {
                 ctx.save();
                 ctx.translate(cx, cy); ctx.rotate(a + arc / 2);
                 ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-                ctx.fillStyle = hi ? '#f6dc9a' : '#e6e9ff';
+                ctx.fillStyle = gm ? '#f3e8ff' : hi ? '#f6dc9a' : '#e6e9ff';
                 ctx.font = '700 21px Inter, sans-serif';
-                ctx.fillText('+' + prizes[i].p, R - 16, 0);
+                if (gm) { ctx.font = '19px sans-serif'; ctx.fillText('💎', R - 12, 1); ctx.font = '700 21px Inter, sans-serif'; ctx.fillText('+' + prizes[i].p, R - 40, 0); }
+                else ctx.fillText('+' + prizes[i].p, R - 16, 0);
                 ctx.restore();
                 ctx.beginPath(); ctx.arc(cx + Math.cos(a) * 154.5, cy + Math.sin(a) * 154.5, 2.2, 0, Math.PI * 2);
                 ctx.fillStyle = '#fff3c4'; ctx.fill();
@@ -3499,7 +3502,12 @@ async function spinWheel() {
   let r;
   try { r = await rpc('spin_wheel'); } catch(e) { stopSpin(); canSpin = !/already_spun/.test(String(e.message)); return alert(errMsg(e)); }
   await animateWheel(r.idx);
-  xpAdd(r.gain); points = r.points; syncUI(); playSound('win');
+  playSound('win');
+  if(r.kind === 'gems') {
+    try { if(typeof r.gems === 'number') window.lcGems = r.gems; window.treeSkinsLoad && window.treeSkinsLoad(); } catch(e) {}
+    return alert('💎 Вы выиграли +' + r.gain + ' самоцветов!');
+  }
+  xpAdd(r.gain); points = r.points; syncUI();
   alert('🎉 Вы выиграли +' + r.gain + ' искр!');
 }
 
