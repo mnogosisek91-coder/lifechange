@@ -8192,7 +8192,7 @@ try{(function(){
   P(/^\. У тебя: (.+)\.$/,function(m){return ". Sizda: "+m[1]+"."},function(m){return ". You have: "+m[1]+"."});
   P(/^Дракон подарил \+(\d+) искр!$/,function(m){return "Ajdaho +"+m[1]+" uchqun hadya qildi!"},function(m){return "The dragon gave +"+m[1]+" sparks!"});
   P(/^(.+) вылупился!$/,function(m){return m[1]+" tuxumdan chiqdi!"},function(m){return m[1]+" has hatched!"});
-  Object.assign(UZ_EXACT,{'Твой баланс:':'Balansingiz:','Выбрано':'Tanlangan','Выбрать':'Tanlash','Звёздное':'Yulduzli','Королевское':'Qirollik','Грозовое':'Momaqaldiroq','Фениксовое':'Feniks','Классическое':'Klassik','Взрослое':'Katta','Плодоносящее':'Hosilli'});Object.assign(EN_EXACT,{'Твой баланс:':'Your balance:','Выбрано':'Selected','Выбрать':'Select','Звёздное':'Starry','Королевское':'Royal','Грозовое':'Thunder','Фениксовое':'Phoenix','Классическое':'Classic','Взрослое':'Mature','Плодоносящее':'Fruiting'});
+  Object.assign(UZ_EXACT,{'Твой баланс:':'Balansingiz:','Выбрано':'Tanlangan','Выбрать':'Tanlash','Звёздное':'Yulduzli','Королевское':'Qirollik','Грозовое':'Momaqaldiroq','Фениксовое':'Feniks','Классическое':'Klassik','Классика':'Klassika','Хрусталь':'Billur','Золото':'Oltin','Гроза':'Momaqaldiroq','Феникс':'Feniks','Взрослое':'Katta','Плодоносящее':'Hosilli'});Object.assign(EN_EXACT,{'Твой баланс:':'Your balance:','Выбрано':'Selected','Выбрать':'Select','Звёздное':'Starry','Королевское':'Royal','Грозовое':'Thunder','Фениксовое':'Phoenix','Классическое':'Classic','Классика':'Classic','Хрусталь':'Crystal','Золото':'Gold','Гроза':'Storm','Феникс':'Phoenix','Взрослое':'Mature','Плодоносящее':'Fruiting'});
   P(/^(.+) · (Яйцо|Яйцо с трещинами|Малыш|Подросток|Взрослый|Легендарный)$/,function(m){return m[1]+" · "+UZX[m[2]]},function(m){return m[1]+" · "+ENX[m[2]]});
   P(/^(\d[\d\s]*) самоцветов$/,function(m){return m[1]+" marjon"},function(m){return m[1]+" gems"});
   P(/^Самоцветы: (\d+) шт\.$/,function(m){return "Marjonlar: "+m[1]+" dona"},function(m){return "Gems: "+m[1]});
@@ -9246,7 +9246,7 @@ Object.assign(EN_EXACT, {"Изменить цель…": "Change goal…", "🔑
 <script id="lcTreeSkins">
 (function(){
   var T='assets/tree/';
-  var NAMES={base:'Классическое',sakura:'Сакура',crystal:'Хрустальное',star:'Звёздное',royal:'Королевское',storm:'Грозовое',fire:'Фениксовое'};
+  var NAMES={base:'Классика',sakura:'Сакура',crystal:'Хрусталь',star:'Космос',royal:'Золото',storm:'Гроза',fire:'Феникс'};
   var PREV={base:T+'tree5-base.320da82c.webp',sakura:T+'tree5.26957225.webp',crystal:T+'tree5-crystal.acc069c3.webp',star:T+'tree5-star.decd7fd3.webp',royal:T+'tree5-royal.fc0b2b7f.webp',storm:T+'tree5-storm.b412ded4.webp',fire:T+'tree5-fire.9f647102.webp'};
   var GEM='<img class="ic" src="assets/pet/ic-gem.3cc672d8.webp" alt="">';
   var D=null, synced=false;
