@@ -6608,10 +6608,10 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     if(!X) {
       const L = document.getElementById('grpL'); if(!L) return;
       X = document.createElement('details'); X.className = 'grp'; X.id = 'grpX';
-      X.innerHTML = '<summary class="grp-title">🏵 IELTS и нацсертификат <span class="grp-count">(6)</span> <span class="grp-hit">Хит</span></summary><div class="grid"></div>';
+      X.innerHTML = '<summary class="grp-title">🏵 IELTS и CEFR <span class="grp-count">(6)</span> <span class="grp-hit">Хит</span></summary><div class="grid"></div>';
       L.insertAdjacentElement('beforebegin', X);
     }
-    try { Object.assign(UZ_EXACT, { '🏵 IELTS и нацсертификат': '🏵 IELTS va milliy sertifikat' }); if(window.EN_EXACT) window.EN_EXACT['🏵 IELTS и нацсертификат'] = '🏵 IELTS & National Certificate'; } catch(e) {}
+    try { Object.assign(UZ_EXACT, { '🏵 IELTS и CEFR': '🏵 IELTS va CEFR' }); if(window.EN_EXACT) window.EN_EXACT['🏵 IELTS и CEFR'] = '🏵 IELTS & CEFR'; } catch(e) {}
     const g = X.querySelector('.grid');
     const html = KEYS.map(k => { const c = D.CH[k], m = D.META[k]; return '<div class="card lc-ie-card"><div><span class="card-tag tag-mind">IELTS</span><h3 style="margin-bottom:0.5rem;">' + c.title + '</h3><p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:.6rem;">' + c.desc + '</p><p class="lc-ie-meta" data-notr data-k="' + k + '" style="margin:0 0 1rem;font-size:.82rem;color:var(--gold-color)"></p></div><button class="btn" onclick="openChallengeModal(\'' + k + '\')" data-i18n="btn_start">Начать челлендж</button></div>'; }).join('');
     g.insertAdjacentHTML('afterbegin', html);
