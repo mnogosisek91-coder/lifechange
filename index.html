@@ -3077,7 +3077,7 @@ function paintLb() {
         function refreshLocks() {
             document.querySelectorAll('#tab-challenges button[onclick^="openChallengeModal"]').forEach(b => {
                 const k = b.getAttribute('onclick').match(/'(.+?)'/)[1];
-                if(b.closest('#grpL')) return; /* языки и IELTS: кнопки ведут свои модули */
+                if(b.closest('#grpL') || b.closest('#grpX')) return; /* языки и IELTS: кнопки ведут свои модули */
                 const locked = userPlan === 'free' && groupTaken(k);
                 let started = activeChallenges.has(k); try { if(!started && stats && stats.rep_by && stats.rep_by[k] > 0) started = true; } catch(e) {}
                 if(droppedCh.has(k)) started = false;
@@ -6464,10 +6464,10 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
   const TAGS = { l1_title: 'English', l2_title: 'Русский', l3_title: "O'zbek", l4_title: '中文' };
   // карточки
   (function(){
-    const all = [...document.querySelectorAll('#tab-challenges details.grp')].filter(d => d.id !== 'grpR' && d.id !== 'grpL');
+    const all = [...document.querySelectorAll('#tab-challenges details.grp')].filter(d => d.id !== 'grpR' && d.id !== 'grpL' && d.id !== 'grpX');
     const last = all[0]; if(!last) return;
     const d = document.createElement('details'); d.className = 'grp'; d.id = 'grpL';
-    d.innerHTML = '<summary class="grp-title">🌍 Языки + IELTS + CEFR <span class="grp-count">(' + KEYS.length + ')</span> <span class="grp-hit">Хит</span></summary><div class="grid">'
+    d.innerHTML = '<summary class="grp-title">🌍 Языки <span class="grp-count">(' + KEYS.length + ')</span> <span class="grp-hit">Хит</span></summary><div class="grid">'
       + ORDER.map(k => '<div class="card"><div><span class="card-tag tag-mind">Язык</span><h3 style="margin-bottom:0.5rem;">' + CH[k].title + '</h3><p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1rem;">' + CH[k].desc + '</p></div><button class="btn" onclick="openChallengeModal(\'' + k + '\')" data-i18n="btn_start">Начать челлендж</button><p class="lc-lvh" data-notr style="margin:.6rem 0 0;font-size:.8rem;color:var(--gold-color)"></p></div>').join('') + '</div>';
     last.insertAdjacentElement('afterend', d);
   })();
@@ -6602,13 +6602,21 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
   try { Object.assign(ERRMAP, { ielts_pro: 'Этапы 2 и 3 IELTS доступны в PRO.' }); Object.assign(UZ_EXACT, { 'Этапы 2 и 3 IELTS доступны в PRO.': "IELTS'ning 2 va 3-bosqichlari PRO'da." }); if(window.EN_EXACT) window.EN_EXACT['Этапы 2 и 3 IELTS доступны в PRO.'] = 'IELTS stages 2 and 3 are in PRO.'; } catch(e) {}
   // карточки в разделе «Языки» (первыми)
   (function(){
-    const g = document.querySelector('#grpL .grid'); if(!g) return;
+    let X = document.getElementById('grpX');
+    if(!X) {
+      const L = document.getElementById('grpL'); if(!L) return;
+      X = document.createElement('details'); X.className = 'grp'; X.id = 'grpX';
+      X.innerHTML = '<summary class="grp-title">🎓 IELTS и нацсертификат <span class="grp-count">(6)</span> <span class="grp-hit">Хит</span></summary><div class="grid"></div>';
+      L.insertAdjacentElement('beforebegin', X);
+    }
+    try { Object.assign(UZ_EXACT, { '🎓 IELTS и нацсертификат': '🎓 IELTS va milliy sertifikat' }); if(window.EN_EXACT) window.EN_EXACT['🎓 IELTS и нацсертификат'] = '🎓 IELTS & National Certificate'; } catch(e) {}
+    const g = X.querySelector('.grid');
     const html = KEYS.map(k => { const c = D.CH[k], m = D.META[k]; return '<div class="card lc-ie-card"><div><span class="card-tag tag-mind">IELTS</span><h3 style="margin-bottom:0.5rem;">' + c.title + '</h3><p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:.6rem;">' + c.desc + '</p><p class="lc-ie-meta" data-notr data-k="' + k + '" style="margin:0 0 1rem;font-size:.82rem;color:var(--gold-color)"></p></div><button class="btn" onclick="openChallengeModal(\'' + k + '\')" data-i18n="btn_start">Начать челлендж</button></div>'; }).join('');
     g.insertAdjacentHTML('afterbegin', html);
   })();
   function cards(){
     const m = lm(), t = T[m];
-    document.querySelectorAll('#grpL .lc-ie-card').forEach(card => {
+    document.querySelectorAll('#grpX .lc-ie-card').forEach(card => {
       const p = card.querySelector('.lc-ie-meta'); if(!p) return; const k = p.dataset.k, me = D.META[k];
       const txt = t.forWho(me.from) + ' · ' + t.goal(me.goal) + ' · ' + t.perDay(me.h);
       if(p.dataset.t !== txt) { p.dataset.t = txt; p.textContent = txt; }
@@ -6616,8 +6624,8 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
       if(proOnly(k)) { lcSetBtn(b, m === 'uz' ? "🔒 PRO'da" : (m === 'en' ? '🔒 In PRO' : '🔒 В PRO')); b.classList.add('btn-outline'); }
       else { b.classList.remove('btn-outline'); lcSetBtn(b, done(k) > 0 ? (m === 'uz' ? 'Chellenjni davom ettirish' : (m === 'en' ? 'Continue challenge' : 'Продолжить челлендж')) : (m === 'uz' ? 'Boshlash' : (m === 'en' ? 'Start challenge' : 'Начать челлендж'))); }
     });
-    const cnt = document.querySelector('#grpL .grp-count');
-    if(cnt) { const vis = [...document.querySelectorAll('#grpL .card')].filter(c => c.style.display !== 'none').length; const v = '(' + vis + ')'; if(cnt.textContent !== v) cnt.textContent = v; }
+    const cnt = document.querySelector('#grpX .grp-count');
+    if(cnt) { const vis = [...document.querySelectorAll('#grpX .card')].filter(c => c.style.display !== 'none').length; const v = '(' + vis + ')'; if(cnt.textContent !== v) cnt.textContent = v; }
   }
   // озвучка слов
   window.lcIeSay = function(btn){
@@ -6696,10 +6704,10 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
   { const _tg = toggleLanguage; toggleLanguage = function(){ _tg.apply(this, arguments); setTimeout(render, 60); setTimeout(cards, 130); }; }
   { const _sl = window.setLang; if(typeof _sl === 'function') window.setLang = function(){ const r = _sl.apply(this, arguments); setTimeout(render, 90); setTimeout(cards, 130); return r; }; }
   cards();
-  // группа «Языки + IELTS» — второй после «Дисциплина и утренний старт»
+  // группа «IELTS и нацсертификат» — вторая после «Дисциплина и утренний старт»
   function placeL(){
     try {
-      const L = document.getElementById('grpL'); if(!L) return;
+      const L = document.getElementById('grpX'); if(!L) return;
       const b = document.querySelector('#tab-challenges button[onclick*="\'c5_title\'"]');
       const A = b && b.closest('details.grp'); if(!A || A === L) return;
       if(A.nextElementSibling !== L) A.insertAdjacentElement('afterend', L);
@@ -6745,13 +6753,13 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
   try { Object.assign(ERRMAP, { ms_pro: 'Этапы 2 и 3 нацсертификата доступны в PRO.' }); Object.assign(UZ_EXACT, { 'Этапы 2 и 3 нацсертификата доступны в PRO.': "Milliy sertifikatning 2 va 3-bosqichlari PRO'da." }); if(window.EN_EXACT) window.EN_EXACT['Этапы 2 и 3 нацсертификата доступны в PRO.'] = 'National certificate stages 2 and 3 are in PRO.'; } catch(e) {}
   // карточки в разделе «Языки» (первыми)
   (function(){
-    const g = document.querySelector('#grpL .grid'); if(!g) return;
+    const g = document.querySelector('#grpX .grid'); if(!g) return;
     const html = KEYS.map(k => { const c = D.CH[k], m = D.META[k]; return '<div class="card lc-ms-card"><div><span class="card-tag tag-mind">CEFR · Multilevel</span><h3 style="margin-bottom:0.5rem;">' + c.title + '</h3><p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:.6rem;">' + c.desc + '</p><p class="lc-ms-meta" data-notr data-k="' + k + '" style="margin:0 0 1rem;font-size:.82rem;color:var(--gold-color)"></p></div><button class="btn" onclick="openChallengeModal(\'' + k + '\')" data-i18n="btn_start">Начать челлендж</button></div>'; }).join('');
     const last = [...g.querySelectorAll('.lc-ie-card')].pop(); if(last) last.insertAdjacentHTML('afterend', html); else g.insertAdjacentHTML('afterbegin', html);
   })();
   function cards(){
     const m = lm(), t = T[m];
-    document.querySelectorAll('#grpL .lc-ms-card').forEach(card => {
+    document.querySelectorAll('#grpX .lc-ms-card').forEach(card => {
       const p = card.querySelector('.lc-ms-meta'); if(!p) return; const k = p.dataset.k, me = D.META[k];
       const txt = t.forWho(me.from) + ' · ' + t.goal(me.goal) + ' · ' + t.perDay(me.h);
       if(p.dataset.t !== txt) { p.dataset.t = txt; p.textContent = txt; }
@@ -6759,8 +6767,8 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
       if(proOnly(k)) { lcSetBtn(b, m === 'uz' ? "🔒 PRO'da" : (m === 'en' ? '🔒 In PRO' : '🔒 В PRO')); b.classList.add('btn-outline'); }
       else { b.classList.remove('btn-outline'); lcSetBtn(b, done(k) > 0 ? (m === 'uz' ? 'Chellenjni davom ettirish' : (m === 'en' ? 'Continue challenge' : 'Продолжить челлендж')) : (m === 'uz' ? 'Boshlash' : (m === 'en' ? 'Start challenge' : 'Начать челлендж'))); }
     });
-    const cnt = document.querySelector('#grpL .grp-count');
-    if(cnt) { const vis = [...document.querySelectorAll('#grpL .card')].filter(c => c.style.display !== 'none').length; const v = '(' + vis + ')'; if(cnt.textContent !== v) cnt.textContent = v; }
+    const cnt = document.querySelector('#grpX .grp-count');
+    if(cnt) { const vis = [...document.querySelectorAll('#grpX .card')].filter(c => c.style.display !== 'none').length; const v = '(' + vis + ')'; if(cnt.textContent !== v) cnt.textContent = v; }
   }
   // озвучка слов
   window.lcMsSay = function(btn){
@@ -6969,7 +6977,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
   function renderGroup(){
     let d = document.getElementById('grpAI');
     if(!d) {
-      const all = [...document.querySelectorAll('#tab-challenges details.grp')].filter(x => x.id !== 'grpR' && x.id !== 'grpL' && x.id !== 'grpAI');
+      const all = [...document.querySelectorAll('#tab-challenges details.grp')].filter(x => x.id !== 'grpR' && x.id !== 'grpL' && x.id !== 'grpX' && x.id !== 'grpAI');
       const first = all[0]; if(!first) return;
       d = document.createElement('details'); d.className = 'grp'; d.id = 'grpAI'; first.insertAdjacentElement('afterend', d);
     }
@@ -7079,7 +7087,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
     let d = document.getElementById('grpMind');
     const ai = document.getElementById('grpAI');
     if(!d) {
-      const anchor = ai || [...document.querySelectorAll('#tab-challenges details.grp')].filter(x => x.id !== 'grpR' && x.id !== 'grpL')[0]; if(!anchor) return;
+      const anchor = ai || [...document.querySelectorAll('#tab-challenges details.grp')].filter(x => x.id !== 'grpR' && x.id !== 'grpL' && x.id !== 'grpX')[0]; if(!anchor) return;
       d = document.createElement('details'); d.className = 'grp'; d.id = 'grpMind'; anchor.insertAdjacentElement('afterend', d);
     } else if(ai && d.previousElementSibling !== ai) ai.insertAdjacentElement('afterend', d);
     const t = TR(), i = li(langMode()), keepOpen = d.open, free = isFree();
@@ -7169,7 +7177,7 @@ try{ var sl = localStorage.getItem('lc_lang'); if(sl === 'en') window.setLang('e
 
   function renderGroups(){
     let prev = document.getElementById('grpMind') || document.getElementById('grpAI');
-    if(!prev) { const all = [...document.querySelectorAll('#tab-challenges details.grp')].filter(x => x.id !== 'grpR' && x.id !== 'grpL'); prev = all[0]; }
+    if(!prev) { const all = [...document.querySelectorAll('#tab-challenges details.grp')].filter(x => x.id !== 'grpR' && x.id !== 'grpL' && x.id !== 'grpX'); prev = all[0]; }
     if(!prev) return;
     const t = TR(), i = li(lm()), free = isFree();
     GD.forEach(g => {
