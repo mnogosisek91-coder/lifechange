@@ -929,6 +929,17 @@
 #chalMine details.mine-more>summary::after{content:"▾";transition:transform .2s}
 #chalMine details.mine-more[open]>summary::after{transform:rotate(180deg)}</style>
 <style id="lcNoTap">*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}a,button,.nav-link,.bn-btn,.logo,.support-widget-btn,[onclick],[role=button]{outline:none!important;-webkit-touch-callout:none}</style>
+<style id="lcBars">
+/* Панели: фиолетовый градиент, золотая линия, подсветка активной вкладки */
+header{background:linear-gradient(180deg,rgba(32,20,72,.96) 0%,rgba(17,12,44,.96) 100%)!important;border-bottom:1px solid rgba(245,184,46,.35)!important;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 -1px 0 rgba(245,184,46,.12)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent 0%,rgba(245,184,46,.15) 12%,#f5c451 50%,rgba(245,184,46,.15) 88%,transparent 100%);box-shadow:0 0 10px rgba(245,184,46,.55);pointer-events:none}
+.bottom-nav{background:linear-gradient(180deg,rgba(30,19,68,.97) 0%,rgba(13,9,34,.98) 100%)!important;border-top:1px solid rgba(245,184,46,.35)!important;box-shadow:0 -8px 22px rgba(0,0,0,.5)}
+.bottom-nav::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent 0%,rgba(245,184,46,.15) 12%,#f5c451 50%,rgba(245,184,46,.15) 88%,transparent 100%);box-shadow:0 0 10px rgba(245,184,46,.55);pointer-events:none}
+.bottom-nav .bn-btn{position:relative}
+.bottom-nav .bn-btn.active{color:#fcd98a!important}
+.bottom-nav .bn-btn.active::before{content:"";position:absolute;left:50%;top:-4px;width:38px;height:3px;transform:translateX(-50%);border-radius:0 0 3px 3px;background:linear-gradient(90deg,#d99a1f,#ffe08a,#d99a1f);box-shadow:0 0 10px rgba(245,184,46,.8)}
+.bottom-nav .bn-btn.active::after{content:"";position:absolute;left:50%;top:2px;width:56px;height:40px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(245,184,46,.28) 0%,rgba(245,184,46,0) 70%);pointer-events:none;z-index:-1}
+</style>
 </head>
 <body>
 <style id="lcStreakCss">.streak-card{display:flex;align-items:center;gap:14px;border-color:rgba(251,146,60,.45);background:linear-gradient(135deg,rgba(30,27,60,.9),rgba(45,26,40,.85))}.streak-card .sk-ic .ic{width:58px;height:58px;margin:0;vertical-align:0;filter:drop-shadow(0 0 12px rgba(251,146,60,.5))}.sk-n{font-size:1.1rem;color:#ffd9a0;font-weight:700}.sk-n b{font-size:2.1rem;line-height:1;font-weight:800}.sk-sub{color:var(--text-secondary);font-size:.85rem;margin-top:2px}</style><style id="lcHdrCss2">.points-badge{background:linear-gradient(135deg,#2a1f5c,#1b1442)!important;border:1.5px solid #e9b949;color:#f6dc9a!important;box-shadow:0 0 10px rgba(233,185,73,.25)}
