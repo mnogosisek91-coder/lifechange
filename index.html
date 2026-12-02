@@ -766,6 +766,24 @@
 :is(#tab-pet,#petModals) .pt-grid.pt-big .pt-item .pt-pv img.pt-flp{width:auto;height:100%;max-height:100%;object-fit:contain}
 :is(#tab-pet,#petModals) .pt-grid.pt-big .pt-item .pt-pv:has(.pt-flp){aspect-ratio:16/6;background:radial-gradient(ellipse at 50% 60%,#2a2870,#0f172a);border-radius:10px}
 :is(#tab-pet,#petModals) .pt-modal{position:fixed;inset:0;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:200100;backdrop-filter:blur(3px)}
+:is(#tab-pet,#petModals) .pt-heatpill{display:inline-flex;align-items:center;gap:6px;margin:0 auto;padding:7px 14px;border-radius:999px;border:1.5px solid #f5b82e;background:linear-gradient(135deg,#2c2062,#211850);color:#fcd98a;font-weight:700;font-size:.88rem;cursor:pointer}
+:is(#tab-pet,#petModals) #petHeat{text-align:center}
+:is(#tab-pet,#petModals) .pt-heatpill .pt-heat{width:16px;height:auto}
+:is(#tab-pet,#petModals) .pt-hinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+:is(#tab-pet,#petModals) .pt-hrate{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(245,184,46,.1);border:1px solid rgba(245,184,46,.35);color:#fcd98a;font-weight:700;font-size:.85rem}
+:is(#tab-pet,#petModals) .pt-hlist{display:flex;flex-direction:column;gap:8px}
+:is(#tab-pet,#petModals) .pt-hopt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(192,132,252,.35);background:rgba(255,255,255,.03);color:#f1e9ff;cursor:pointer;text-align:left}
+:is(#tab-pet,#petModals) .pt-hopt.pt-hsel{border-color:#f5b82e;background:linear-gradient(135deg,#3a1c6e,#2a1457);box-shadow:0 0 0 2px rgba(245,184,46,.25)}
+:is(#tab-pet,#petModals) .pt-hopt.pt-hpoor{opacity:.5}
+:is(#tab-pet,#petModals) .pt-hopt b{font-size:1.02rem}
+:is(#tab-pet,#petModals) .pt-hopt small{display:block;font-size:.72rem;opacity:.75;font-weight:500;margin-top:2px}
+:is(#tab-pet,#petModals) .pt-hl,:is(#tab-pet,#petModals) .pt-hr{display:flex;flex-direction:column}
+:is(#tab-pet,#petModals) .pt-hr{align-items:flex-end;text-align:right}
+:is(#tab-pet,#petModals) .pt-hln{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+:is(#tab-pet,#petModals) .pt-hopt .pt-heat,:is(#tab-pet,#petModals) .pt-hopt .ic,:is(#tab-pet,#petModals) .pt-hsum .pt-heat,:is(#tab-pet,#petModals) .pt-hrate .pt-heat,:is(#tab-pet,#petModals) .pt-hrate .ic{width:16px;height:auto;vertical-align:-3px}
+:is(#tab-pet,#petModals) .pt-lgn{display:block;color:#fcd98a;font-size:.8rem;font-weight:600;margin-top:2px}
+:is(#tab-pet,#petModals) .pt-hsum{display:flex;justify-content:center;gap:8px;font-weight:700;color:#fcd98a}
+:is(#tab-pet,#petModals) .pt-hsum:empty{display:none}
 :is(#tab-pet,#petModals) .pt-modal.pt-on{display:flex}
 :is(#tab-pet,#petModals) .pt-mbox{background:#1e293b;border:1px solid var(--pbd);border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 :is(#tab-pet,#petModals) .pt-mbox h2{margin:0;font-size:1.1rem}
@@ -2168,6 +2186,16 @@
             <div class="pt-prev" id="petBuyPv"></div>
             <p class="pt-note" id="petBuyN"></p>
             <div class="pt-row"><button type="button" class="pt-g pt-gold" style="flex:1" id="petBuyGo">Купить</button><button type="button" onclick="petCloseM('petBuyM')">Отмена</button></div>
+        </div></div>
+        <div class="pt-modal" id="petHeatM"><div class="pt-mbox pt-heatbox">
+            <h2>Купить тепло</h2>
+            <p class="pt-note">Тепло ускоряет рост дракона. Облики открываются у взрослого дракона.</p>
+            <div class="pt-hinfo"><div id="petHeatRate" class="pt-hrate"></div><div id="petHeatBal" class="pt-note"></div></div>
+            <div id="petHeatList" class="pt-hlist"></div>
+            <div id="petHeatSum" class="pt-hsum"></div>
+            <button type="button" class="pt-g pt-gold" id="petHeatGo" style="width:100%">Купить</button>
+            <button type="button" class="pt-g pt-gold" id="petHeatMore" style="width:100%;display:none" onclick="petCloseM('petHeatM');petGemsInfo()">Пополнить самоцветы</button>
+            <button type="button" onclick="petCloseM('petHeatM')">Отмена</button>
         </div></div>
         <div class="pt-modal" id="petGemM"><div class="pt-mbox">
             <h2>Самоцветы <img class="ic" src="assets/pet/ic-gem.3cc672d8.webp" alt=""></h2>
@@ -8309,25 +8337,36 @@ async function adminGemHistory(){
     renderShop();
   }
 
-  var heatArm=null,heatT=null,heatOpen=false;
+  var heatSel=null;
+  function heatPacks(){var st=S,left=st.heat_cap-st.heat,p=[25,100,300].filter(function(n){return n<left});p.push(left);return p}
   function renderHeatBuy(){
     var el=$('petHeat');if(!el)return;
-    var st=S;if(!st||!isUser()||st.heat==null||st.heat_cap==null||st.heat>=st.heat_cap||!st.heat_price){el.style.display='none';el.innerHTML='';return}
-    var left=st.heat_cap-st.heat,pr=st.heat_price,gems=st.gems||0;
-    var packs=[25,100,300].filter(function(n){return n<left});packs.push(left);
-    el.style.display='';el.innerHTML='<button type="button" id="petHeatT" class="pt-g" aria-expanded="'+heatOpen+'" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;text-align:left"><span>Купить тепло за самоцветы</span><span style="transition:transform .2s;transform:rotate('+(heatOpen?180:0)+'deg)">▾</span></button><div id="petHeatB" style="display:'+(heatOpen?'block':'none')+';margin-top:8px"><div class="pt-note" style="margin-bottom:6px">Ускорить рост: тепло за самоцветы ('+pr+' '+GEM+' за 1 '+HI+'). Облики открываются у взрослого дракона.</div>';
-    var row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
-    packs.forEach(function(n,ix){var cost=n*pr,last=(ix===packs.length-1&&n===left&&packs.length>1),b=document.createElement('button');b.type='button';b.className='pt-g pt-gold';b.style.cssText='flex:1 1 auto;min-width:96px;padding:8px 10px;font-size:.8rem';
-      var armed=heatArm===n;
-      b.innerHTML=armed?('Подтвердить · '+GEM+' '+fmt(cost)):((last?'До взрослого ':'')+'+'+n+' '+HI+' · '+GEM+' '+fmt(cost));
-      if(gems<cost&&!armed)b.style.opacity='.55';
-      b.onclick=function(){
-        if(gems<cost){toast('Не хватает самоцветов.');return}
-        if(heatArm!==n){heatArm=n;clearTimeout(heatT);heatT=setTimeout(function(){heatArm=null;renderHeatBuy()},4000);renderHeatBuy();return}
-        heatArm=null;clearTimeout(heatT);b.disabled=true;
-        act('pet_buy_heat',{p_n:n},function(){toast('Тепло +'+n+'. Дракон растёт!')}).catch(function(){renderHeatBuy()})};
-      row.appendChild(b)});
-    $('petHeatB').appendChild(row);$('petHeatT').onclick=function(){heatOpen=!heatOpen;renderHeatBuy()}}
+    var st=S;if(!st||!isUser()||st.heat==null||st.heat_cap==null||st.heat>=st.heat_cap||!st.heat_price){el.style.display='none';el.innerHTML='';window.petCloseM('petHeatM');return}
+    el.style.display='';
+    if(!$('petHeatOpen')){el.innerHTML='<button type="button" id="petHeatOpen" class="pt-heatpill">'+HI+'<span>Купить тепло</span></button>';$('petHeatOpen').onclick=window.petHeatOpen}
+    if($('petHeatM')&&$('petHeatM').classList.contains('pt-on'))fillHeat();
+  }
+  function fillHeat(){
+    var st=S;if(!st)return;var pr=st.heat_price,gems=st.gems||0,left=st.heat_cap-st.heat,packs=heatPacks();
+    if(heatSel==null||packs.indexOf(heatSel)<0){heatSel=null;for(var q=0;q<packs.length;q++){if(packs[q]*pr<=gems){heatSel=packs[q];break}}}
+    $('petHeatRate').innerHTML='<span class="pt-hln">1'+HI+'</span><span>=</span><span class="pt-hln">'+pr+GEM+'</span>';
+    $('petHeatBal').innerHTML='<span>У тебя:</span> '+GEM+' <b>'+fmt(gems)+'</b>';
+    var L=$('petHeatList');L.innerHTML='';
+    packs.forEach(function(n,ix){var cost=n*pr,poor=cost>gems,b=document.createElement('button');b.type='button';
+      b.className='pt-hopt'+(heatSel===n?' pt-hsel':'')+(poor?' pt-hpoor':'');
+      var last=ix===packs.length-1&&n===left;
+      b.innerHTML='<span class="pt-hl"><span class="pt-hln"><b>+'+fmt(n)+'</b>'+HI+'</span>'+(last?'<small>До взрослого</small>':'')+'</span><span class="pt-hr"><span class="pt-hln">'+GEM+'<b>'+fmt(cost)+'</b></span>'+(poor?'<small>Не хватает</small>':'')+'</span>';
+      b.onclick=function(){if(poor){toast('Не хватает самоцветов.');return}heatSel=n;fillHeat()};
+      L.appendChild(b)});
+    var go=$('petHeatGo'),more=$('petHeatMore');
+    if(heatSel==null){go.style.display='none';more.style.display='';$('petHeatSum').innerHTML=''}
+    else{go.style.display='';more.style.display='none';go.disabled=false;
+      $('petHeatSum').innerHTML='<span class="pt-hln">+'+fmt(heatSel)+HI+'</span><span>→</span><span>'+fmt(Math.min(st.heat_cap,st.heat+heatSel))+' / '+fmt(st.heat_cap)+'</span>';
+      go.innerHTML='<span>Купить</span> · '+GEM+' '+fmt(heatSel*pr);
+      go.onclick=function(){var n=heatSel;if(n==null)return;if((S.gems||0)<n*pr){toast('Не хватает самоцветов.');return}go.disabled=true;
+        act('pet_buy_heat',{p_n:n},function(){window.petCloseM('petHeatM');toast('Тепло +'+n+'. Дракон растёт!');try{playSound('success')}catch(e){}}).catch(function(){go.disabled=false})}}
+  }
+  window.petHeatOpen=function(){if(!S)return;heatSel=null;fillHeat();openM('petHeatM')};
   function renderShop(){
     var g=$('petShop');if(!g)return;
     /* АРХИВ: вещи для дракона (колпак, корона, очки, медаль) сняты с продажи, хранятся в META и в assets/pet/ — выдаются как эксклюзив на праздники. У кого уже есть — вкладка «Вещи» остаётся только для тех, чтобы надеть/снять. */
@@ -8343,15 +8382,17 @@ async function adminGemHistory(){
     list.forEach(function(it){
       var m=META[it.key],d=document.createElement('div'),isEq=it.slot==='skin'?skinOf(S)===it.key:eq[it.slot]===it.key;
       var skLock=it.slot==='skin'&&!(S&&S.stage>=5);
-      d.className='pt-item'+(isEq&&!skLock?' pt-eq':'')+(skLock?' pt-skl':'');
+      d.className='pt-item'+(isEq&&!skLock?' pt-eq':'')+(skLock&&it.key!=='sk_gold'?' pt-skl':'')+(skLock&&it.key==='sk_gold'?' pt-sklg':'');
       var pv;
-      if(m.sk)pv='<img class="pt-skp'+(skLock?' pt-blur':'')+'" src="'+B+SKT[it.key]+'" alt="" loading="lazy">';
+      var skHide=skLock&&it.key!=='sk_gold';
+      if(m.sk)pv='<img class="pt-skp'+(skHide?' pt-blur':'')+'" src="'+B+SKT[it.key]+'" alt="" loading="lazy">';
       else if('bg' in m)pv=m.bg?'<img class="pt-bgp" src="'+B+m.bg+'" alt="" loading="lazy">':'<span class="pt-bgp pt-bgbasic"></span>';
       else if('fl' in m)pv='<img class="pt-flp" src="'+B+PET.floor+'" style="filter:'+m.fl+'" alt="" loading="lazy">';
       else if(m.ff){var fv=(it.status==='owned'?VARS[it.key]:PVV[it.key])==='f';pv='<button type="button" class="pt-vb pt-vl" aria-label="Сменить версию">‹</button><img src="'+B+(fv?m.ff:m.f)+'" alt="" loading="lazy"><button type="button" class="pt-vb pt-vr" aria-label="Сменить версию">›</button>'}
       else pv='<img src="'+B+m.f+'" alt="" loading="lazy">';
-      d.innerHTML='<div class="pt-pv'+(m.ff?' pt-pvv':'')+'">'+pv+'</div><b>'+esc(skLock&&it.key==='sk_gold'?'???':m.n)+'</b>';
-      if(m.sk&&SKBON[it.key]&&!(skLock&&it.key==='sk_gold')){var sb=SKBON[it.key],sm2=document.createElement('small');sm2.style.cssText='display:block;font-size:10.5px;line-height:1.3;opacity:.85;margin-top:2px';sm2.innerHTML='❤️+'+sb[0]+'% 🛡️+'+sb[1]+'% ⚔️+'+sb[2]+'%'+(sb[3]?'<br>✨ '+sb[3]+'<br>🔰 '+sb[4]:'');d.appendChild(sm2)}
+      d.innerHTML='<div class="pt-pv'+(m.ff?' pt-pvv':'')+'">'+pv+'</div><b>'+esc(m.n)+'</b>';
+      if(m.sk&&SKBON[it.key]){var sb=SKBON[it.key],sm2=document.createElement('small');sm2.style.cssText='display:block;font-size:10.5px;line-height:1.3;opacity:.85;margin-top:2px';sm2.innerHTML='❤️+'+sb[0]+'% 🛡️+'+sb[1]+'% ⚔️+'+sb[2]+'%'+(sb[3]?'<br>✨ '+sb[3]+'<br>🔰 '+sb[4]:'');d.appendChild(sm2)}
+      if(skLock&&it.key==='sk_gold'){var lg=document.createElement('small');lg.className='pt-lgn';lg.textContent='Таким станет твой дракон';d.querySelector('b').appendChild(lg)}
       var meta=document.createElement('div'),b=document.createElement('button');b.type='button';
       if(skLock){meta.innerHTML='<span class="pt-lk">'+IC('lock')+' откроется на этапе 5</span>';b.textContent='Закрыто';b.disabled=true}
       else if(it.status==='login'){meta.innerHTML='<span class="pt-lk">'+IC('lock')+' нужен вход</span>';b.textContent='Войти';b.onclick=function(){try{requireAuth()}catch(e){}}}
@@ -8520,7 +8561,7 @@ try{(function(){
   P(/^\. У тебя: (.+)\.$/,function(m){return ". Sizda: "+m[1]+"."},function(m){return ". You have: "+m[1]+"."});
   P(/^Дракон подарил \+(\d+) искр!$/,function(m){return "Ajdaho +"+m[1]+" uchqun hadya qildi!"},function(m){return "The dragon gave +"+m[1]+" sparks!"});
   P(/^(.+) вылупился!$/,function(m){return m[1]+" tuxumdan chiqdi!"},function(m){return m[1]+" has hatched!"});
-  Object.assign(UZ_EXACT,{'Твой баланс:':'Balansingiz:','Выбрано':'Tanlangan','Выбрать':'Tanlash','Звёздное':'Yulduzli','Королевское':'Qirollik','Грозовое':'Momaqaldiroq','Фениксовое':'Feniks','Классическое':'Klassik','Классика':'Klassika','Хрусталь':'Billur','Золото':'Oltin','Гроза':'Momaqaldiroq','Феникс':'Feniks','Взрослое':'Katta','Плодоносящее':'Hosilli'});Object.assign(EN_EXACT,{'Твой баланс:':'Your balance:','Выбрано':'Selected','Выбрать':'Select','Звёздное':'Starry','Королевское':'Royal','Грозовое':'Thunder','Фениксовое':'Phoenix','Классическое':'Classic','Классика':'Classic','Хрусталь':'Crystal','Золото':'Gold','Гроза':'Storm','Феникс':'Phoenix','Взрослое':'Mature','Плодоносящее':'Fruiting'});
+  Object.assign(UZ_EXACT,{'Твой баланс:':'Balansingiz:','Выбрано':'Tanlangan','Выбрать':'Tanlash','Звёздное':'Yulduzli','Королевское':'Qirollik','Грозовое':'Momaqaldiroq','Фениксовое':'Feniks','Классическое':'Klassik','Классика':'Klassika','Хрусталь':'Billur','Золото':'Oltin','Гроза':'Momaqaldiroq','Феникс':'Feniks','Взрослое':'Katta','Плодоносящее':'Hosilli'});Object.assign(UZ_EXACT,{"Таким станет твой дракон": "Ajdahoingiz shunday bo'ladi", "Купить тепло": "Issiqlik sotib olish", "Тепло ускоряет рост дракона. Облики открываются у взрослого дракона.": "Issiqlik ajdaho o'sishini tezlashtiradi. Ko'rinishlar katta ajdahoda ochiladi.", "У тебя:": "Sizda:", "До взрослого": "Kattagacha", "Не хватает": "Yetmaydi", "Пополнить самоцветы": "Marjonlarni to'ldirish"});Object.assign(EN_EXACT,{"Таким станет твой дракон": "Your dragon will look like this", "Купить тепло": "Buy warmth", "Тепло ускоряет рост дракона. Облики открываются у взрослого дракона.": "Warmth speeds up your dragon's growth. Looks unlock when the dragon is an adult.", "У тебя:": "You have:", "До взрослого": "To adult", "Не хватает": "Not enough", "Пополнить самоцветы": "Top up gems"});Object.assign(EN_EXACT,{'Твой баланс:':'Your balance:','Выбрано':'Selected','Выбрать':'Select','Звёздное':'Starry','Королевское':'Royal','Грозовое':'Thunder','Фениксовое':'Phoenix','Классическое':'Classic','Классика':'Classic','Хрусталь':'Crystal','Золото':'Gold','Гроза':'Storm','Феникс':'Phoenix','Взрослое':'Mature','Плодоносящее':'Fruiting'});
   P(/^(.+) · (Яйцо|Яйцо с трещинами|Малыш|Подросток|Взрослый|Легендарный)$/,function(m){return m[1]+" · "+UZX[m[2]]},function(m){return m[1]+" · "+ENX[m[2]]});
   P(/^(\d[\d\s]*) самоцветов$/,function(m){return m[1]+" marjon"},function(m){return m[1]+" gems"});
   P(/^Самоцветы: (\d+) шт\.$/,function(m){return "Marjonlar: "+m[1]+" dona"},function(m){return "Gems: "+m[1]});
