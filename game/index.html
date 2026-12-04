@@ -1125,7 +1125,7 @@ var SKB={sk_gold:{n:'Золотой король',hp:.05,arm:.05,dmg:.05},
  sk_frost:{n:'Лунный лёд',hp:.08,arm:.10,dmg:.10,mg:'moonfrost',ps:'p_rime'},
  sk_cosmic:{n:'Космический страж',hp:.08,arm:.06,dmg:.18,mg:'starfall',ps:'p_gravity'},
  sk_clock:{n:'Часовой',hp:.10,arm:.10,dmg:.10,mg:'timestop',ps:'p_rewind'}};
-var SKN={stoneskin:{n:'Каменная кожа',d:'6 с: щит поглощает 25% макс. здоровья'},moonfrost:{n:'Лунная стужа',d:'Замораживает всех врагов на 4 с (босс 3 с)'},starfall:{n:'Звёздопад',d:'8 метеоров по площади, двойной урон'},timestop:{n:'Остановка времени',d:'Все враги замирают на 3 с, перезарядки −30%'},
+var SKN={stoneskin:{n:'Каменная кожа',d:'6 с: щит поглощает 25% макс. здоровья'},moonfrost:{n:'Лунная стужа',d:'Замораживает всех врагов на 4 с (босс 3 с)'},starfall:{n:'Звёздопад',d:'8 метеоров по площади, двойной урон'},timestop:{n:'Остановка времени',d:'Все враги замирают на 5 с (босс 4 с), перезарядки −30%'},
  p_harden:{n:'Закалка',d:'Каждый удар по дракону: броня +3% на 5 с (до 5 раз)',ps:1},p_rime:{n:'Иней',d:'12% шанс: удар дракона замедляет врага на 3 с',ps:1},p_gravity:{n:'Притяжение',d:'+15% урона по боссам',ps:1},p_rewind:{n:'Перемотка',d:'Раз за бой: при смертельном ударе вернёт 25% здоровья',ps:1}};
 Object.keys(SKN).forEach(function(k){BYID[k]={id:k,n:SKN[k].n,d:SKN[k].d};SKI[k]=img(SKIMG[k])});
 EM.stoneskin='🪨';EM.moonfrost='🌙';EM.starfall='🌠';EM.timestop='⏳';
@@ -1263,9 +1263,9 @@ function castSpell(id){
       st.mets.push({x1:tx+W*.3,y1:-40,x2:tx,y2:ty,t:0,dur:.5,m:m*2,fx:skOk('sm')?2:0})}})})(si)}
     st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Звёздопад',col:'#d0a8ff'});
   }else if(id==='timestop'){
-    en.forEach(function(e){e.stun=Math.max(e.stun,3);burst(e.x,e.y-20,'w',10)});
+    en.forEach(function(e){var dd=(e.boss||e.raidB)?4:5;e.stun=Math.max(e.stun||0,dd);e.tsT=e.tsM=e.stun;burst(e.x,e.y-20,'w',10)});
     if(st.scd)for(var ti in st.scd)if(st.scd[ti]>0)st.scd[ti]*=.7;
-    st.tsfx={t:0,life:3.2};if(!skOk('ts')){st.flashT=.5;st.rings.push({x:dp.x,y:dp.y,t:0,life:.9,maxR:W*1.3,col:'255,220,120',w:8,rays:1})}st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Время остановлено',col:'#ffe08a'});
+    st.tsfx={t:0,life:1.5};if(!skOk('ts')){st.flashT=.5;st.rings.push({x:dp.x,y:dp.y,t:0,life:.9,maxR:W*1.3,col:'255,220,120',w:8,rays:1})}st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Время остановлено',col:'#ffe08a'});
   }else if(id==='heal'){
     if(st.duel){st.dhp=Math.min(st.dmax,st.dhp+st.dmax*.2);st.lives=Math.ceil(st.dhp/st.dmax*10)}else st.lives=Math.min(MAXL(),st.lives+2);st.em.push({type:'heal',t:0,dur:.9});st.rings.push({x:dp.x,y:dp.y,t:0,life:.6,maxR:W*.24,col:'140,255,160',w:6});st.fx.push({x:dp.x,y:dp.y-H*.1,t:0,txt:st.duel?'+20%':'+2',ic:'heart',col:'#7dffa0'});
   }
@@ -1384,7 +1384,7 @@ function update(dt){
     if(e.poison>0){e.poison-=dt;tick(e,dt*(e.boss?9:14)*(e.pm||1),'poison');if(Math.random()<dt*14)emit(e.x+(Math.random()-.5)*20,e.y-Math.random()*26,{c:'p',vy:-40,life:.8,s:7,grow:.5})}
     if(e.ifx!=null){e.ifx+=dt;if(e.ifx>.9)e.ifx=null}if(e.ish!=null){e.ish+=dt;if(e.ish>.8)e.ish=null}
     if(e.frost>0){e.fzA=Math.min(1,(e.fzA||0)+dt*4);e.frost-=dt;if(e.frost<=0){e.fzA=0;if(ICEFX.sok&&e.hp>0)e.ish=0}}
-    if(e.curse>0)e.curse-=dt;
+    if(e.curse>0)e.curse-=dt;if(e.tsT>0)e.tsT=Math.min(e.tsT-dt,e.stun>0?e.stun:0);
     if(e.push>0){var mv=Math.min(e.push,W*1.2*dt);e.x+=mv;e.push-=mv}
     var mm=1;if(e.stun>0){e.stun-=dt;mm=0}else if(e.slow>0){e.slow-=dt;mm=0.35}
     if(st.duel)duelEnemy(e,dt,mm);else e.x-=e.sp*mm*dt});
@@ -2000,6 +2000,7 @@ function draw(){
     else if(e.frost>0){ctx.save();var iw=Math.max(r*2,(e.sw||r*2)*.78),ih=(e.top||r*2)+r*.5,ix=e.x-iw/2,iy=y+r*.9-ih;
       ctx.fillStyle='rgba(150,215,255,.34)';ctx.strokeStyle='rgba(225,247,255,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ix+8,iy);ctx.lineTo(ix+iw-8,iy);ctx.lineTo(ix+iw,iy+10);ctx.lineTo(ix+iw,iy+ih-6);ctx.lineTo(ix+iw-8,iy+ih);ctx.lineTo(ix+8,iy+ih);ctx.lineTo(ix,iy+ih-10);ctx.lineTo(ix,iy+8);ctx.closePath();ctx.fill();ctx.stroke();
       ctx.strokeStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.moveTo(ix+iw*.22,iy+ih*.12);ctx.lineTo(ix+iw*.22,iy+ih*.5);ctx.stroke();ctx.restore()}
+    if(e.tsT>0&&e.hp>0){var tr=Math.max(r*1.05,(e.sw||r*2)*.42),tcy=y+r*.9-((e.top||r*2)+r*.5)*.5,ta=Math.min(1,e.tsT/.3,(e.tsM-e.tsT)/.2+.3),now=performance.now()/1000;ctx.save();ctx.globalAlpha=.7*ta;ctx.globalCompositeOperation='lighter';var gr=ctx.createRadialGradient(e.x,tcy,tr*.2,e.x,tcy,tr*1.1);gr.addColorStop(0,'rgba(255,215,120,0)');gr.addColorStop(.75,'rgba(255,200,90,.16)');gr.addColorStop(1,'rgba(255,190,70,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(e.x,tcy,tr*1.1,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';ctx.strokeStyle='rgba(255,224,138,.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(e.x,tcy,tr,0,7);ctx.stroke();ctx.lineWidth=2;for(var ti=0;ti<12;ti++){var an=ti/12*6.283,l1=ti%3?.9:.82;ctx.beginPath();ctx.moveTo(e.x+Math.cos(an)*tr*l1,tcy+Math.sin(an)*tr*l1);ctx.lineTo(e.x+Math.cos(an)*tr,tcy+Math.sin(an)*tr);ctx.stroke()}var ha=-1.571+(1-e.tsT/e.tsM)*6.283;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(e.x,tcy);ctx.lineTo(e.x+Math.cos(ha)*tr*.7,tcy+Math.sin(ha)*tr*.7);ctx.stroke();ctx.restore()}
     if((e.ifx!=null&&ICEFX.bok)||(e.ish!=null&&ICEFX.sok)){var iw4=Math.max(r*2,(e.sw||r*2)*.78),bw4=iw4*2.5,bh4=bw4*.66,sh4=e.ish!=null&&ICEFX.sok,kk4=sh4?e.ish/.8:e.ifx/.9,n4=sh4?8:14,fi4=Math.min(n4-1,Math.floor(kk4*n4));ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=kk4>.7?Math.max(0,1-(kk4-.7)/.3):1;ctx.drawImage(sh4?ICEFX.s:ICEFX.b,0,fi4*264,400,264,e.x-bw4/2,y+r*.9-bh4*.722,bw4,bh4);ctx.restore()}
     if(e.slow>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(190,130,255,.85)';ctx.lineWidth=2.5;var ta=performance.now()/220;for(var q=0;q<3;q++){ctx.beginPath();ctx.ellipse(e.x,y-e.top*.9,r*.9,r*.3,0,ta+q*2.09,ta+q*2.09+1.2);ctx.stroke()}ctx.restore()}
     var bw2=Math.max(r*1.7,28);ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(e.x-bw2/2,y-e.top-8,bw2,5);
