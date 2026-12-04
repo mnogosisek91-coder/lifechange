@@ -378,7 +378,7 @@ button.b .ic,.cc button .ic,button.g .ic{filter:drop-shadow(0 0 1px #3a2200) dro
 #home #bagbtn .tvl{margin:0;background:none;border:0;padding:0;font-size:11px;font-weight:800;color:#ffd166;line-height:1}
 #home .bld .bt{bottom:auto;top:100%;margin-top:3px}
 .kraid{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 4px;padding:8px 12px;border-radius:16px;border:2px solid #ff7a4a;background:linear-gradient(135deg,#4a1624,#1b1442);box-shadow:0 0 14px rgba(255,100,60,.35);color:#fff;text-align:left;font-family:inherit;cursor:pointer}
-.kraid img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));flex:none}.kraid div{flex:1;min-width:0}.kraid b{display:block;font-size:16px;color:#ffd166}.kraid span{display:block;font-size:12px;opacity:.85}.kraid i{font-style:normal;font-size:26px;color:#ffd166}
+.kraid img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));flex:none}.kraid div{flex:1;min-width:0}.kraid b{display:block;font-size:16px;color:#ffd166}.rdsub0{margin:-6px 0 6px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#f6dc9a;opacity:.8}.kraid span{display:block;font-size:12px;opacity:.85}.kraid i{font-style:normal;font-size:26px;color:#ffd166}
 .rdmsg{color:#ffd166;text-align:center;margin:6px 0;font-weight:700}.rdtxt{font-size:13.5px;margin:6px 0;line-height:1.45}
 .rdbank{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;margin:8px 0;border-radius:14px;border:1.5px solid #7ee081;background:rgba(40,90,60,.35)}.rdbank div{flex:1 1 100%}.rdbank .b{flex:1 1 100%}.rdbank b{display:block}.rdbank span{font-size:12px;opacity:.85}.rdbank .b{width:auto;margin:0;padding:10px 12px;font-size:13px}
 .rdst{display:grid;gap:8px}.rds{display:grid;grid-template-columns:70px 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;padding:8px 10px;border-radius:14px;border:1.5px solid #e9b949;background:linear-gradient(135deg,#2a1f5c,#1b1442)}.rds img{grid-row:1/4;width:70px;height:70px;object-fit:contain}.rds b{font-size:14px}.rds span{font-size:12px;opacity:.8}.rds .b{margin:4px 0 0;padding:8px;font-size:13px}.rds.lk{opacity:.55;border-color:#3a4478}.rds.lk img{filter:grayscale(1) brightness(.6)}
@@ -2595,15 +2595,15 @@ function raidRpc(fn,args,ok){if(!CLS()||!plCl){raidMsg='Рейд доступе�
   plCl.rpc(fn,args||{}).then(function(q){if(q.error){raidMsg=raidErr(q.error);return showRaid(true)}ok(q.data)}).catch(function(){raidMsg='Нет связи';showRaid(true)})}
 function raidImg(s,l){return RAID_IMG['rb'+s+(l>=6?'r':'')]}
 function raidCardH(){return CLS()?'<div id="kRaidW">'+raidCardI()+'</div>':''}
-function raidCardI(){if(!RAID||!RAID.max_stage)return '';var r=RAID&&RAID.raid,s=r?r.stage:1,sub=r?(r.done?'Все 50 уровней пройдены!':'Этап '+r.stage+' · ур. '+raidGl(r.stage,r.lvl)+' / 50 · ещё '+raidLeft(r.ends_at)):'Общий босс клана: бейте вместе';
-  return '<button class="kraid" id="kRaid"><img alt="" src="'+raidImg(s,r?r.lvl:1)+'"><div><b>⚔️ Рейд клана</b><span id="kRaidS">'+sub+'</span></div><i>›</i></button>'}
+function raidCardI(){if(!RAID||!RAID.max_stage)return '';var r=RAID&&RAID.raid,s=r?r.stage:1,sub=r?(r.done?'Все 50 уровней пройдены!':'Этап '+r.stage+' · ур. '+raidGl(r.stage,r.lvl)+' / 50 · ещё '+raidLeft(r.ends_at)):'Рейд клана: общий босс, бейте вместе';
+  return '<button class="kraid" id="kRaid"><img alt="" src="'+raidImg(s,r?r.lvl:1)+'"><div><b>Пробуждение древних</b><span id="kRaidS">'+sub+'</span></div><i>›</i></button>'}
 function raidCardBind(){var b=document.getElementById('kRaid');if(b)b.onclick=function(){showRaid()};
   if(CLS()&&plCl&&document.getElementById('kRaidW')&&Date.now()-RAIDAt>60000){RAIDAt=Date.now();plCl.rpc('raid_get',{}).then(function(q){if(q&&!q.error&&q.data){RAID=q.data;var w=document.getElementById('kRaidW');if(w){w.innerHTML=raidCardI();var nb=document.getElementById('kRaid');if(nb)nb.onclick=function(){showRaid()}}}}).catch(function(){})}}
 function showRaid(noFetch){setMode('clan');hud();
-  if(!noFetch||!RAID){if(CLS()&&plCl){screen('<div class="hdr"><h2>⚔️ Рейд клана</h2></div>'+resRow(1)+'<p class="qinfo" style="text-align:center;margin:24px 0">Загрузка…</p>',true);
+  if(!noFetch||!RAID){if(CLS()&&plCl){screen('<div class="hdr"><h2>⚔️ Пробуждение древних</h2></div><p class="rdsub0">Рейд клана</p>'+resRow(1)+'<p class="qinfo" style="text-align:center;margin:24px 0">Загрузка…</p>',true);
     return plCl.rpc('raid_get',{}).then(function(q){if(q.error){raidMsg=raidErr(q.error);RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}}}else{RAID=q.data;RAIDAt=Date.now()}showRaid(true)}).catch(function(){raidMsg='Нет связи';RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}};showRaid(true)})}
     RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}}}
-  var d=RAID,r=d.raid,h='<div class="hdr"><h2>⚔️ Рейд клана</h2></div>'+resRow(1);
+  var d=RAID,r=d.raid,h='<div class="hdr"><h2>⚔️ Пробуждение древних</h2></div><p class="rdsub0">Рейд клана</p>'+resRow(1);
   if(raidMsg)h+='<p class="rdmsg">'+raidMsg+'</p>';raidMsg='';
   if(d.bank&&d.bank.levels>0)h+='<div class="rdbank"><div><b>🎁 Награды рейда</b><span>Пройдено уровней с твоим участием: '+d.bank.levels+'</span></div><button class="b" id="rCl">Забрать +'+raidFmt(d.bank.gold)+' 🪙</button></div>';
   if(!r){
