@@ -1,4 +1,4 @@
-// LifeChange: ответы Telegram-бота (@LifeChangeAuth_bot). Supabase -> Edge Functions -> tg-bot
+// LifeChange: ответы Telegram-бота (@LifeChangeAuth_bot). Supabase -> Edge Functions -> tg-bot -> файл index.ts
 // Токен берётся из того же секрета TELEGRAM_BOT_TOKEN, что и у telegram-auth (в код его не вставлять!).
 // Настройка вебхука: один раз открыть в браузере  .../functions/v1/tg-bot?setup=1
 // На вход на сайте (telegram-auth) эта функция никак не влияет.
@@ -97,15 +97,13 @@ export async function handle(req: Request, token: string, selfUrl: string): Prom
   return new Response('ok')
 }
 
-if (import.meta.main) {
-  Deno.serve(async (req) => {
-    try {
-      const token = Deno.env.get('TELEGRAM_BOT_TOKEN')
-      if (!token) return new Response('no_bot_token', { status: 500 })
-      const base = Deno.env.get('SUPABASE_URL') || ''
-      return await handle(req, token, base + '/functions/v1/tg-bot')
-    } catch (_e) {
-      return new Response('ok') // Telegram не должен повторять запрос бесконечно
-    }
-  })
-}
+Deno.serve(async (req) => {
+  try {
+    const token = Deno.env.get('TELEGRAM_BOT_TOKEN')
+    if (!token) return new Response('no_bot_token', { status: 500 })
+    const base = Deno.env.get('SUPABASE_URL') || ''
+    return await handle(req, token, base + '/functions/v1/tg-bot')
+  } catch (_e) {
+    return new Response('ok') // Telegram не должен повторять запрос бесконечно
+  }
+})
