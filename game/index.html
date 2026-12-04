@@ -377,6 +377,16 @@ button.b .ic,.cc button .ic,button.g .ic{filter:drop-shadow(0 0 1px #3a2200) dro
 #home #bagbtn img.bgi{width:42px!important;height:42px!important;margin:0}
 #home #bagbtn .tvl{margin:0;background:none;border:0;padding:0;font-size:11px;font-weight:800;color:#ffd166;line-height:1}
 #home .bld .bt{bottom:auto;top:100%;margin-top:3px}
+.kraid{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 4px;padding:8px 12px;border-radius:16px;border:2px solid #ff7a4a;background:linear-gradient(135deg,#4a1624,#1b1442);box-shadow:0 0 14px rgba(255,100,60,.35);color:#fff;text-align:left;font-family:inherit;cursor:pointer}
+.kraid img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));flex:none}.kraid div{flex:1;min-width:0}.kraid b{display:block;font-size:16px;color:#ffd166}.kraid span{display:block;font-size:12px;opacity:.85}.kraid i{font-style:normal;font-size:26px;color:#ffd166}
+.rdmsg{color:#ffd166;text-align:center;margin:6px 0;font-weight:700}.rdtxt{font-size:13.5px;margin:6px 0;line-height:1.45}
+.rdbank{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;margin:8px 0;border-radius:14px;border:1.5px solid #7ee081;background:rgba(40,90,60,.35)}.rdbank div{flex:1 1 100%}.rdbank .b{flex:1 1 100%}.rdbank b{display:block}.rdbank span{font-size:12px;opacity:.85}.rdbank .b{width:auto;margin:0;padding:10px 12px;font-size:13px}
+.rdst{display:grid;gap:8px}.rds{display:grid;grid-template-columns:70px 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;padding:8px 10px;border-radius:14px;border:1.5px solid #e9b949;background:linear-gradient(135deg,#2a1f5c,#1b1442)}.rds img{grid-row:1/4;width:70px;height:70px;object-fit:contain}.rds b{font-size:14px}.rds span{font-size:12px;opacity:.8}.rds .b{margin:4px 0 0;padding:8px;font-size:13px}.rds.lk{opacity:.55;border-color:#3a4478}.rds.lk img{filter:grayscale(1) brightness(.6)}
+.rdboss{position:relative;text-align:center;padding:10px 10px 12px;margin:8px 0;border-radius:18px;border:2px solid #e9b949;background:radial-gradient(circle at 50% 40%,#3b2a7a,#141033 75%);overflow:hidden}.rdboss.rg{border-color:#ff6b4a;background:radial-gradient(circle at 50% 40%,#6a2020,#1a0c1c 75%);box-shadow:0 0 18px rgba(255,90,50,.45)}
+.rdboss img{height:190px;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}.rdt{font-size:12px;font-weight:800;color:#f6dc9a;letter-spacing:.5px}.rdt b{color:#ff7a5a}.rdn{font-size:19px;font-weight:900;margin:2px 0 8px}
+.rdhp{position:relative;height:20px;border-radius:10px;background:#0b0e24;border:1px solid rgba(255,255,255,.15);overflow:hidden}.rdhp i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff3b3b,#ff9a3c)}.rdhp span{position:relative;font-size:12px;font-weight:800;line-height:20px;text-shadow:0 1px 2px #000}.rdsub{font-size:12px;opacity:.8;margin-top:6px}
+.rdab{display:grid;gap:6px}.rdab div{padding:7px 10px;border-radius:12px;background:rgba(30,41,59,.85);border:1px solid rgba(255,255,255,.12)}.rdab div.off{opacity:.5}.rdab b{display:block;font-size:13px;color:#ffb36b}.rdab span{font-size:12px;opacity:.85}
+.rdrow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #2c3562;font-size:13px}.rdrow:first-child{border-top:0}.rdrow.me{color:#ffd166;font-weight:800}
 </style></head><body>
 <div id="splash"><img alt="" src="assets/2692e8dba5.webp"><b>Хранитель привычек</b><i></i></div>
 <div id="app">
@@ -631,13 +641,13 @@ function duelInit(o){var sp=bLv('spring');st.duel=true;st.dmax=Math.round((100+d
 function bossK(){var ch=st.dch||1,C=CAMP[ch-1];return (st.camp&&!st.rv&&st.cbk?st.cbk:1)*75*(120+28*ch)/(2300*(C.hp+C.hpg*9)*HARDH)*(ch===6?.8:ch===18?1.3:ch===19?1.6:ch>20?2+.2*(ch-20):ch>=20?2:1)}
 function dspawn(def,boss,slot){var e={d:def,age:0,x:W+60+Math.random()*50,sx:slot.x,y:slot.y,l:0,hp:def.hp*st.hpm*(st.rv?1:EHP)*(boss?bossK():(0.9+Math.random()*0.3)*(1+.09*Math.max(0,(st.dch||1)-6))),sp:0,stun:0,slow:0,poison:0,frost:0,push:0,boss:!!boss,wob:Math.random()*6,hit:0,lunge:0};
   e.ai=(boss?3.4:Math.min(3.2,Math.max(1.6,3.6-def.sp/40)))/(st.cfg.spd||1)*(1+.08*PS('aura'));e.atk=1.2+Math.random()*1.4;e.max=e.hp;st.en.push(e)}
-function duelNext(){if(st.bossSpawned)return;
+function duelNext(){if(st.raid){if(!st.bossSpawned){st.bossSpawned=true;raidSpawn()}return}if(st.bossSpawned)return;
   if(st.dw<st.dwn){var i=st.dw++,n=Math.min(3,1+Math.floor((st.dlv-1)/3)+(i%2)),ids=st.cfg.pool,sl=duelSlots(n);
     for(var k=0;k<n;k++){var id=ids[Math.floor(Math.random()*ids.length)];dspawn(ENEMIES.filter(function(x){return x.id===id})[0],false,sl[k])}
     st.fx.push({x:W/2,y:H*.3,t:0,txt:'Волна '+st.dw+' / '+st.dwn,col:'#9fe8ff',big:1,sz:30})}
   else if(st.dboss){st.bossSpawned=true;var bdef=BOSSES[st.cfg.boss];if(st.rv)bdef=Object.assign({},bdef,{id:'rival',name:st.rv.n+' · ур.'+st.rv.lv,r:50});dspawn(bdef,true,{x:W*.72,y:H*.64});if(st.rv){var re=st.en[st.en.length-1];re.hp*=st.rv.r*(1+.05*Math.max(0,st.dch-6));re.max=re.hp;re.rv=st.rv;re.cast=4+Math.random()*2}st.fx.push({x:W/2,y:H*.3,t:0,txt:'БОСС!',col:'#ff4a4a',big:1})}
   else{st.bossSpawned=true;st.bossGone=true}}
-function duelHit(e){var dp=dragonPos();if(st.stealth>0){st.fx.push({x:dp.x,y:dp.y-H*.1,t:0,txt:'Мимо!',col:'#c8a0ff'});return}var n=Math.max(1,Math.round(st.cfg.edm*(e.rv?e.rv.r*(1+.06*Math.max(0,st.dch-6)):1)*(e.boss?1.9*((st.dch||1)>=18?1+.6*(st.dch-17):1):.8+e.d.hp/90)*(.9+Math.random()*.2)*(1-dsArm())*(e.curse>0?.8:1)));
+function duelHit(e){var dp=dragonPos();if(st.stealth>0){st.fx.push({x:dp.x,y:dp.y-H*.1,t:0,txt:'Мимо!',col:'#c8a0ff'});return}var n=Math.max(1,Math.round(st.cfg.edm*(e.rv?e.rv.r*(1+.06*Math.max(0,st.dch-6)):1)*(e.boss?1.9*((st.dch||1)>=18?1+.6*(st.dch-17):1):.8+e.d.hp/90)*(.9+Math.random()*.2)*(1-dsArm())*(e.curse>0?.8:1)*(st.hm||1)));
   if(st.shield>0){st.shield-=e.boss?Math.min(2,st.shield):1;st.wallHit=.35;st.fx.push({x:dp.x,y:dp.y-H*.08,t:0,txt:'',ic:'shield',col:'#9fd8ff'});burst(dp.x+W*.1,dp.y,'s',14);n=Math.max(1,Math.round(n*.4))}
   if(hasP('p_harden')){n=Math.max(1,Math.round(n*(1-.03*(st.hardN||0))));st.hardN=Math.min(5,(st.hardN||0)+1);st.hardT=5}
   if(st.stone>0&&st.stoneHp>0){var ab=Math.min(n,st.stoneHp);st.stoneHp-=ab;n-=ab;st.fx.push({x:dp.x,y:dp.y-H*.1,t:0,txt:'Щит -'+Math.round(ab),col:'#c9b8a8'});burst(dp.x+W*.08,dp.y,'s',8);if(n<=0){st.dhit=.2;return}}
@@ -649,6 +659,7 @@ function duelEnemy(e,dt,mm){
   if(e.x>e.sx+1){e.x=Math.max(e.sx,e.x-W*1.2*dt);return}
   e.x=e.sx;if(e.lunge>0)e.lunge-=dt;e.atk-=dt*mm;
   if(e.atk<=0){e.atk=e.ai*(0.9+Math.random()*.2);e.lunge=.4;st.later.push({t:.2,fn:function(){if(e.hp>0&&st.running)duelHit(e)}})}
+  if(e.raidB)raidAI(e,dt,mm);
   if(e.rv){if(e.rvSh>0)e.rvSh-=dt;e.cast-=dt*mm;if(e.cast<=0&&e.hp>0&&!(e.stun>0)){e.cast=6+Math.random()*3;var k=Math.floor(Math.random()*3),ex=e.x,ey=e.y-H*.2;
     if(k===0){st.fx.push({x:ex,y:ey,t:0,txt:'Огонь!',col:'#ff8a3c'});st.later.push({t:.45,fn:function(){if(e.hp>0&&st.running){duelHit(e);duelHit(e)}}})}
     else if(k===1){e.rvSh=2.5;st.fx.push({x:ex,y:ey,t:0,txt:'Щит!',col:'#9fd8ff'})}
@@ -658,7 +669,7 @@ function stoneDraw(x,y,D){var sf=st.stfx;if(!sf||!skOk('st'))return;var d=SKFXD.
 function drawDuelDragon(){var q=duelDr(),dr=IMG.dragon,tm=performance.now()/1000;
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(q.x,q.feet+4,q.dw*.42,H*.02,0,0,7);ctx.fill();
   if(dr.complete&&dr.naturalWidth){var bob=Math.sin(tm*2.2)*3,sk=st.dhit>0?Math.sin(tm*60)*5*st.dhit/.35:0;ctx.save();ctx.globalAlpha=st.stealth>0?.28:(st.dhit>0?.75:1);if(st.ambush){ctx.shadowColor='#ffe066';ctx.shadowBlur=24}var lo=dlgOff();ctx.translate(q.x+sk+lo,0);if(DFLIP)ctx.scale(-1,1);ctx.drawImage(dr,-q.dw/2,q.feet-q.dh+bob,q.dw,q.dh);ctx.restore();dlgFlash(q.x+lo+q.dw*.02,q.feet-q.dh*.66+bob,q.dw*.15)}
-  stBadge(q.x+q.dw*.42,q.feet-q.dh*.78);
+  stBadge(q.x+q.dw*.42,q.feet-q.dh*.78);if(st.raid)raidHud();
   if(st.shield>0&&SHFX.sok){var cy=q.feet-q.dh*.5,rr=q.dh*.62,al=Math.min(1,.5+st.shield/6*.5),tm2=performance.now()/1000,D=rr*2.2*(1+.02*Math.sin(tm2*3));ctx.save();ctx.globalAlpha=al;ctx.drawImage(SHFX.s,q.x-D/2,cy-D/2,D,D);if(st.wallHit>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,st.wallHit/.35)*.9;ctx.drawImage(SHFX.s,q.x-D/2,cy-D/2,D,D)}ctx.restore()}
   else if(st.shield>0){var cy=q.feet-q.dh*.5,rr=q.dh*.62,al=Math.min(1,.4+st.shield/6*.6);var g=ctx.createRadialGradient(q.x,cy,rr*.6,q.x,cy,rr);g.addColorStop(0,'rgba(150,215,255,0)');g.addColorStop(1,'rgba(150,215,255,'+(.4*al+(st.wallHit>0?.3:0))+')');ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,cy,rr,0,7);ctx.fill();ctx.strokeStyle='rgba(200,240,255,'+(.8*al)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.x,cy,rr,0,7);ctx.stroke()}
   if(st.stfx)stoneDraw(q.x,q.feet-q.dh*.5,q.dh*1.5);
@@ -1081,7 +1092,7 @@ var SKI={};Object.keys(SKIMG).forEach(function(k){SKI[k]=img(SKIMG[k])});
 (function(){document.getElementById('rlPaw').src=UIIMG.paw;var pb=document.querySelector('#rl .pawbox'),ids=Object.keys(SKIMG).slice(0,6);ids.forEach(function(id,i){var im=document.createElement('img');im.className='fc';im.alt='';im.src=SKIMG[id];im.style.setProperty('--dx',((i-2.5)*16)+'px');im.style.setProperty('--rt',((i%2?1:-1)*(20+i*8))+'deg');im.style.animationDelay=(i*.22)+'s';pb.appendChild(im)})})();
 var atkEl=document.getElementById('atk');if(UIIMG.atk){atkEl.firstChild.innerHTML=IC('atk');atkEl.classList.add('im')}
 function manualAtk(){if(!st||!st.running||!st.duel||st.atkT>0||st.stealth>0)return;var dp=dragonPos(),tg=null;st.en.forEach(function(e){if(e.x>10&&e.x<W+10&&(!tg||e.x<tg.x))tg=e});if(!tg)return;
-  st.atkT=st.atkM=1.3*(1-Math.min(.5,A('spd')))/(st.warcry>0?1.5:1);var cr=!!st.ambush;st.ambush=false;st.pa.push({kind:'ball',x:dp.x+W*.14,y:dp.y,tg:tg,t:0,m:1.8,crit:cr});P.tot=P.tot||{kill:0};P.tot.atk=(P.tot.atk||0)+1}
+  st.atkT=st.atkM=1.3*(1-Math.min(.5,A('spd')))/(st.warcry>0?1.5:1)*(st.fear>0?1.45:1);var cr=!!st.ambush;st.ambush=false;st.pa.push({kind:'ball',x:dp.x+W*.14,y:dp.y,tg:tg,t:0,m:1.8,crit:cr});P.tot=P.tot||{kill:0};P.tot.atk=(P.tot.atk||0)+1}
 atkEl.onclick=manualAtk;if(!RELEASE){window.__atk=manualAtk;window.__skin=function(k){window.__skinKeep=1;setSkin(k)}}
 var aaEl=document.getElementById('aauto');function aaShow(){aaEl.classList.toggle('on',!!P.aa);aaEl.textContent=P.aa?'АВТО: вкл':'АВТО'}aaEl.onclick=function(){P.aa=!P.aa;save();aaShow()};aaShow();
 var skEl=document.getElementById('skills'),rlEl=document.getElementById('rl'),rlb=document.getElementById('rlb');
@@ -1161,10 +1172,10 @@ function dsL(k){var d=P.ds||{};return d[k]||0}
 function dsE(k){return dsEl(k,dsL(k))}
 function shT(){if(P.shF===undefined){artMig();var t=0;ARTS.forEach(function(a){var o=(P.art||{})[a.id],N=shN(a);if(o){t+=N;for(var q=1;q<o.l;q++)t+=q*N}t+=(P.sh||{})[a.id]||0;});P.shF=t}return P.shF}
 function dsArm(){return Math.min(.6,(.04*dsE('a')+.005*shT()+.015*bLv('lair')+A('arm'))*(1+(skinB().arm||0)))}
-function dmg(e,n,col,src){if(e.boss&&hasP('p_gravity'))n*=1.15;if(src==='dragon'&&hasP('p_rime')&&Math.random()<.12){e.slow=Math.max(e.slow,3);burst(e.x,e.y-20,'i',6)}n*=1+.025*bLv('tower')+.04*bLv('lair')+.06*dsL('s')+A('dmg');if(src!=='dragon')n*=1+advB('spell');if(e.boss)n*=1+A('boss');if(st.duel&&st.dhp<st.dmax*.5)n*=1+.15*PS('rage');if(src==='dragon'){n*=1+.1*PS('fire');if(PS('crit')&&Math.random()<.08*PS('crit')){n*=2+.3*PS('critdmg');col='#ffe066'}}if(e.frost>0)n*=1.4;if(e.rvSh>0)n*=.35;if(e.curse>0)n*=1.3;if(st.warcry>0)n*=1.3;var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;e.hit=0.12;e.last=src||e.last;
+function dmg(e,n,col,src){if(e.boss&&hasP('p_gravity'))n*=1.15;if(src==='dragon'&&hasP('p_rime')&&Math.random()<.12){e.slow=Math.max(e.slow,3);burst(e.x,e.y-20,'i',6)}n*=1+.025*bLv('tower')+.04*bLv('lair')+.06*dsL('s')+A('dmg');if(src!=='dragon')n*=1+advB('spell');if(e.boss)n*=1+A('boss');if(st.duel&&st.dhp<st.dmax*.5)n*=1+.15*PS('rage');if(src==='dragon'){n*=1+.1*PS('fire');if(PS('crit')&&Math.random()<.08*PS('crit')){n*=2+.3*PS('critdmg');col='#ffe066'}}if(e.frost>0)n*=1.4;if(e.rvSh>0)n*=.35;if(e.curse>0)n*=1.3;if(st.warcry>0)n*=1.3;if(e.raidB)n*=raidMul(e);var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;if(e.raidB&&st.raid){st.raid.dmg+=real;if(e.refl>0&&real>0)st.dhp=Math.max(1,st.dhp-real*.25)}e.hit=0.12;e.last=src||e.last;
   if(src)stat(st.rs,src).dmg+=real
   st.fx.push({x:e.x,y:e.y-e.d.r,t:0,txt:Math.round(n),col:col||'#fff'})}
-function tick(e,n,src){var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;e.last=src;stat(st.rs,src).dmg+=real}
+function tick(e,n,src){if(e.raidB)n*=raidMul(e);var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;if(e.raidB&&st.raid)st.raid.dmg+=real;e.last=src;stat(st.rs,src).dmg+=real}
 function spawn(def,boss){
   var l=boss?1+Math.floor(Math.random()*3):Math.floor(Math.random()*LANES);
   var e={d:def,age:0,x:W+40+(boss?30:0),l:l,y:laneY(l),hp:def.hp*st.hpm*EHP*(boss?1:(0.9+Math.random()*0.3)),sp:def.sp*(st.cfg.spd||1)*(0.9+Math.random()*0.2),stun:0,slow:0,poison:0,frost:0,push:0,boss:!!boss,wob:Math.random()*6,hit:0};
@@ -1339,7 +1350,7 @@ function update(dt){
     st.fx.push({x:W/2,y:H*.3,t:0,txt:'БОСС!',col:'#ff4a4a',big:1})}}
   if(st.duel&&PS('regen')){st.regT=(st.regT||0)+dt;if(st.regT>=3){st.regT-=3;st.dhp=Math.min(st.dmax,st.dhp+st.dmax*.005*PS('regen'))}}
   // перезарядка руки
-  tickHand(dt);
+  tickHand(st.rust>0?dt*.5:dt);
   rlEl.classList.toggle('on',st.reload>0);rlb.style.width=(st.reload>0?(1-st.reload/(st.rlm||3))*100:0)+'%';
   // автоогонь дракона по ближайшему к выходу
   if(st.stone>0)st.stone=Math.max(0,st.stone-dt);if(st.hardT>0){st.hardT-=dt;if(st.hardT<=0)st.hardN=0}if(st.veil>0)st.veil=Math.max(0,st.veil-dt);if(st.endure>0)st.endure=Math.max(0,st.endure-dt);if(st.beams)st.beams=st.beams.filter(function(b){b.t+=dt;return b.t<b.life});
@@ -1375,6 +1386,7 @@ function update(dt){
     var mm=1;if(e.stun>0){e.stun-=dt;mm=0}else if(e.slow>0){e.slow-=dt;mm=0.35}
     if(st.duel)duelEnemy(e,dt,mm);else e.x-=e.sp*mm*dt});
   st.en=st.en.filter(function(e){
+    if(e.hp<=0&&e.raidB&&st.raid){raidLvlUp(e);return true}
     if(e.hp<=0){var g=e.boss?40+Math.min(P.round,6)*10:Math.round(2+e.d.hp/20);g=Math.max(1,Math.round(g*GK*(1+BT('arena',bLv('arena'))/100+A('gold')+.1*PS('hunter'))));g=gAllow(g);P.gold+=g;st.earned+=g;qEv('kill',1);if(e.boss)qEv('boss',1);if(st.duel&&A('lif')>0)st.dhp=Math.min(st.dmax,st.dhp+st.dmax*A('lif'));
       if(e.last)stat(st.rs,e.last).kills++
       st.fx.push({x:e.x,y:e.y-e.d.r*1.4,t:0,txt:'+'+g,col:'#ffd166'});
@@ -1406,6 +1418,7 @@ function update(dt){
   st.flashT=Math.max(0,st.flashT-dt);st.blindT=Math.max(0,st.blindT-dt);
   hud();
   if(st.duel)st.lives=Math.ceil(st.dhp/st.dmax*10);
+  if(st.raid&&st.dhp>0){st.raid.t-=dt;if(st.raid.t<=0){end(true);return}}
   if(st.duel?st.dhp<=0:st.lives<=0)end(false);
   else if(st.bossSpawned&&st.bossGone)end(true);
 }
@@ -1435,6 +1448,7 @@ function statsTable(){
     return '<div class="srow"><div class="sn"><span>'+nm+'</span><b>'+pc+'%</b></div><div class="sb"><i style="width:'+pc+'%"></i></div></div>'}).join('')}
 function end(win){
   st.running=false;setMode('result');rlEl.classList.remove('on');st.hand=[];renderSkills();
+  if(st.raid){raidEnd(win);return}
   if(st.camp){campEnd(win);return}if(st.rv){rvEnd(win);return}if(st.tp){tpEnd(win);return}var bonus=win?gAllow(6+st.lives):0;P.gold+=bonus;if(win){P.round++;P.best=Math.max(P.best||0,P.round);qEv('win',1);if(st.lives>=MAXL())qEv('perfect',1)}save();hud();try{showResult(win,bonus)}catch(e){fatal(e)}}
 var resetArm=false;
 var BIMG={"lair": "assets/dfd7833316.webp", "forge": "assets/c724c4f06d.webp", "treasury": "assets/cd8ec20da7.webp", "tower": "assets/bd6da9fdea.webp", "spring": "assets/1583a5e1d6.webp", "market": "assets/65c4752789.webp", "arena": "assets/165840824f.webp"}
@@ -1610,7 +1624,7 @@ function clCityBox(c){var nm={treasury:'Казна',tower:'Алтарь'};
   return '<div class="kcity"><div class="kch"><small>ГОРОД КЛАНА</small><b>'+sEsc(c.n)+'</b></div><div class="kcg">'+CL_B.map(function(id){var l=(c.b&&c.b[id])||0;return '<div class="kcb'+(l?'':' off')+'" data-cb="'+id+'"><img alt="" src="'+bImg(id)+'"><span>'+(nm[id]||BBY[id].n)+' · '+(l||'—')+'</span></div>'}).join('')+'</div><div class="kcf">Нажми на постройку: бонусы получает каждый в клане</div></div>'}
 function showClan(tab){if(CLS()&&Date.now()-clSyncAt>15000&&clSyncAt&&!clBg){clBg=1;var j0=JSON.stringify(P.clan);clSync(function(){clBg=0;if(mode==='clan'&&ov.classList.contains('on')&&JSON.stringify(P.clan)!==j0){var ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)))showClan(clTab)}})}
   if(CLS()&&!clSyncAt){setMode('clan');hud();screen('<div class="hdr"><h2>Клан</h2></div>'+resRow(1)+'<p class="qinfo" style="text-align:center;margin:20px 0">Загрузка…</p>',true);return clSync(function(){clSyncAt=Date.now();showClan(tab)})}setMode('clan');hud();if(!P.clan){return showClanNone()}if(!CLS())clTick();clFix();clTab=tab||clTab||'m';if(clTab==='b'||(clTab==='a'&&!clMgr()))clTab='m';var c=P.clan,me=clMe(),mg=clMgr();
-  var h='<div class="hdr"><h2>'+IC(c.e)+' '+c.n+'</h2></div>'+resRow(1)+(clTab==='b'?'':clCityBox(c))+clLvBox(c,'👥 Участников '+c.mem.length+' / '+CL_MAX+' · '+(c.open?'открытый':'набор по заявкам'))+clAboutBox(c,mg)+
+  var h='<div class="hdr"><h2>'+IC(c.e)+' '+c.n+'</h2></div>'+resRow(1)+(clTab==='b'?'':clCityBox(c)+raidCardH())+clLvBox(c,'👥 Участников '+c.mem.length+' / '+CL_MAX+' · '+(c.open?'открытый':'набор по заявкам'))+clAboutBox(c,mg)+
     '<div class="kt"><button data-t="m" class="'+(clTab==='m'?'on':'')+'">Участники'+(mg&&c.apps.length?'<em class="kbd">'+c.apps.length+'</em>':'')+'</button><button id="kChat">💬 Чат</button></div>'+(clMsg?'<p style="color:#ffd166;text-align:center;margin:4px 0">'+clMsg+'</p>':'');
   if(clTab==='b'){h+=clVaultBox()+(mg?'':'<p class="qinfo" style="text-align:center">Вкладывать может каждый, строят лидер и старейшины.</p>')+'<div class="cards">'+CL_B.map(function(id){var b=BBY[id],l=c.b[id]||0;return '<div class="cc" style="flex-wrap:wrap"><div class="ci"><img class="ic" alt="" src="'+bImg(id)+'" style="height:44px;width:auto"></div><div class="ct"><b>'+b.n+' · ур. '+l+' / 10</b><span>'+(l?BDESC[id](l):BDESC[id](1))+'</span></div><div style="width:100%">'+clBuildBtn(id)+'</div></div>'}).join('')+'</div>'}
   if(clTab==='m'){var mem=c.mem.slice().sort(function(a,b){return CL_RO[a.r]-CL_RO[b.r]||b.don-a.don});h+='<div class="cards"><div class="cc" style="flex-direction:column;align-items:stretch;gap:0;padding:4px 12px">'+mem.map(function(m,ix){var k=c.mem.indexOf(m),act=m.me?'<button data-lv="1" style="background:transparent;border:1px solid #6b3a44;color:#ff9a9a;font-size:12px;padding:6px 10px">Выйти</button>':'';
@@ -1623,7 +1637,7 @@ function showClan(tab){if(CLS()&&Date.now()-clSyncAt>15000&&clSyncAt&&!clBg){clB
   h+=clVaultBox()+(mg?'':'');h+='<button class="b alt" id="kCls" style="margin-top:14px">Закрыть</button>';
   screen(h,true);clMsg='';
   clVaultBind(function(){showClan(clTab)});clAboutBind(c);var kc=document.getElementById('kChat');if(kc)kc.onclick=function(){if(RELEASE)rChat('c');else showChat('c')};
-  [].forEach.call(ovbox.querySelectorAll('button[data-t]'),function(b){b.onclick=function(){showClan(b.dataset.t)}});[].forEach.call(ovbox.querySelectorAll('.kcb[data-cb]'),function(x){x.onclick=function(){clMsg='';showClanBuilding(x.dataset.cb)}});
+  [].forEach.call(ovbox.querySelectorAll('button[data-t]'),function(b){b.onclick=function(){showClan(b.dataset.t)}});[].forEach.call(ovbox.querySelectorAll('.kcb[data-cb]'),function(x){x.onclick=function(){clMsg='';showClanBuilding(x.dataset.cb)}});raidCardBind();
   [].forEach.call(ovbox.querySelectorAll('button[data-pu]'),function(b){b.onclick=function(){var m=c.mem[+b.dataset.pu];if(CLS())return clMemAct(m,'u');m.r=CL_ORD[Math.max(1,CL_RO[m.r]-1)];save();showClan('m')}});
   [].forEach.call(ovbox.querySelectorAll('button[data-pd]'),function(b){b.onclick=function(){var m=c.mem[+b.dataset.pd];if(CLS())return clMemAct(m,'d');m.r=CL_ORD[Math.min(4,CL_RO[m.r]+1)];save();showClan('m')}});
   [].forEach.call(ovbox.querySelectorAll('button[data-k]'),function(b){b.onclick=function(){if(CLS())return clMemAct(c.mem[+b.dataset.k],'k');c.mem.splice(+b.dataset.k,1);save();showClan('m')}});
@@ -2552,15 +2566,119 @@ fit();
  window.dsync=function(){if(!RELEASE)return;P.dcol=P.dcol||['violet','red','orange','gold','green','teal','blue','pink'][Math.floor(Math.random()*8)];var s2=pStage(dLevel().l),c2=P.dcol;if(PLATST){s2=['baby','teen','adult','legend'][PLATST.v-3]||'legend';c2=PLATST.color}if(cur.st!==s2||cur.c!==c2||MYDK!==(skLook()?SKIN:cur.st+'_'+cur.c)){cur.st=s2;cur.c=c2;apply();if(!PLATST)save()}};window.dsync();
 })();
 document.getElementById('xit').onclick=function(){if(mode!=='battle'||!st.running)return;st.running=false;
-  var tp=!!st.tp,cp=!!st.camp,rvb=!!st.rv;
-  screen('<h2>Пауза</h2><p>'+(tp||rvb?'Попытка уже потрачена, при выходе она не вернётся.':cp?'Прогресс уровня не сохранится.':'Раунд не засчитается.')+'</p><button class="b" id="xGo">Продолжить</button><button class="g" id="xOut">Выйти из боя</button>');
+  var tp=!!st.tp,cp=!!st.camp,rvb=!!st.rv,rdb=!!st.raid;
+  screen('<h2>Пауза</h2><p>'+(rdb?'Урон, который ты уже нанёс, засчитается клану.':tp||rvb?'Попытка уже потрачена, при выходе она не вернётся.':cp?'Прогресс уровня не сохранится.':'Раунд не засчитается.')+'</p><button class="b" id="xGo">Продолжить</button><button class="g" id="xOut">Выйти из боя</button>');
   document.getElementById('xGo').onclick=function(){hideScreen();st.running=true};
-  document.getElementById('xOut').onclick=function(){if(rvb){rlEl.classList.remove('on');st.hand=[];renderSkills();st.running=false;return rvEnd(false)}var ch=cp?st.camp.ch:0;rlEl.classList.remove('on');st.hand=[];renderSkills();st.camp=null;st.tp=null;hideScreen();if(cp)showCampaign(ch);else if(tp)showTempt();else goHome()}};
+  document.getElementById('xOut').onclick=function(){if(rdb){hideScreen();st.running=true;return end(false)}if(rvb){rlEl.classList.remove('on');st.hand=[];renderSkills();st.running=false;return rvEnd(false)}var ch=cp?st.camp.ch:0;rlEl.classList.remove('on');st.hand=[];renderSkills();st.camp=null;st.tp=null;hideScreen();if(cp)showCampaign(ch);else if(tp)showTempt();else goHome()}};
 document.getElementById('dtog').onclick=function(){showEvents()};
 tipInit();navEl.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;closeLays();var m=b.dataset.m;if(m==='home')goHome();else if(m==='shop')showShop();else if(m==='spells')showCollection();else if(m==='tasks')showTasks();else if(m==='dragon'){goHome();showDragon()}else if(m==='clan')showClan()};
 goHome();
 eggUpd();if(RELEASE)document.getElementById('eggT').style.display='none';else document.getElementById('eggT').onclick=function(){P.egg=false;save();eggUpd()};platInit();
 (function(){var sp=document.getElementById('splash'),skip=/[?&](nosplash|speed=)/.test(location.search);if(skip){sp.remove();setTimeout(showDaily,500);return}setTimeout(function(){sp.classList.add('off');setTimeout(function(){sp.remove()},500)},2500);setTimeout(showDaily,3000)})();
+/* ===== Рейд клана (сервер: raid_get, raid_open, raid_stage, raid_start, raid_finish, raid_auto, raid_claim) ===== */
+var RAID_B=[
+ {n:'Голем Застоя',e:'🗿',mn:'Каменыш',ab:[['Каменная лавина','с неба падают валуны: сильный удар'],['Окаменение','на 2 секунды блокирует твою атаку'],['Гранитная кожа','3 секунды получает вдвое меньше урона']]},
+ {n:'Гидра Соблазнов',e:'🐍',mn:'Змейка-соблазнитель',ab:[['Тройной укус','три быстрых удара подряд'],['Золотой соблазн','крадёт заряд заклинания'],['Вторая голова','лечит себя на 5%']]},
+ {n:'Колосс Потерянного Времени',e:'⚙️',mn:'Шестерёнчатый жук',ab:[['Тик-так','бомба: за 3 секунды нанеси урон, иначе взрыв'],['Ржавые шестерни','перезарядка заклинаний вдвое медленнее 5 секунд'],['Обратный ход','откатывает урон: лечится на 4%']]},
+ {n:'Королева Страхов',e:'👑',mn:'Тень-кошмар',ab:[['Волна ужаса','дракон атакует медленнее 4 секунды'],['Отражение страха','3 секунды четверть твоего урона летит в дракона'],['Растворение','2 секунды неуязвима']]},
+ {n:'Древний Дракон Хаоса',e:'🐉',mn:'Дракончик хаоса',ab:[['Дыхание хаоса','мощный огненный удар'],['Метеоритный дождь','серия ударов по дракону'],['Пламя хаоса','горение: дракон теряет здоровье 5 секунд']]}];
+var RAID_IMG={"rb1": "assets/848cf30640.webp", "rb2": "assets/eb3ab38b4a.webp", "rb3": "assets/7bd58f1e78.webp", "rb4": "assets/0a5d7dc220.webp", "rb5": "assets/29a437e611.webp", "rb1r": "assets/caa7209ba5.webp", "rb2r": "assets/19e906603b.webp", "rb3r": "assets/f261e8aed5.webp", "rb4r": "assets/0c1237a46e.webp", "rb5r": "assets/7c711cced2.webp", "rm1": "assets/f074cd8351.webp", "rm2": "assets/32d8dfcae7.webp", "rm3": "assets/04ba33846d.webp", "rm4": "assets/e8725d8c44.webp", "rm5": "assets/347e355077.webp"};
+Object.keys(RAID_IMG).forEach(function(k){_src[k]=RAID_IMG[k];Object.defineProperty(EIMG,k,{configurable:true,enumerable:true,get:function(){var v=img(RAID_IMG[k]);Object.defineProperty(EIMG,k,{value:v,writable:true,configurable:true,enumerable:true});return v},set:function(v){Object.defineProperty(EIMG,k,{value:v,writable:true,configurable:true,enumerable:true})}});SPK[k]=k.charAt(1)==='b'?1.12:.82});
+var RAID=null,RAIDAt=0,raidMsg='';
+function raidHp(s,l){return Math.round(17000*Math.pow(1.18,l-1)*Math.pow(2.4,s-1)/100)*100}
+function raidGl(s,l){return (s-1)*10+l}
+function raidAutoCost(s){return 300+200*s}
+function raidFmt(n){return Math.round(n||0).toLocaleString('ru-RU')}
+function raidLeft(iso){var ms=new Date(iso)-Date.now();if(ms<=0)return 'сейчас';var m=Math.ceil(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return d?d+' д '+h+' ч':h?h+' ч '+mi+' мин':mi+' мин'}
+function raidErr(e){var m=((e&&e.message)||'').match(/[a-z_]+/);m=m?m[0]:'';return {cooldown:'Следующая попытка ещё не готова',no_rights:'Открывать рейд и менять этап может лидер, старейшина или страж',raid_active:'Рейд уже идёт',bad_stage:'Этот этап ещё не открыт',no_raid:'Рейд сейчас не идёт',raid_done:'Все 50 уровней пройдены!',no_best:'Сначала проведи хотя бы один бой сам',too_fast:'Бой оказался слишком коротким',token_expired:'Бой длился слишком долго, урон не засчитан',token_used:'Этот бой уже засчитан',stage_cleared:'Этот этап в этом рейде уже пройден',no_clan:'Ты не в клане',not_auth:'Нужен вход'}[m]||'Не получилось, попробуй ещё раз'}
+function raidRpc(fn,args,ok){if(!CLS()||!plCl){raidMsg='Рейд доступен в онлайн-клане платформы';return showRaid(true)}
+  plCl.rpc(fn,args||{}).then(function(q){if(q.error){raidMsg=raidErr(q.error);return showRaid(true)}ok(q.data)}).catch(function(){raidMsg='Нет связи';showRaid(true)})}
+function raidImg(s,l){return RAID_IMG['rb'+s+(l>=6?'r':'')]}
+function raidCardH(){return CLS()?'<div id="kRaidW">'+raidCardI()+'</div>':''}
+function raidCardI(){if(!RAID||!RAID.max_stage)return '';var r=RAID&&RAID.raid,s=r?r.stage:1,sub=r?(r.done?'Все 50 уровней пройдены!':'Этап '+r.stage+' · ур. '+raidGl(r.stage,r.lvl)+' / 50 · ещё '+raidLeft(r.ends_at)):'Общий босс клана: бейте вместе';
+  return '<button class="kraid" id="kRaid"><img alt="" src="'+raidImg(s,r?r.lvl:1)+'"><div><b>⚔️ Рейд клана</b><span id="kRaidS">'+sub+'</span></div><i>›</i></button>'}
+function raidCardBind(){var b=document.getElementById('kRaid');if(b)b.onclick=function(){showRaid()};
+  if(CLS()&&plCl&&document.getElementById('kRaidW')&&Date.now()-RAIDAt>60000){RAIDAt=Date.now();plCl.rpc('raid_get',{}).then(function(q){if(q&&!q.error&&q.data){RAID=q.data;var w=document.getElementById('kRaidW');if(w){w.innerHTML=raidCardI();var nb=document.getElementById('kRaid');if(nb)nb.onclick=function(){showRaid()}}}}).catch(function(){})}}
+function showRaid(noFetch){setMode('clan');hud();
+  if(!noFetch||!RAID){if(CLS()&&plCl){screen('<div class="hdr"><h2>⚔️ Рейд клана</h2></div>'+resRow(1)+'<p class="qinfo" style="text-align:center;margin:24px 0">Загрузка…</p>',true);
+    return plCl.rpc('raid_get',{}).then(function(q){if(q.error){raidMsg=raidErr(q.error);RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}}}else{RAID=q.data;RAIDAt=Date.now()}showRaid(true)}).catch(function(){raidMsg='Нет связи';RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}};showRaid(true)})}
+    RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}}}
+  var d=RAID,r=d.raid,h='<div class="hdr"><h2>⚔️ Рейд клана</h2></div>'+resRow(1);
+  if(raidMsg)h+='<p class="rdmsg">'+raidMsg+'</p>';raidMsg='';
+  if(d.bank&&d.bank.levels>0)h+='<div class="rdbank"><div><b>🎁 Награды рейда</b><span>Пройдено уровней с твоим участием: '+d.bank.levels+'</span></div><button class="b" id="rCl">Забрать +'+raidFmt(d.bank.gold)+' 🪙</button></div>';
+  if(!r){
+    h+='<p class="rdtxt">Весь клан бьёт одного общего босса. Каждый заходит в бой сам, урон всех складывается. Рейд длится 7 дней. 5 этапов по 10 уровней: с 6-го уровня босс в ярости. Попытка раз в 2 часа.</p>';
+    h+='<div class="sec" style="margin:10px 0 6px">ЭТАПЫ</div><div class="rdst">'+RAID_B.map(function(B,i){var s=i+1,lk=s>d.max_stage;return '<div class="rds'+(lk?' lk':'')+'"><img alt="" src="'+raidImg(s,1)+'"><b>'+s+'. '+B.n+'</b><span>'+(lk?'🔒 Пройди этап '+(s-1):'Уровни '+raidGl(s,1)+'–'+raidGl(s,10))+'</span>'+(!lk&&d.officer?'<button class="b" data-ro="'+s+'">Начать с этапа '+s+'</button>':'')+'</div>'}).join('')+'</div>';
+    if(!d.officer)h+='<p class="qinfo" style="text-align:center">Открыть рейд может лидер, старейшина или страж.</p>'}
+  else{var s=r.stage,l=r.lvl,B=RAID_B[s-1],rg=l>=6,pc=r.hp_max?Math.max(0,Math.min(100,r.hp/r.hp_max*100)):0,me=d.me||{},nx=me.next_at&&new Date(me.next_at)>Date.now()?me.next_at:null;
+    h+='<div class="rdboss'+(rg?' rg':'')+'"><div class="rdt">Этап '+s+' · уровень '+l+' / 10'+(rg?' · <b>ЯРОСТЬ</b>':'')+'</div><img alt="" src="'+raidImg(s,l)+'"><div class="rdn">'+B.n+'</div>'+
+      '<div class="rdhp"><i style="width:'+pc.toFixed(1)+'%"></i><span>'+raidFmt(r.hp)+' / '+raidFmt(r.hp_max)+'</span></div>'+
+      '<div class="rdsub">Общий прогресс: '+r.kills+' / 50 · до конца рейда '+raidLeft(r.ends_at)+'</div></div>';
+    if(r.done)h+='<div class="cinfo" style="text-align:center"><b>🏆 Все 50 уровней пройдены!</b><span>Ваш клан — легенда. Новый рейд можно открыть после окончания этого.</span></div>';
+    else{h+=nx?'<button class="b" disabled>⏳ Следующая попытка через '+raidLeft(nx)+'</button>':'<button class="b pulse" id="rGo">⚔️ В бой · 1 минута</button>';
+      if(me.best>0)h+='<button class="b alt" id="rAuto"'+(nx?' disabled':'')+'>⚡ Автобой · ~'+raidFmt(me.best*.9)+' урона · '+raidFmt(raidAutoCost(s))+' 🪙</button>';
+      else h+='<p class="qinfo" style="text-align:center;margin:4px 0">Автобой откроется после твоего первого боя в этом рейде.</p>'}
+    h+='<div class="sec" style="margin:12px 0 6px">УМЕНИЯ БОССА</div><div class="rdab">'+B.ab.map(function(a,i){return '<div'+(i===2&&!rg?' class="off"':'')+'><b>'+a[0]+(i===2?' · ярость':'')+'</b><span>'+a[1]+'</span></div>'}).join('')+'<div><b>Призыв: '+B.mn+'</b><span>двое помощников; пока они живы, босс получает на 30% меньше урона</span></div></div>';
+    h+='<div class="cinfo" style="margin-top:10px"><small>ТВОЙ ВКЛАД</small><b>'+raidFmt(me.dmg)+' урона · боёв: '+((me.hits||0)+(me.autos||0))+'</b></div>';
+    if(d.top&&d.top.length)h+='<div class="sec" style="margin:12px 0 6px">УРОН КЛАНА</div><div class="cards"><div class="cc" style="flex-direction:column;align-items:stretch;gap:0;padding:4px 12px">'+d.top.map(function(x,i){return '<div class="rdrow'+(x.me?' me':'')+'"><span>'+(i+1)+'. '+sEsc(x.n)+'</span><b>'+raidFmt(x.dmg)+'</b></div>'}).join('')+'</div></div>';
+    if(d.officer&&d.max_stage>1)h+='<div class="sec" style="margin:12px 0 6px">СМЕНИТЬ ЭТАП</div><div class="kt">'+[1,2,3,4,5].filter(function(q){return q<=d.max_stage}).map(function(q){return '<button data-rs="'+q+'"'+(q===s?' class="on"':'')+'>'+q+'</button>'}).join('')+'</div>'}
+  h+='<button class="g" id="rX" style="margin-top:12px">Назад в клан</button>';
+  screen(h,true);
+  var g=document.getElementById('rGo');if(g)g.onclick=function(){g.disabled=true;raidRpc('raid_start',{},function(t){startRaidFight(t)})};
+  var au=document.getElementById('rAuto');if(au)au.onclick=function(){var c=raidAutoCost(r.stage);if(P.gold<c){raidMsg='Не хватает золота: нужно '+raidFmt(c)+' 🪙';return showRaid(true)}
+    gConfirm('Автобой нанесёт боссу ~'+raidFmt(d.me.best*.9)+' урона за '+raidFmt(c)+' 🪙. Попытка потратится, как за обычный бой.','Автобой',function(){raidRpc('raid_auto',{},function(x){P.gold=Math.max(0,P.gold-c);save();hud();RAID=x.state;raidMsg='⚡ Автобой: '+raidFmt(x.dmg)+' урона'+(x.kills&&x.kills.length?' · пройдено уровней: '+x.kills.length:'');showRaid(true)})})};
+  var cl=document.getElementById('rCl');if(cl)cl.onclick=function(){cl.disabled=true;raidRpc('raid_claim',{},function(x){P.gold+=x.gold;giveXP(x.xp);save();hud();RAID.bank={gold:0,xp:0,levels:0};raidMsg='Получено: +'+raidFmt(x.gold)+' 🪙 и +'+raidFmt(x.xp)+' опыта дракона';showRaid(true)})};
+  [].forEach.call(ovbox.querySelectorAll('button[data-ro]'),function(b){b.onclick=function(){var q=+b.dataset.ro;gConfirm('Открыть рейд с этапа '+q+' («'+RAID_B[q-1].n+'»)? Он продлится 7 дней.','Открыть',function(){raidRpc('raid_open',{p_stage:q},function(x){RAID=x;raidMsg='Рейд открыт! Зови клан в бой.';showRaid(true)})})}});
+  [].forEach.call(ovbox.querySelectorAll('button[data-rs]'),function(b){b.onclick=function(){var q=+b.dataset.rs;if(r&&q===r.stage)return;gConfirm('Перейти на этап '+q+'? Босс начнётся с первого непройденного уровня этого этапа.','Перейти',function(){raidRpc('raid_stage',{p_stage:q},function(x){RAID=x;showRaid(true)})})}});
+  document.getElementById('rX').onclick=function(){showClan('m')}}
+
+/* --- бой --- */
+function startRaidFight(t){var s=t.stage,ch=Math.min(CAMP.length,[3,8,13,18,23][s-1]||5),b=campCfg(ch,10);hideScreen();startRound();st.cfg=b;st.hpm=b.hpm;
+  duelInit({ch:ch,lv:10,waves:0,boss:true});st.dboss=false;st.dch=1;st.shield=Math.min(6,Math.round(A('sh')));
+  st.raid={tok:t.token,s:s,l:t.lvl,hp:t.hp,max:t.hp_max,dmg:0,t:60,kills:0,cap:t.cap||30000};raidEdm();
+  newBag();dealHand();st.fx=[{x:W/2,y:H*.3,t:0,txt:RAID_B[s-1].n,col:'#ff6b6b',big:1}];hud()}
+function raidEdm(){var R=st.raid;st.cfg.edm=st.dmax*(.035+.005*(R.l-1))*(1+.2*(R.s-1))/1.9}
+function raidSpawn(){var R=st.raid,B=RAID_B[R.s-1];dspawn({id:'rb'+R.s+(R.l>=6?'r':''),name:B.n+' · ур. '+raidGl(R.s,R.l),e:B.e,hp:100,sp:28,r:52},true,{x:W*.72,y:H*.64});
+  var e=st.en[st.en.length-1];e.hp=e.max=Math.max(1,R.hp);e.raidB=1;e.cast=5;e.sumT=15;e.ai=2.8;e.atk=2}
+function raidLvlUp(e){var R=st.raid,s=R.s,l=R.l;R.kills++;st.fx.push({x:W/2,y:H*.28,t:0,txt:'Уровень '+raidGl(s,l)+' пройден!',col:'#7ee081',big:1});burst(e.x,e.y-40,'f',36);st.shake=Math.max(st.shake,.4);
+  if(l<10)l++;else if(s<5){s++;l=1}else{R.over=1;R.t=0;e.hp=1;return}
+  R.s=s;R.l=l;R.hp=R.max=raidHp(s,l);e.hp=e.max=R.hp;e.bomb=null;e.gran=e.vanish=e.refl=0;
+  e.d=Object.assign({},e.d,{id:'rb'+s+(l>=6?'r':''),name:RAID_B[s-1].n+' · ур. '+raidGl(s,l)});raidEdm();
+  if(l===6)st.fx.push({x:W/2,y:H*.36,t:0,txt:'Босс в ЯРОСТИ!',col:'#ff6b4a',big:1})}
+function raidMul(e){if(e.vanish>0)return 0;var m=1;if(e.gran>0)m*=.5;if(st.en.some(function(x){return x.rh&&x.hp>0}))m*=.7;return m}
+function raidBig(e,mul){if(!st.running||e.hp<=0)return;st.hm=mul;duelHit(e);st.hm=1;st.shake=Math.max(st.shake,.35)}
+function raidSay(e,txt,col){st.fx.push({x:e.x,y:e.y-H*.22,t:0,txt:txt,col:col||'#ffb36b',big:1,sz:22})}
+function raidHeal(e,q){var h=Math.min(e.max-e.hp,e.max*q);if(h<=0)return;e.hp+=h;st.raid.dmg=Math.max(0,st.raid.dmg-h);st.fx.push({x:e.x,y:e.y-e.d.r,t:0,txt:'+'+raidFmt(h),col:'#7dffa0'})}
+function raidSummon(e){var R=st.raid,B=RAID_B[R.s-1],sl=[{x:W*.52,y:H*.72},{x:W*.9,y:H*.57}],hpM=Math.max(300,R.cap/2.2/60*3.5)*(1+.05*(R.l-1));
+  for(var k=0;k<2;k++){dspawn({id:'rm'+R.s,name:B.mn,e:'👾',hp:36,sp:50,r:22},false,sl[k]);var m=st.en[st.en.length-1];m.hp=m.max=hpM;m.rh=1}
+  raidSay(e,'Призыв: '+B.mn,'#d0a8ff');st.rings.push({x:e.x,y:e.y-30,t:0,life:.6,maxR:W*.35,col:'200,150,255',w:6})}
+function raidCast(e,s,k){var dp=dragonPos(),A2=RAID_B[s-1].ab[k][0];raidSay(e,A2);
+  if(s===1){if(k===0)st.later.push({t:.6,fn:function(){burst(dp.x,dp.y-40,'s',30);raidBig(e,2)}});else if(k===1){st.atkT=Math.max(st.atkT||0,2);st.atkM=Math.max(st.atkM||1,2);st.rings.push({x:dp.x,y:dp.y,t:0,life:.6,maxR:W*.2,col:'170,170,170',w:8})}else{e.gran=3;st.rings.push({x:e.x,y:e.y-40,t:0,life:.5,maxR:W*.25,col:'190,150,110',w:8})}}
+  else if(s===2){if(k===0){[.3,.55,.8].forEach(function(t){st.later.push({t:t,fn:function(){raidBig(e,.75)}})})}else if(k===1){var L=Object.keys(st.ch||{}).filter(function(id){return st.ch[id]>0});if(L.length){var id=L[Math.floor(Math.random()*L.length)];st.ch[id]--;if(!(st.scd[id]>0))st.scd[id]=slotCd(id);uiSkills();st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Заряд украден: '+BYID[id].n,col:'#ffd166'})}}else raidHeal(e,.05)}
+  else if(s===3){if(k===0){e.bomb={t:3,h0:e.hp,need:e.max*.04};st.fx.push({x:W/2,y:H*.36,t:0,txt:'Бей! 3 секунды до взрыва',col:'#ffd166',big:1,sz:20})}else if(k===1)st.rust=5;else raidHeal(e,.04)}
+  else if(s===4){if(k===0)st.fear=4;else if(k===1){e.refl=3;st.rings.push({x:e.x,y:e.y-40,t:0,life:.6,maxR:W*.25,col:'150,120,255',w:7})}else e.vanish=2}
+  else{if(k===0)st.later.push({t:.5,fn:function(){burst(dp.x,dp.y-30,'f',40);raidBig(e,2.5)}});else if(k===1){for(var q=0;q<5;q++)st.later.push({t:.25+q*.22,fn:function(){burst(dp.x+(Math.random()-.5)*W*.2,dp.y-20,'f',12);raidBig(e,.6)}})}else st.burn=5}}
+function raidAI(e,dt,mm){var R=st.raid;if(!R)return;
+  if(e.gran>0)e.gran-=dt;if(e.vanish>0)e.vanish-=dt;if(e.refl>0)e.refl-=dt;
+  if(st.fear>0)st.fear-=dt;if(st.rust>0)st.rust-=dt;if(st.burn>0){st.burn-=dt;st.dhp=Math.max(0,st.dhp-st.dmax*.012*dt);if(Math.random()<dt*8){var dq=dragonPos();emit(dq.x+(Math.random()-.5)*40,dq.y-Math.random()*40,{c:'f',vy:-60,life:.5,s:7,grow:.6})}}
+  if(e.bomb){e.bomb.t-=dt;if(e.bomb.t<=0){var dealt=e.bomb.h0-e.hp;if(dealt<e.bomb.need){raidSay(e,'Взрыв!','#ff6b4a');raidBig(e,2.5)}else raidSay(e,'Бомба обезврежена','#7ee081');e.bomb=null}}
+  e.sumT-=dt*mm;if(e.sumT<=0){if(st.en.some(function(x){return x.rh&&x.hp>0}))e.sumT=5;else{raidSummon(e);e.sumT=40}}
+  e.cast-=dt*mm;if(e.cast<=0&&e.hp>0&&!(e.stun>0)){var rg=R.l>=6,o=[0,1];if(rg)o.push(2);e.cast=(rg?6:8)*(R.s===5&&rg?.75:1)+Math.random()*2;raidCast(e,R.s,o[Math.floor(Math.random()*o.length)])}}
+function raidHud(){var R=st.raid;if(!R)return;var t1='⏱ '+Math.max(0,Math.ceil(R.t))+' с   ⚔️ '+fK(R.dmg),L=[];if(st.burn>0)L.push('🔥 Горение');if(st.fear>0)L.push('😱 Страх');if(st.rust>0)L.push('⚙️ Замедление');if(st.en.some(function(x){return x.rh&&x.hp>0}))L.push('🛡️ Босс под защитой');
+  ctx.save();ctx.textAlign='center';ctx.lineJoin='round';ctx.font='800 17px Inter,system-ui,sans-serif';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.fillStyle='#fff';ctx.strokeText(t1,W/2,H*.125);ctx.fillText(t1,W/2,H*.125);
+  if(L.length){ctx.font='700 12px Inter,system-ui,sans-serif';ctx.fillStyle='#ffd166';var t2=L.join(' · ');ctx.strokeText(t2,W/2,H*.125+19);ctx.fillText(t2,W/2,H*.125+19)}ctx.restore()}
+function raidEnd(win){var R=st.raid;st.raid=null;var dv=Math.round(R.dmg);save();hud();
+  var send=function(){screen('<h2>Бой окончен</h2><p style="text-align:center;font-size:15px">Твой урон: <b>'+raidFmt(dv)+'</b></p><p class="qinfo" style="text-align:center">Отправляю урон клану…</p>');
+    plCl.rpc('raid_finish',{p_token:R.tok,p_dmg:dv}).then(function(q){if(q.error){var m=raidErr(q.error);screen('<h2>Бой окончен</h2><p style="text-align:center">'+m+'</p><button class="b" id="rB">К рейду</button><button class="g" id="rH">На главную</button>');document.getElementById('rB').onclick=function(){showRaid()};document.getElementById('rH').onclick=goHome;return}
+      var x=q.data;RAID=x.state;RAIDAt=Date.now();var k=(x.kills||[]).length,cut=x.dmg<dv;
+      screen('<h2>'+(k?'Уровни пройдены!':'Бой окончен')+'</h2><div class="cinfo" style="text-align:center"><small>УРОН КЛАНУ</small><b style="font-size:24px">'+raidFmt(x.dmg)+'</b>'+(cut?'<span>Засчитан урон в пределах силы твоего дракона</span>':'')+'</div>'+
+        (k?'<p style="text-align:center;margin:8px 0">Пройдено уровней: <b>'+k+'</b>. Награды ждут на экране рейда 🎁</p>':'')+
+        (x.state&&x.state.raid?'<p class="qinfo" style="text-align:center">Сейчас: этап '+x.state.raid.stage+' · уровень '+raidGl(x.state.raid.stage,x.state.raid.lvl)+' / 50</p>':'')+
+        '<p class="qinfo" style="text-align:center">Следующая попытка через 2 часа</p><button class="b" id="rB">К рейду</button><button class="g" id="rH">На главную</button>');
+      document.getElementById('rB').onclick=function(){showRaid(true)};document.getElementById('rH').onclick=goHome}).catch(function(){
+      screen('<h2>Нет связи</h2><p style="text-align:center">Урон '+raidFmt(dv)+' ещё не отправлен. Проверь интернет и нажми ещё раз.</p><button class="b" id="rRe">Отправить ещё раз</button>');document.getElementById('rRe').onclick=send})};
+  send()}
+
 requestAnimationFrame(frame);
 })();
 </script>
