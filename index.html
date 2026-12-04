@@ -2890,12 +2890,12 @@ function paintLb() {
                     const raw = (ORIG_T.has(n) && n.nodeValue === LAST_T.get(n)) ? ORIG_T.get(n) : n.nodeValue;
                     if(!CYR.test(raw)) return;
                     const t = trL(raw);
-                    if(t !== raw) { ORIG_T.set(n, raw); const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0]; const out = lead + t + trail; LAST_T.set(n, out); n.nodeValue = out; }
+                    if(t !== raw) { ORIG_T.set(n, raw); const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0]; const out = lead + t + trail; LAST_T.set(n, out); if(n.nodeValue !== out) n.nodeValue = out; }
                 } else if(ORIG_T.has(n) && n.nodeValue === LAST_T.get(n)) { n.nodeValue = ORIG_T.get(n); ORIG_T.delete(n); }
             });
             root.querySelectorAll('[placeholder],[title],[alt]').forEach(el => ['placeholder', 'title', 'alt'].forEach(a => {
                 const k = 'orig' + a; const v = el.getAttribute(a); if(v === null) return;
-                if(langMode() !== 'ru') { const base = el.dataset[k] || v; if(CYR.test(base)) { const t = trL(base); if(t !== base) { el.dataset[k] = base; el.setAttribute(a, t); } } }
+                if(langMode() !== 'ru') { const base = el.dataset[k] || v; if(CYR.test(base)) { const t = trL(base); if(t !== base) { if(el.dataset[k] !== base) el.dataset[k] = base; if(v !== t) el.setAttribute(a, t); } } }
                 else if(el.dataset[k]) { el.setAttribute(a, el.dataset[k]); delete el.dataset[k]; }
             }));
         }
