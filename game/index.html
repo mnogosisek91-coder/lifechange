@@ -2641,7 +2641,7 @@ function startRaidFight(t){var s=t.stage,ch=Math.min(CAMP.length,[3,8,13,18,23][
   newBag();dealHand();st.fx=[{x:W/2,y:H*.3,t:0,txt:RAID_B[s-1].n,col:'#ff6b6b',big:1}];hud()}
 function raidEdm(){var R=st.raid;st.cfg.edm=st.dmax*(.035+.005*(R.l-1))*(1+.2*(R.s-1))/1.9}
 function raidSpawn(){var R=st.raid,B=RAID_B[R.s-1];dspawn({id:'rb'+R.s+(R.l>=6?'r':''),name:B.n+' · ур. '+raidGl(R.s,R.l),e:B.e,hp:100,sp:28,r:52},true,{x:W*.72,y:H*.64});
-  var e=st.en[st.en.length-1];e.hp=e.max=Math.max(1,R.hp);e.raidB=1;e.cast=5;e.sumT=15;e.ai=2.8;e.atk=2}
+  var e=st.en[st.en.length-1];e.hp=e.max=Math.max(1,R.hp);e.raidB=1;e.cast=4;e.sumT=15;e.ai=2.8;e.atk=2}
 function raidLvlUp(e){var R=st.raid,s=R.s,l=R.l;R.kills++;st.fx.push({x:W/2,y:H*.28,t:0,txt:'Уровень '+raidGl(s,l)+' пройден!',col:'#7ee081',big:1});burst(e.x,e.y-40,'f',36);st.shake=Math.max(st.shake,.4);
   if(l<10)l++;else if(s<5){s++;l=1}else{R.over=1;R.t=0;e.hp=1;return}
   R.s=s;R.l=l;R.hp=R.max=raidHp(s,l);e.hp=e.max=R.hp;e.bomb=null;e.gran=e.vanish=e.refl=0;
@@ -2654,19 +2654,19 @@ function raidHeal(e,q){var h=Math.min(e.max-e.hp,e.max*q);if(h<=0)return;e.hp+=h
 function raidSummon(e){var R=st.raid,B=RAID_B[R.s-1],sl=[{x:W*.52,y:H*.72},{x:W*.9,y:H*.57}],hpM=Math.max(300,R.cap/2.2/60*3.5)*(1+.05*(R.l-1));
   for(var k=0;k<2;k++){dspawn({id:'rm'+R.s,name:B.mn,e:'👾',hp:36,sp:50,r:22},false,sl[k]);var m=st.en[st.en.length-1];m.hp=m.max=hpM;m.rh=1}
   raidSay(e,'Призыв: '+B.mn,'#d0a8ff');st.rings.push({x:e.x,y:e.y-30,t:0,life:.6,maxR:W*.35,col:'200,150,255',w:6})}
-function raidCast(e,s,k){var dp=dragonPos(),A2=RAID_B[s-1].ab[k][0];raidSay(e,A2);
+function raidCast(e,s,k){var dp=dragonPos(),AB=RAID_B[s-1].ab[k],A2=AB[0];st.rban={t:0,life:2.4,txt:A2,sub:AB[1]};st.rings.push({x:e.x,y:e.y-50,t:0,life:.7,maxR:W*.3,col:'255,120,60',w:9});st.shake=Math.max(st.shake,.25);
   if(s===1){if(k===0)st.later.push({t:.6,fn:function(){burst(dp.x,dp.y-40,'s',30);raidBig(e,2)}});else if(k===1){st.atkT=Math.max(st.atkT||0,2);st.atkM=Math.max(st.atkM||1,2);st.rings.push({x:dp.x,y:dp.y,t:0,life:.6,maxR:W*.2,col:'170,170,170',w:8})}else{e.gran=3;st.rings.push({x:e.x,y:e.y-40,t:0,life:.5,maxR:W*.25,col:'190,150,110',w:8})}}
   else if(s===2){if(k===0){[.3,.55,.8].forEach(function(t){st.later.push({t:t,fn:function(){raidBig(e,.75)}})})}else if(k===1){var L=Object.keys(st.ch||{}).filter(function(id){return st.ch[id]>0});if(L.length){var id=L[Math.floor(Math.random()*L.length)];st.ch[id]--;if(!(st.scd[id]>0))st.scd[id]=slotCd(id);uiSkills();st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Заряд украден: '+BYID[id].n,col:'#ffd166'})}}else raidHeal(e,.05)}
   else if(s===3){if(k===0){e.bomb={t:3,h0:e.hp,need:e.max*.04};st.fx.push({x:W/2,y:H*.36,t:0,txt:'Бей! 3 секунды до взрыва',col:'#ffd166',big:1,sz:20})}else if(k===1)st.rust=5;else raidHeal(e,.04)}
   else if(s===4){if(k===0)st.fear=4;else if(k===1){e.refl=3;st.rings.push({x:e.x,y:e.y-40,t:0,life:.6,maxR:W*.25,col:'150,120,255',w:7})}else e.vanish=2}
   else{if(k===0)st.later.push({t:.5,fn:function(){burst(dp.x,dp.y-30,'f',40);raidBig(e,2.5)}});else if(k===1){for(var q=0;q<5;q++)st.later.push({t:.25+q*.22,fn:function(){burst(dp.x+(Math.random()-.5)*W*.2,dp.y-20,'f',12);raidBig(e,.6)}})}else st.burn=5}}
-function raidAI(e,dt,mm){var R=st.raid;if(!R)return;
+function raidAI(e,dt,mm){var R=st.raid;if(!R)return;if(st.rban){st.rban.t+=dt;if(st.rban.t>=st.rban.life)st.rban=null}
   if(e.gran>0)e.gran-=dt;if(e.vanish>0)e.vanish-=dt;if(e.refl>0)e.refl-=dt;
   if(st.fear>0)st.fear-=dt;if(st.rust>0)st.rust-=dt;if(st.burn>0){st.burn-=dt;st.dhp=Math.max(0,st.dhp-st.dmax*.012*dt);if(Math.random()<dt*8){var dq=dragonPos();emit(dq.x+(Math.random()-.5)*40,dq.y-Math.random()*40,{c:'f',vy:-60,life:.5,s:7,grow:.6})}}
   if(e.bomb){e.bomb.t-=dt;if(e.bomb.t<=0){var dealt=e.bomb.h0-e.hp;if(dealt<e.bomb.need){raidSay(e,'Взрыв!','#ff6b4a');raidBig(e,2.5)}else raidSay(e,'Бомба обезврежена','#7ee081');e.bomb=null}}
   e.sumT-=dt*mm;if(e.sumT<=0){if(st.en.some(function(x){return x.rh&&x.hp>0}))e.sumT=5;else{raidSummon(e);e.sumT=40}}
-  e.cast-=dt*mm;if(e.cast<=0&&e.hp>0&&!(e.stun>0)){var rg=R.l>=6,o=[0,1];if(rg)o.push(2);e.cast=(rg?6:8)*(R.s===5&&rg?.75:1)+Math.random()*2;raidCast(e,R.s,o[Math.floor(Math.random()*o.length)])}}
-function raidHud(){var R=st.raid;if(!R)return;var t1='⏱ '+Math.max(0,Math.ceil(R.t))+' с   ⚔️ '+fK(R.dmg),L=[];if(st.burn>0)L.push('🔥 Горение');if(st.fear>0)L.push('😱 Страх');if(st.rust>0)L.push('⚙️ Замедление');if(st.en.some(function(x){return x.rh&&x.hp>0}))L.push('🛡️ Босс под защитой');
+  e.cast-=dt;if(e.cast<=0&&e.hp>0){var rg=R.l>=6,o=[0,1];if(rg)o.push(2);e.cast=(rg?6:8)*(R.s===5&&rg?.75:1)+Math.random()*2;raidCast(e,R.s,o[Math.floor(Math.random()*o.length)])}}
+function raidHud(){var R=st.raid;if(!R)return;var bn=st.rban;if(bn&&bn.t<bn.life){var al=Math.min(1,bn.t*6,(bn.life-bn.t)*3),sc=1+Math.max(0,.25-bn.t)*1.2;ctx.save();ctx.globalAlpha=al;ctx.translate(W/2,H*.22);ctx.scale(sc,sc);ctx.font='900 22px Inter,system-ui,sans-serif';var tw=Math.max(ctx.measureText('⚠️ '+bn.txt).width,ctx.measureText(bn.sub).width*.62)+40;ctx.fillStyle='rgba(60,8,12,.82)';ctx.strokeStyle='#ff7a4a';ctx.lineWidth=2.5;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-tw/2,-30,tw,58,14);else ctx.rect(-tw/2,-30,tw,58);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#ffd166';ctx.fillText('⚠️ '+bn.txt,0,-4);ctx.font='600 13px Inter,system-ui,sans-serif';ctx.fillStyle='#fff';ctx.fillText(bn.sub,0,17);ctx.restore()}var t1='⏱ '+Math.max(0,Math.ceil(R.t))+' с   ⚔️ '+fK(R.dmg),L=[];if(st.burn>0)L.push('🔥 Горение');if(st.fear>0)L.push('😱 Страх');if(st.rust>0)L.push('⚙️ Замедление');if(st.en.some(function(x){return x.rh&&x.hp>0}))L.push('🛡️ Босс под защитой');
   ctx.save();ctx.textAlign='center';ctx.lineJoin='round';ctx.font='800 17px Inter,system-ui,sans-serif';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.fillStyle='#fff';ctx.strokeText(t1,W/2,H*.125);ctx.fillText(t1,W/2,H*.125);
   if(L.length){ctx.font='700 12px Inter,system-ui,sans-serif';ctx.fillStyle='#ffd166';var t2=L.join(' · ');ctx.strokeText(t2,W/2,H*.125+19);ctx.fillText(t2,W/2,H*.125+19)}ctx.restore()}
 function raidEnd(win){var R=st.raid;st.raid=null;var dv=Math.round(R.dmg);save();hud();
