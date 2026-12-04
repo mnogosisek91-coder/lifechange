@@ -360,6 +360,19 @@ button.b .ic,.cc button .ic,button.g .ic{filter:drop-shadow(0 0 1px #3a2200) dro
 #adv .sub{font-size:12px;color:#b9c0ea;margin:0 0 10px}
 #adv button{font-family:inherit}
 #adv .hide{display:none!important}
+.kcity{position:relative;margin:10px 0 6px;border-radius:18px;overflow:hidden;border:2px solid #e9b949;box-shadow:0 0 14px rgba(233,185,73,.3),inset 0 0 30px rgba(0,0,0,.35);background:#1b1442 url('assets/9444385eba.webp') center 38%/cover no-repeat}
+.kcity:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,50,.78) 0%,rgba(20,14,50,.15) 24%,rgba(20,14,50,.05) 55%,rgba(20,14,50,.55) 100%);pointer-events:none}
+.kcity .kch{position:relative;text-align:center;padding:10px 10px 2px}
+.kcity .kch small{display:block;font-size:10px;letter-spacing:2px;color:#f6dc9a;font-weight:800}
+.kcity .kch b{display:block;font-size:18px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.kcity .kcg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px;padding:4px 8px 10px}
+.kcity .kcb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:118px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.kcity .kcb:active{transform:scale(.95)}
+.kcity .kcb img{max-width:100%;max-height:92px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55))}
+.kcity .kcb.off img{filter:grayscale(1) brightness(.55) drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.kcity .kcb span{margin-top:-6px;white-space:nowrap;font-size:10px;font-weight:800;background:rgba(10,14,34,.86);border:1px solid #e9b949;border-radius:9px;padding:2px 7px;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.kcity .kcb.off span{color:#ffd166;border-color:#3a4478}
+.kcity .kcf{position:relative;font-size:11px;text-align:center;color:#e8ebff;padding:0 10px 10px;opacity:.9}
 </style></head><body>
 <div id="splash"><img alt="" src="assets/2692e8dba5.webp"><b>Хранитель привычек</b><i></i></div>
 <div id="app">
@@ -609,7 +622,7 @@ function uiConv(root){
 
 /* ---- дуэль: дракон против групп врагов ---- */
 function duelSlots(n){var L=[[[.74,.62]],[[.68,.55],[.82,.7]],[[.66,.5],[.84,.6],[.7,.75]]];return L[Math.min(3,Math.max(1,n))-1].map(function(q){return {x:W*q[0],y:H*q[1]}})}
-function duelInit(o){var sp=bLv('spring');st.duel=true;st.dmax=Math.round((100+dLevel().l+10*sp+10*bLv('lair')+10*dsE('h')+shT())*(1+A('hp'))*((o.lives||10)/10));st.shield=Math.min(6,Math.round(A('sh')));st.dhp=st.dmax;st.dhit=0;st.lives=10;st.cfg.lives=10;
+function duelInit(o){var sp=bLv('spring');st.duel=true;st.dmax=Math.round((100+dLevel().l+5*sp+10*bLv('lair')+10*dsE('h')+shT())*(1+A('hp'))*((o.lives||10)/10));st.shield=Math.min(6,Math.round(A('sh')));st.dhp=st.dmax;st.dhit=0;st.lives=10;st.cfg.lives=10;
   st.dw=0;st.dwn=o.waves;st.dboss=o.boss;st.dlv=o.lv;st.dch=o.ch;st.dwait=1.4;st.cfg.edm=(2.2+.4*Math.min(o.ch-1,8)+.15*Math.max(0,o.ch-9)+.06*(o.lv-1))*HARDD}
 function bossK(){var ch=st.dch||1,C=CAMP[ch-1];return (st.camp&&!st.rv&&st.cbk?st.cbk:1)*75*(120+28*ch)/(2300*(C.hp+C.hpg*9)*HARDH)*(ch===6?.8:ch===18?1.3:ch===19?1.6:ch>20?2+.2*(ch-20):ch>=20?2:1)}
 function dspawn(def,boss,slot){var e={d:def,age:0,x:W+60+Math.random()*50,sx:slot.x,y:slot.y,l:0,hp:def.hp*st.hpm*(st.rv?1:EHP)*(boss?bossK():(0.9+Math.random()*0.3)*(1+.09*Math.max(0,(st.dch||1)-6))),sp:0,stun:0,slow:0,poison:0,frost:0,push:0,boss:!!boss,wob:Math.random()*6,hit:0,lunge:0};
@@ -1135,7 +1148,7 @@ function dsL(k){var d=P.ds||{};return d[k]||0}
 function dsE(k){return dsEl(k,dsL(k))}
 function shT(){if(P.shF===undefined){artMig();var t=0;ARTS.forEach(function(a){var o=(P.art||{})[a.id],N=shN(a);if(o){t+=N;for(var q=1;q<o.l;q++)t+=q*N}t+=(P.sh||{})[a.id]||0;});P.shF=t}return P.shF}
 function dsArm(){return Math.min(.6,(.04*dsE('a')+.005*shT()+.015*bLv('lair')+A('arm'))*(1+(skinB().arm||0)))}
-function dmg(e,n,col,src){if(e.boss&&hasP('p_gravity'))n*=1.15;if(src==='dragon'&&hasP('p_rime')&&Math.random()<.12){e.slow=Math.max(e.slow,3);burst(e.x,e.y-20,'i',6)}n*=1+.05*bLv('tower')+.04*bLv('lair')+.06*dsL('s')+A('dmg');if(src!=='dragon')n*=1+advB('spell');if(e.boss)n*=1+A('boss');if(st.duel&&st.dhp<st.dmax*.5)n*=1+.15*PS('rage');if(src==='dragon'){n*=1+.1*PS('fire');if(PS('crit')&&Math.random()<.08*PS('crit')){n*=2+.3*PS('critdmg');col='#ffe066'}}if(e.frost>0)n*=1.4;if(e.rvSh>0)n*=.35;if(e.curse>0)n*=1.3;if(st.warcry>0)n*=1.3;var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;e.hit=0.12;e.last=src||e.last;
+function dmg(e,n,col,src){if(e.boss&&hasP('p_gravity'))n*=1.15;if(src==='dragon'&&hasP('p_rime')&&Math.random()<.12){e.slow=Math.max(e.slow,3);burst(e.x,e.y-20,'i',6)}n*=1+.025*bLv('tower')+.04*bLv('lair')+.06*dsL('s')+A('dmg');if(src!=='dragon')n*=1+advB('spell');if(e.boss)n*=1+A('boss');if(st.duel&&st.dhp<st.dmax*.5)n*=1+.15*PS('rage');if(src==='dragon'){n*=1+.1*PS('fire');if(PS('crit')&&Math.random()<.08*PS('crit')){n*=2+.3*PS('critdmg');col='#ffe066'}}if(e.frost>0)n*=1.4;if(e.rvSh>0)n*=.35;if(e.curse>0)n*=1.3;if(st.warcry>0)n*=1.3;var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;e.hit=0.12;e.last=src||e.last;
   if(src)stat(st.rs,src).dmg+=real
   st.fx.push({x:e.x,y:e.y-e.d.r,t:0,txt:Math.round(n),col:col||'#fff'})}
 function tick(e,n,src){var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;e.last=src;stat(st.rs,src).dmg+=real}
@@ -1195,8 +1208,8 @@ function castSpell(id){
   }else if(id==='drain'){
     var da=en.slice().sort(function(a,b){return a.x-b.x}).slice(0,3),dg=0;
     da.forEach(function(e){var h0=e.hp;dmg(e,(45+rb*7)*m,'#ff5c7a','bolt');dg+=Math.max(0,h0-Math.max(0,e.hp));burst(e.x,e.y-20,'f',10);st.rings.push({x:e.x,y:e.y-10,t:0,life:.4,maxR:40,col:'255,90,120',w:4})});
-    var hl=Math.min(st.duel?st.dmax*.2*m:3,st.duel?dg*.5*m+st.dmax*.02:3)*(1+.02*bLv('spring'));
-    if(da.length){if(st.duel){st.dhp=Math.min(st.dmax,st.dhp+hl);st.lives=Math.ceil(st.dhp/st.dmax*10)}else st.lives=Math.min(MAXL(),st.lives+1+(Math.random()<.02*bLv('spring')?1:0))}
+    var hl=Math.min(st.duel?st.dmax*.2*m:3,st.duel?dg*.5*m+st.dmax*.02:3)*(1+.01*bLv('spring'));
+    if(da.length){if(st.duel){st.dhp=Math.min(st.dmax,st.dhp+hl);st.lives=Math.ceil(st.dhp/st.dmax*10)}else st.lives=Math.min(MAXL(),st.lives+1+(Math.random()<.01*bLv('spring')?1:0))}
     st.em.push({type:'heal',t:0,dur:.7});st.fx.push({x:dp.x,y:dp.y-H*.1,t:0,txt:'+'+(st.duel?Math.round(hl):1),col:'#ff7a95'});
   }else if(id==='warcry'){
     st.warcry=8*dm;st.warcryMax=st.warcry;st.rings.push({x:dp.x,y:dp.y,t:0,life:.8,maxR:W*.5,col:'255,190,80',w:9});st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Боевой клич!',col:'#ffd166'});st.shake=.2;
@@ -1236,7 +1249,7 @@ var tipHold=false,tipQ=[],tipCur=null,tipBusy=false,tipEl=null;
 var TIPS={
  w:[{t:'Добро пожаловать, Хранитель! 🐉',x:'Тебя ждёт дракон, которого нужно растить и защищать. Покажу за минуту, где что. Подсказки появятся только один раз.'},
   {sel:'#hud',t:'Твои ресурсы',x:'🪙 Золото: улучшения и сундуки. 💎 Самоцветы: редкая валюта, ими покупают королевские сундуки и навыки. 🔥 Тепло: растит твоего дракона на платформе LifeChange.'},
-  {sel:'#home .bld',t:'Логово',x:'Это твоя главная постройка. Нажми на неё, чтобы улучшить: дракон станет сильнее. Остальные постройки открываются, когда вступишь в клан.'},
+  {sel:'#home .bld',t:'Логово',x:'Это твоя главная постройка. Нажми на неё, чтобы улучшить: дракон станет сильнее. Остальные постройки стоят в Городе клана, во вкладке «Клан».'},
   {sel:'#dtog',t:'События',x:'Отсюда ты идёшь в бой: Путь дракона, бесконечная Защита и ежедневные Искушения. Начни с Пути дракона.'},
   {sel:'#nav',t:'Меню внизу',x:'🐉 Дракон: статы, навыки, артефакты и заклинания. 🎁 Магазин: сундуки. 📜 Задания: награды каждый день. 🛡️ Клан: команда игроков.'},
   {sel:'#onbtn',t:'Таверна',x:'Здесь собираются хранители: общий чат, кто сейчас в игре, друзья, клановый чат и доска заданий. Нажми на ник игрока, чтобы открыть его профиль.'},
@@ -1416,13 +1429,13 @@ var BLD=[{id:'lair',n:'Логово',x:0,y:-0.95,w:28},{id:'forge',n:'Кузни
 var BBY={};
 var BIML={"lair": ["assets/43d3fc7ca1.webp", "assets/761ca2180c.webp", "assets/310a2baf81.webp", "assets/6dafdd067b.webp", "assets/864452430f.webp", "assets/f5fadb35ee.webp", "assets/9ec26e1927.webp", "assets/6238409bcb.webp", "assets/7c7ba14452.webp", "assets/41618047a7.webp"], "forge": ["assets/7767275fd1.webp", "assets/267af37fbb.webp", "assets/6578f20dda.webp", "assets/94ac7af0bc.webp", "assets/32d30028e1.webp", "assets/75cd17f935.webp", "assets/e759ec770b.webp", "assets/f836658196.webp", "assets/0047657be7.webp", "assets/3975c08834.webp"], "spring": ["assets/70ff6c70d5.webp", "assets/0ffaeffaf7.webp", "assets/d4c15d6c74.webp", "assets/f123401ce3.webp", "assets/ab08744625.webp", "assets/ec13eb6b71.webp", "assets/88a9af463a.webp", "assets/7f7b91ea4e.webp", "assets/87a92e70ae.webp", "assets/67e40d763c.webp"], "arena": ["assets/edd92686b5.webp", "assets/6275f97ab3.webp", "assets/cb1383695d.webp", "assets/857c411698.webp", "assets/74ee7221cb.webp", "assets/7241c999fd.webp", "assets/73b2de077c.webp", "assets/e7667306b1.webp", "assets/ae708df9e6.webp", "assets/5072d8d436.webp"], "market": ["assets/007eec392f.webp", "assets/bd4a38335a.webp", "assets/7ba8317689.webp", "assets/a7cd922fdb.webp", "assets/2b24b9f3eb.webp", "assets/3e7dfac5a8.webp", "assets/6697d486c8.webp", "assets/cb99883ad4.webp", "assets/82f9ab253a.webp", "assets/4d6e754cca.webp"], "treasury": ["assets/399b6ff834.webp", "assets/5a74261c27.webp", "assets/89952ffd05.webp", "assets/2176bea1a8.webp", "assets/07d62b581d.webp", "assets/e73238e7bc.webp", "assets/486f7455a9.webp", "assets/d29d43f56c.webp", "assets/2e5282a236.webp", "assets/ec0d8b7517.webp"], "tower": ["assets/62291b73ad.webp", "assets/e5053e48eb.webp", "assets/0241e032a1.webp", "assets/790798b392.webp", "assets/4c400d0036.webp", "assets/5c450dc780.webp", "assets/6554d7d676.webp", "assets/0112eb4788.webp", "assets/d4a4a45019.webp", "assets/82823de94a.webp"]};
 function bImg(id){var a=BIML[id];if(!a)return BIMG[id];var l=Math.max(1,bLv(id));return a[Math.min(l,a.length)-1]}BLD.forEach(function(b){BBY[b.id]=b});
-var BTB={forge:[0,8,16,24,32,40,44,48,52,56,60],treasury:[0,20,40,60,80,100,108,116,124,132,140],market:[0,5,10,15,20,25,28,31,34,37,40],arena:[0,10,20,30,40,50,56,62,68,74,80],spring:[0,1,2,3,4,5,6,6,7,7,8]};function BT(id,l){return BTB[id][Math.min(10,Math.max(0,l|0))]||0}
+var BTB={forge:[0,4,8,12,16,20,22,24,26,28,30],treasury:[0,10,20,30,40,50,54,58,62,66,70],market:[0,3,5,8,10,13,14,16,17,19,20],arena:[0,5,10,15,20,25,28,31,34,37,40],spring:[0,1,1,2,2,3,3,3,4,4,4]};function BT(id,l){return BTB[id][Math.min(10,Math.max(0,l|0))]||0}
 var BDESC={
  lair:function(l){return 'Копит '+6*l+' 🪙 в час (до 6 ч) · урон +'+4*l+'% · здоровье +'+10*l+' · броня +'+(1.5*l)+'%'},
- tower:function(l){return 'Урон заклинаний +'+5*l+'%'},
+ tower:function(l){return 'Урон +'+(2.5*l)+'%'},
  forge:function(l){return 'Улучшение заклинаний дешевле на '+BT('forge',l)+'% (в профиле, на странице заклинания)'},
  treasury:function(l){return 'Доход Логова +'+BT('treasury',l)+'%'},
- spring:function(l){return 'Жизней в раунде: '+(10+BT('spring',l))+' · лечение заклинаний +'+2*l+'%'},
+ spring:function(l){return 'Жизней в раунде: '+(10+BT('spring',l))+' · лечение заклинаний +'+l+'% · здоровье в дуэлях +'+5*l},
  market:function(l){return 'Сундуки за золото дешевле на '+BT('market',l)+'%'},
  arena:function(l){return 'Золото за врагов +'+BT('arena',l)+'%'}};
 function bLv(id){if(id==='lair')return (P.b&&P.b.lair)||0;return (P.clan&&P.clan.b&&P.clan.b[id])||0}
@@ -1455,7 +1468,7 @@ function layoutB(){var h=document.getElementById('home'),W=h.clientWidth,H=h.cli
 window.addEventListener('resize',function(){if(mode==='home')layoutB()});
 function bFit(im){if(!im.naturalWidth)return;var r=im.naturalHeight/im.naturalWidth;im.style.width=r>1.55?Math.round(155/r)+'%':'100%';im.style.margin='0 auto'}
 function updateBuildings(){layoutB();trBanner();trNav();var nc=document.querySelector('#nav button[data-m="clan"]');if(nc)nc.classList.toggle('pulse',!P.clan);BLD.forEach(function(b){var d=bEls[b.id];if(!d)return;var l=bLv(b.id);
-  d.style.display=(b.id==='lair'||P.clan)?'':'none';d.classList.toggle('off',!l);var im2=d.querySelector('img'),ns=bImg(b.id);if(im2.getAttribute('src')!==ns){im2.onload=function(){bFit(im2)};im2.src=ns}bFit(im2);
+  d.style.display=b.id==='lair'?'':'none';d.classList.toggle('off',!l);var im2=d.querySelector('img'),ns=bImg(b.id);if(im2.getAttribute('src')!==ns){im2.onload=function(){bFit(im2)};im2.src=ns}bFit(im2);
   d.querySelector('.bt').textContent=l?(b.s||b.n)+' · '+l:(b.id==='lair'?'🔨 '+bCost(b.id,0)+' 🪙':(b.s||b.n)+' · клан');
   var g=d.querySelector('.bg'),pd=b.id==='lair'?tcPend():0;g.style.display=pd>0?'':'none';g.textContent='+'+pd+' 🪙'})}
 function gConfirm(txt,okL,cb){var L=document.getElementById('gcf')||mkLay('gcf','l2');L.style.cssText='display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.78);z-index:90';L.innerHTML='<div style="width:min(86%,340px);background:linear-gradient(#241a55,#150f38);border:2px solid rgba(233,185,73,.85);border-radius:18px;padding:18px 16px;text-align:center;color:#e8ebff"><p style="margin:0 0 14px;font-size:15px;line-height:1.4">'+txt+'</p><div style="display:flex;gap:10px"><button id="gcN" style="flex:1;padding:11px;border-radius:12px;border:1px solid #3a4478;background:#1a2250;color:#e8ebff;font:inherit;font-weight:700">Отмена</button><button id="gcY" style="flex:1;padding:11px;border-radius:12px;border:0;background:linear-gradient(#f6dc9a,#e9b949);color:#3a2a05;font:inherit;font-weight:800">'+(okL||'Да')+'</button></div></div>';L.style.display='flex';L.classList.add('on');
@@ -1551,7 +1564,7 @@ function clBuildBtn(id){var c=P.clan,l=c.b[id]||0;if(l>=10)return '<small style=
 function showClanBuilding(id){var b=BBY[id],l=bLv(id);
   screen('<div class="bm"><img src="'+bImg(id)+'"><h2>'+b.n+' · ур. '+l+' / 10</h2><p style="margin:0;font-size:13px;opacity:.8">Общая постройка клана «'+P.clan.n+'»</p><p style="margin:6px 0">'+(l?'Сейчас: '+BDESC[id](l):'Пока не построено')+'</p>'+(l<10?'<p style="margin:0 0 6px;opacity:.8;font-size:13px">Дальше: '+BDESC[id](l+1)+'</p>':'')+'<p style="margin:4px 0;font-size:13px">Хранилище клана: <b>'+P.clan.vault+' 🪙</b></p>'+clBuildBtn(id)+(clMsg?'<p style="color:#ffd166;margin:8px 0 0">'+clMsg+'</p>':'')+''+'<button class="b alt" id="kGo">В клан</button><button class="g" id="bX">Закрыть</button></div>');
   clVaultBind(function(){showClanBuilding(id)});[].forEach.call(ovbox.querySelectorAll('button[data-f]'),function(x){x.onclick=function(){var sid=x.dataset.f,cc=fCost(sid);if(P.gold<cc||lvl(sid)>=SPMAX)return;P.gold-=cc;P.lv[sid]=lvl(sid)+1;save();hud();showClanBuilding(id)}});
-  document.getElementById('kGo').onclick=function(){showClan('b')};document.getElementById('bX').onclick=function(){clMsg='';hideScreen()}}
+  document.getElementById('kGo').onclick=function(){showClan('m')};document.getElementById('bX').onclick=function(){clMsg='';if(mode==='clan')showClan('m');else hideScreen()}}
 function showClanNone(){if(CLS())return showClanNoneS();var inv=(P.cinv=P.cinv||[{id:3,n:'Тихая Гавань',e:'emb3',by:'Алишер'}]);P.apps=P.apps||{};
   var h='<div class="hdr"><h2>Клан</h2></div>'+resRow(1)+'<div class="cinfo"><b>Вместе сильнее</b><span>В клане открываются все постройки: кузница, источник, арена, рынок, алтарь и сокровищница. Их общие бонусы получают все участники.</span><small>Без клана доступно только Логово.</small></div>';
   if(!RELEASE&&inv.length)h+='<div class="sec" style="margin:10px 0 4px">ПРИГЛАШЕНИЯ</div>'+inv.map(function(x,i){return '<div class="cc"><div class="ci">'+IC(x.e)+'</div><div class="ct"><b>'+x.n+'</b><span>Пригласил: '+x.by+'</span></div><button data-ia="'+i+'">Принять</button><button data-ix="'+i+'" style="margin-left:6px;opacity:.7">✕</button></div>'}).join('');
@@ -1580,9 +1593,11 @@ function clAboutBox(c,mg){var ed=mg&&CLS();if(!c.about&&!ed)return '';return '<d
 function clAboutBind(c){var b=document.getElementById('kAbEd');if(!b)return;b.onclick=function(){var W=document.getElementById('kAbout').parentNode,box=document.getElementById('kAbout'),h=document.createElement('div');box.replaceWith(h);
   aboutEdit(h,'О КЛАНЕ',c.about,'Например: клан для тех, кто бросает вредные привычки. Заходим каждый день',function(v,ok,fail){plCl.rpc('gclan_about',{p_text:v}).then(function(q){if(q.error)return fail(q.error);ok(q.data)}).catch(function(){fail({})})},function(d){clSet(d);showClan(clTab)},function(){showClan(clTab)})}}
 var clBg=0;
+function clCityBox(c){var nm={treasury:'Казна',tower:'Алтарь'};
+  return '<div class="kcity"><div class="kch"><small>ГОРОД КЛАНА</small><b>'+sEsc(c.n)+'</b></div><div class="kcg">'+CL_B.map(function(id){var l=(c.b&&c.b[id])||0;return '<div class="kcb'+(l?'':' off')+'" data-cb="'+id+'"><img alt="" src="'+bImg(id)+'"><span>'+(nm[id]||BBY[id].n)+' · '+(l||'—')+'</span></div>'}).join('')+'</div><div class="kcf">Нажми на постройку: бонусы получает каждый в клане</div></div>'}
 function showClan(tab){if(CLS()&&Date.now()-clSyncAt>15000&&clSyncAt&&!clBg){clBg=1;var j0=JSON.stringify(P.clan);clSync(function(){clBg=0;if(mode==='clan'&&ov.classList.contains('on')&&JSON.stringify(P.clan)!==j0){var ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)))showClan(clTab)}})}
   if(CLS()&&!clSyncAt){setMode('clan');hud();screen('<div class="hdr"><h2>Клан</h2></div>'+resRow(1)+'<p class="qinfo" style="text-align:center;margin:20px 0">Загрузка…</p>',true);return clSync(function(){clSyncAt=Date.now();showClan(tab)})}setMode('clan');hud();if(!P.clan){return showClanNone()}if(!CLS())clTick();clFix();clTab=tab||clTab||'m';if(clTab==='b'||(clTab==='a'&&!clMgr()))clTab='m';var c=P.clan,me=clMe(),mg=clMgr();
-  var h='<div class="hdr"><h2>'+IC(c.e)+' '+c.n+'</h2></div>'+resRow(1)+clLvBox(c)+'<div class="cinfo"><small>'+clRk(me.r)+' · участников '+c.mem.length+' / '+CL_MAX+' · '+(c.open?'открытый':'набор по заявкам')+'</small></div>'+clAboutBox(c,mg)+
+  var h='<div class="hdr"><h2>'+IC(c.e)+' '+c.n+'</h2></div>'+resRow(1)+(clTab==='b'?'':clCityBox(c))+clLvBox(c)+'<div class="cinfo"><small>'+clRk(me.r)+' · участников '+c.mem.length+' / '+CL_MAX+' · '+(c.open?'открытый':'набор по заявкам')+'</small></div>'+clAboutBox(c,mg)+
     '<div class="kt"><button data-t="m" class="'+(clTab==='m'?'on':'')+'">Участники'+(mg&&c.apps.length?'<em class="kbd">'+c.apps.length+'</em>':'')+'</button><button id="kChat">💬 Чат</button></div>'+(clMsg?'<p style="color:#ffd166;text-align:center;margin:4px 0">'+clMsg+'</p>':'');
   if(clTab==='b'){h+=clVaultBox()+(mg?'':'<p class="qinfo" style="text-align:center">Вкладывать может каждый, строят лидер и старейшины.</p>')+'<div class="cards">'+CL_B.map(function(id){var b=BBY[id],l=c.b[id]||0;return '<div class="cc" style="flex-wrap:wrap"><div class="ci"><img class="ic" alt="" src="'+bImg(id)+'" style="height:44px;width:auto"></div><div class="ct"><b>'+b.n+' · ур. '+l+' / 10</b><span>'+(l?BDESC[id](l):BDESC[id](1))+'</span></div><div style="width:100%">'+clBuildBtn(id)+'</div></div>'}).join('')+'</div>'}
   if(clTab==='m'){var mem=c.mem.slice().sort(function(a,b){return CL_RO[a.r]-CL_RO[b.r]||b.don-a.don});h+='<div class="cards"><div class="cc" style="flex-direction:column;align-items:stretch;gap:0;padding:4px 12px">'+mem.map(function(m,ix){var k=c.mem.indexOf(m),act=m.me?'<button data-lv="1" style="background:transparent;border:1px solid #6b3a44;color:#ff9a9a;font-size:12px;padding:6px 10px">Выйти</button>':'';
@@ -1595,7 +1610,7 @@ function showClan(tab){if(CLS()&&Date.now()-clSyncAt>15000&&clSyncAt&&!clBg){clB
   h+=clVaultBox()+(mg?'':'');h+='<button class="b alt" id="kCls" style="margin-top:14px">Закрыть</button>';
   screen(h,true);clMsg='';
   clVaultBind(function(){showClan(clTab)});clAboutBind(c);var kc=document.getElementById('kChat');if(kc)kc.onclick=function(){if(RELEASE)rChat('c');else showChat('c')};
-  [].forEach.call(ovbox.querySelectorAll('button[data-t]'),function(b){b.onclick=function(){showClan(b.dataset.t)}});
+  [].forEach.call(ovbox.querySelectorAll('button[data-t]'),function(b){b.onclick=function(){showClan(b.dataset.t)}});[].forEach.call(ovbox.querySelectorAll('.kcb[data-cb]'),function(x){x.onclick=function(){clMsg='';showClanBuilding(x.dataset.cb)}});
   [].forEach.call(ovbox.querySelectorAll('button[data-pu]'),function(b){b.onclick=function(){var m=c.mem[+b.dataset.pu];if(CLS())return clMemAct(m,'u');m.r=CL_ORD[Math.max(1,CL_RO[m.r]-1)];save();showClan('m')}});
   [].forEach.call(ovbox.querySelectorAll('button[data-pd]'),function(b){b.onclick=function(){var m=c.mem[+b.dataset.pd];if(CLS())return clMemAct(m,'d');m.r=CL_ORD[Math.min(4,CL_RO[m.r]+1)];save();showClan('m')}});
   [].forEach.call(ovbox.querySelectorAll('button[data-k]'),function(b){b.onclick=function(){if(CLS())return clMemAct(c.mem[+b.dataset.k],'k');c.mem.splice(+b.dataset.k,1);save();showClan('m')}});
@@ -1670,14 +1685,14 @@ function psT(x,l){return x.t(l*PSQ).replace(/\d+\.\d{2,}/g,function(m){return St
 function psSpent(){var t=0,o=P.ps||{};Object.keys(o).forEach(function(k){t+=o[k]});return t}
 var PSLV={fire:5,wis:8,crit:10,regen:15,paw:20,rage:25,thorns:30,hunter:35,critdmg:45,echo:55,aura:65,vamp:75,revive:85},PSCOST=[40,80,160,300,500];
 /* ---- характеристики дракона ---- */
-var DST=[{k:'s',n:'Сила',ic:'swords',d:'Больше урона от огня дракона и заклинаний',v:function(l){return Math.round(100*(1+.05*bLv('tower')+.04*bLv('lair')+.06*dsEl('s',l)+.01*shT()+A('dmg')))+' силы'}},
- {k:'h',n:'Здоровье',ic:'heart',d:'Дракон дольше держится в дуэлях',v:function(l){return Math.round((100+dLevel().l+10*bLv('spring')+10*bLv('lair')+10*dsEl('h',l)+shT())*(1+A('hp')))+' здоровья'}},
+var DST=[{k:'s',n:'Сила',ic:'swords',d:'Больше урона от огня дракона и заклинаний',v:function(l){return Math.round(100*(1+.025*bLv('tower')+.04*bLv('lair')+.06*dsEl('s',l)+.01*shT()+A('dmg')))+' силы'}},
+ {k:'h',n:'Здоровье',ic:'heart',d:'Дракон дольше держится в дуэлях',v:function(l){return Math.round((100+dLevel().l+5*bLv('spring')+10*bLv('lair')+10*dsEl('h',l)+shT())*(1+A('hp')))+' здоровья'}},
  {k:'a',n:'Броня',ic:'shield',d:'Враги наносят дракону меньше урона',v:function(l){var a=Math.round(100*Math.min(.6,.04*dsEl('a',l)+.005*shT()+.015*bLv('lair')+A('arm')));return a+' брони'}}];
 var DSMAX=50,DSK={s:.5,h:.6,a:.125};function dsEl(k,l){return Math.min(l,10)+Math.max(0,l-10)*(DSK[k]||.5)}
 function dsCost(l){return l<10?Math.round(80*Math.pow(1.7,l)):Math.round(80*Math.pow(1.7,9)*Math.pow(1.1,l-9))}
 function dsPower(){return dLevel().l*5+100+dsL('s')*60+dsL('h')*50+dsL('a')*40}
 
-var ARTIMG={"fang": "assets/9e485a3c4a.webp", "scale": "assets/889c3facb7.webp", "heart": "assets/24826b4c2e.webp", "clover": "assets/b2177260be.webp", "sand": "assets/38cd2ae6f8.webp", "stone": "assets/451ebde37c.webp", "amulet": "assets/421033e7b8.webp", "clock": "assets/e5a0e9cb9a.webp", "spear": "assets/81c6ff0f48.webp", "seal": "assets/d43db96873.webp", "feather": "assets/b6fef67a27.webp", "eye": "assets/153314bcea.webp", "crown": "assets/b628666266.webp"},PSIMG={"fire": "assets/b421ae4a55.webp", "crit": "assets/68450137e8.webp", "critdmg": "assets/f8362d7f22.webp", "rage": "assets/d8c684bc18.webp", "echo": "assets/5b58495397.webp", "regen": "assets/124b68e1e5.webp", "thorns": "assets/c30c6b1160.webp", "revive": "assets/fd0ee52b5e.webp", "aura": "assets/662fc63716.webp", "vamp": "assets/a4b978eb94.webp", "hunter": "assets/6ffb27640f.webp", "wis": "assets/1bc98ae089.webp"};
+var ARTIMG={"fang": "assets/45258d0320.webp", "scale": "assets/92cab1976a.webp", "heart": "assets/1abc3da80f.webp", "clover": "assets/6a7e39b5d1.webp", "sand": "assets/52d469a9b6.webp", "stone": "assets/a343e3fca9.webp", "amulet": "assets/77f4c309af.webp", "clock": "assets/a446774ec4.webp", "spear": "assets/ec4cc378d4.webp", "seal": "assets/b4da3eeb4d.webp", "feather": "assets/530e3d78f6.webp", "eye": "assets/598b4f93ac.webp", "crown": "assets/9e6ab82063.webp"},PSIMG={"fire": "assets/b421ae4a55.webp", "crit": "assets/68450137e8.webp", "critdmg": "assets/f8362d7f22.webp", "rage": "assets/d8c684bc18.webp", "echo": "assets/5b58495397.webp", "regen": "assets/124b68e1e5.webp", "thorns": "assets/c30c6b1160.webp", "revive": "assets/fd0ee52b5e.webp", "aura": "assets/662fc63716.webp", "vamp": "assets/a4b978eb94.webp", "hunter": "assets/6ffb27640f.webp", "wis": "assets/1bc98ae089.webp"};
 function psIc(x){return PSIMG[x.k]?'<img class="ic" alt="" src="'+PSIMG[x.k]+'">':IC(x.ic)}
 var ARTS=[
  {id:'fang',n:'Клык вожака',e:'🦷',r:1,b:{dmg:.04},t:function(l){return '+'+4*l+'% урона'}},
@@ -1703,7 +1718,7 @@ function artPity(){artMig();var need=Math.min(ARTS.length,Math.floor(dLevel().l*
 function xpRow(){var x=st.lastXp;if(!x)return '';var pt=(st.lastPity||[]).map(function(a){return '<div class="artdrop">'+artIc(a,1)+'<div><b>Дракон нашёл артефакт!</b><span>'+a.n+' · '+RAR[a.r]+'</span><small>'+a.t(1)+'</small></div></div>'}).join('');return '<div class="xprow">'+IC('dragon')+' Опыт дракона: <b>+'+x.n+'</b>'+(x.up?' · <b>уровень '+x.up+'!</b>':'')+(x.slot?'<br><b>Новый слот артефактов!</b>':'')+'</div>'+pt}
 function A(k){var t=0;(P.eq||[]).forEach(function(id){var a=ABYID[id],o=(P.art||{})[id];if(a&&o&&a.b[k])t+=a.b[k]*o.l});return t+((k==='hp'||k==='dmg')?(skinB()[k]||0):0)+((k==='gold'||k==='hp')?advB(k):0)}
 var SHN={1:6,2:9,3:12};
-var SHGEO={"fang": [3, 2], "scale": [3, 2], "heart": [3, 2], "clover": [3, 2], "sand": [3, 2], "stone": [3, 2], "amulet": [3, 3], "clock": [3, 3], "spear": [3, 3], "seal": [3, 3], "feather": [4, 3], "eye": [4, 3], "crown": [4, 3]},SHATL={"fang":"assets/215931613f.webp","scale":"assets/6766d1b348.webp","heart":"assets/ca0ba6e1c2.webp","clover":"assets/c0bba8935f.webp","sand":"assets/3aa8b8347f.webp","stone":"assets/adf486e685.webp","amulet":"assets/fcde1c6c13.webp","clock":"assets/98615c92d6.webp","spear":"assets/e3f6c1504f.webp","seal":"assets/756110cca8.webp","feather":"assets/bc0502e233.webp","eye":"assets/7af16433dc.webp","crown":"assets/5013d183ee.webp"};
+var SHGEO={"fang": [3, 2], "scale": [3, 2], "heart": [3, 2], "clover": [3, 2], "sand": [3, 2], "stone": [3, 2], "amulet": [3, 3], "clock": [3, 3], "spear": [3, 3], "seal": [3, 3], "feather": [4, 3], "eye": [4, 3], "crown": [4, 3]},SHATL={"fang":"assets/2f4716e453.webp","scale":"assets/c5368e8c92.webp","heart":"assets/084a0b0981.webp","clover":"assets/2ca5c8be87.webp","sand":"assets/3aa8b8347f.webp","stone":"assets/5d18e121a1.webp","amulet":"assets/801672c9ba.webp","clock":"assets/2b2817a663.webp","spear":"assets/583d6cba7e.webp","seal":"assets/6e3c877366.webp","feather":"assets/bcade84406.webp","eye":"assets/e3d399dec1.webp","crown":"assets/b730a02ef4.webp"};
 (function(){var st=document.createElement('style');st.textContent='.shp{display:inline-block;background-repeat:no-repeat;flex:none}.shp.no{filter:brightness(0);opacity:.28}.shgrid{display:grid;gap:4px;justify-content:center;margin:8px 0}.shgrid .shp{border-radius:6px;background-color:rgba(255,255,255,.05)}.artdrop .shrow{display:flex;gap:2px;flex:none}'+Object.keys(SHATL).map(function(k){return '.sh_'+k+'{background-image:url('+SHATL[k]+')}'}).join('');document.head.appendChild(st)})();
 function shPiece(a,i,sz,own){var g=SHGEO[a.id];if(!g)return '';return '<span class="shp sh_'+a.id+(own?'':' no')+'" style="width:'+sz+'px;height:'+sz+'px;background-size:'+g[0]*sz+'px '+g[1]*sz+'px;background-position:-'+(i%g[0])*sz+'px -'+Math.floor(i/g[0])*sz+'px"></span>'}
 function shGrid(a){var g=SHGEO[a.id],m=(P.sp&&P.sp[a.id])||0,h='',i,N=shN(a);for(i=0;i<N;i++)h+=shPiece(a,i,g[0]>3?62:70,!!(m&(1<<i)));return '<div class="shgrid" style="grid-template-columns:repeat('+g[0]+',auto)">'+h+'</div>'}
@@ -1731,7 +1746,7 @@ function shIc(a,big){var n=P.art&&P.art[a.id]?(P.sh&&P.sh[a.id])||0:spCnt((P.sp&
 function artIc(a,big){return '<span class="ai r'+a.r+(big?' big':'')+'">'+(ARTIMG[a.id]?'<img src="'+ARTIMG[a.id]+'" alt="">':a.e)+'</span>'}
 function artRow(){var x=st.lastArt;if(!x)return '';var ic=x.asm?artIc(x.a,1):'<span class="shrow">'+(x.pcs||[]).slice(0,3).map(function(i){return shPiece(x.a,i,52,true)}).join('')+'</span>';return '<div class="artdrop">'+ic+'<div><b>'+(x.asm?'Артефакт собран!':(x.n>1?'Найдено осколков: ×'+x.n:'Найден осколок'))+'</b><span>'+x.a.n+' · '+RAR[x.a.r]+'</span><small>'+(x.asm?x.a.t(1):(x.up?'Осколков для улучшения: '+x.have+' / '+x.need:'Осколков: '+x.have+' / '+x.need))+'</small></div></div>'}
 var dTab='s',aSel='';
-function dmgMul(){return 1+.05*bLv('tower')+.04*bLv('lair')+.06*dsE('s')+.01*shT()+A('dmg')}
+function dmgMul(){return 1+.025*bLv('tower')+.04*bLv('lair')+.06*dsE('s')+.01*shT()+A('dmg')}
 function veilP(L){return Math.min(1,(40+(L-1)*40/49)/100)}
 function endT(L){return 4+.1*(L-1)}
 function spNum(id,L){var m=smul(L),d=sdur(L)+A('dur'),k=dmgMul(),r=Math.round,f=function(x){return (Math.round(x*10)/10).toString().replace('.',',')},a=[];
