@@ -67,7 +67,7 @@ export async function handle(req: Request, token: string, selfUrl: string): Prom
       drop_pending_updates: true,
     })
     const b = await tg(token, 'setChatMenuButton', {
-      menu_button: { type: 'web_app', text: 'Открыть LifeChange', web_app: { url: SITE } },
+      menu_button: { type: 'web_app', text: 'LifeChange', web_app: { url: SITE } },
     })
     const ok = a.ok && b.ok
     return new Response(ok ? 'OK: бот настроен ✅' : 'Ошибка: ' + JSON.stringify({ webhook: a, menu: b }), {
