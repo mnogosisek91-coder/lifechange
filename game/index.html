@@ -1134,9 +1134,10 @@ function hasP(k){return skinB().ps===k}
 function UNL(){var a=P.unlocked.slice(),m=skinB().mg;if(m&&a.indexOf(m)<0)a.push(m);return a}
 var SB_URL='https://eknhitligfpoqmoxaect.supabase.co',SB_KEY='sb_publishable_qGOiIts0uyg9xjU0QC_AWg_OEJ1ElOB';
 function skLook(){return SKIN!=='sk_gold'&&!!DR[SKIN]&&(!!window.__skinKeep||!PLATST||PLATST.v>=6)}
-function setSkin(k){SKIN=SKB[k]?k:'sk_gold';try{localStorage.setItem('ldd_skin',SKIN)}catch(e){}try{if(window.dsync)window.dsync()}catch(e){}}
+function skPre(){setTimeout(function(){try{({stoneskin:['st'],moonfrost:['mf'],starfall:['sm','sb'],timestop:['ts']}[skinB().mg]||[]).forEach(skFxLoad)}catch(e){}},400)}
+function setSkin(k){SKIN=SKB[k]?k:'sk_gold';skPre();try{localStorage.setItem('ldd_skin',SKIN)}catch(e){}try{if(window.dsync)window.dsync()}catch(e){}}
 function loadSkin(){
-  try{var c=localStorage.getItem('ldd_skin');if(c&&SKB[c])SKIN=c}catch(e){}
+  try{var c=localStorage.getItem('ldd_skin');if(c&&SKB[c])SKIN=c}catch(e){}skPre();
   var at=null;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var o=JSON.parse(localStorage.getItem(k));at=o&&(o.access_token||(o.currentSession&&o.currentSession.access_token));if(at)break}}}catch(e){}
   if(!at){if(SKIN!=='sk_gold'&&!window.__skinKeep)setSkin('sk_gold');return}
   try{fetch(SB_URL+'/rest/v1/rpc/pet_get',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||window.__skinKeep)return;var k=d.equipped&&d.equipped.skin;if(!st||!st.running)setSkin(k||'sk_gold')}).catch(function(){})}catch(e){}}
@@ -1255,7 +1256,7 @@ function castSpell(id){
     st.rings.push({x:dp.x,y:dp.y,t:0,life:.8,maxR:W*.3,col:'200,150,110',w:8});burst(dp.x,dp.y-10,'s',16);st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Каменная кожа',col:'#d9b99a'});
   }else if(id==='moonfrost'){
     en.forEach(function(e){e.stun=Math.max(e.stun,(e.boss?3:4)*dm);e.frost=Math.max(e.frost||0,(e.boss?3:4)*dm);burst(e.x,e.y-20,'i',14)});
-    st.em.push({type:'snow',t:0,dur:.9});if(skOk('mf'))st.mffx={t:0,life:1.8};else st.rings.push({x:dp.x,y:dp.y,t:0,life:.8,maxR:W*1.3,col:'170,225,255',w:9});st.flashB=.1;st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Лунная стужа',col:'#aee6ff'});
+    st.em.push({type:'snow',t:0,dur:.9});st.mffx={t:0,life:1.8};if(!skOk('mf'))st.rings.push({x:dp.x,y:dp.y,t:0,life:.8,maxR:W*1.3,col:'170,225,255',w:9});st.flashB=.1;st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Лунная стужа',col:'#aee6ff'});
   }else if(id==='starfall'){
     for(var si=0;si<8;si++){(function(si){st.later.push({t:si*.17,fn:function(){var a=st.en.filter(function(e){return e.hp>0&&e.x>0&&e.x<W+30}),tx,ty;
       if(a.length){var t0=a[Math.floor(Math.random()*a.length)];tx=t0.x+(Math.random()-.5)*30;ty=t0.y}else{tx=W*(.15+Math.random()*.7);ty=laneY(Math.floor(Math.random()*LANES))}
@@ -1264,7 +1265,7 @@ function castSpell(id){
   }else if(id==='timestop'){
     en.forEach(function(e){e.stun=Math.max(e.stun,3);burst(e.x,e.y-20,'w',10)});
     if(st.scd)for(var ti in st.scd)if(st.scd[ti]>0)st.scd[ti]*=.7;
-    if(skOk('ts'))st.tsfx={t:0,life:3.2};else{st.flashT=.5;st.rings.push({x:dp.x,y:dp.y,t:0,life:.9,maxR:W*1.3,col:'255,220,120',w:8,rays:1})}st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Время остановлено',col:'#ffe08a'});
+    st.tsfx={t:0,life:3.2};if(!skOk('ts')){st.flashT=.5;st.rings.push({x:dp.x,y:dp.y,t:0,life:.9,maxR:W*1.3,col:'255,220,120',w:8,rays:1})}st.fx.push({x:dp.x,y:dp.y-H*.14,t:0,txt:'Время остановлено',col:'#ffe08a'});
   }else if(id==='heal'){
     if(st.duel){st.dhp=Math.min(st.dmax,st.dhp+st.dmax*.2);st.lives=Math.ceil(st.dhp/st.dmax*10)}else st.lives=Math.min(MAXL(),st.lives+2);st.em.push({type:'heal',t:0,dur:.9});st.rings.push({x:dp.x,y:dp.y,t:0,life:.6,maxR:W*.24,col:'140,255,160',w:6});st.fx.push({x:dp.x,y:dp.y-H*.1,t:0,txt:st.duel?'+20%':'+2',ic:'heart',col:'#7dffa0'});
   }
