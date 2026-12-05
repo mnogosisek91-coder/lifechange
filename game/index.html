@@ -734,7 +734,7 @@ function campCfg(ch,lv){var C=CAMP[ch-1],k=lv-1;return {dur:42+3*k,gap:Math.max(
 function campStars(ch){var a=(P.camp&&P.camp[ch])||[],n=0;for(var i=0;i<10;i++)n+=a[i]||0;return n}
 function campOpen(ch,lv){P.camp=P.camp||{};if(ch===1&&lv===1)return true;if(lv>1)return ((P.camp[ch]||[])[lv-2]||0)>0;return ch>1&&((P.camp[ch-1]||[])[9]||0)>0}
 function campNext(){for(var c=1;c<=CAMP.length;c++)for(var l=1;l<=10;l++){if(campOpen(c,l)&&!((P.camp[c]||[])[l-1]))return [c,l]}return [CAMP.length,10]}
-function campFirstRw(ch,lv){var r={gold:40+12*lv+60*(ch-1)};if(lv===10){r.sparks=2;r.gems=1}return r}
+function campFirstRw(ch,lv){var r={gold:40+12*lv+60*(ch-1)};if(lv===10){r.gold=Math.round(r.gold*2.5);r.sparks=4;r.gems=2}return r}
 function campBossCap(ch){return Math.round(3700*Math.pow((10+ch)/12,1.05)*(1.5+ch/50)/100)*100}
 function campEasy(ch){return ch<=10?.55+.05*(ch-1):1}
 function startCamp(ch,lv){hideScreen();startRound();st.cfg=campCfg(ch,lv);st.hpm=st.cfg.hpm;st.camp={ch:ch,lv:lv};st.cu={};st.campNew=!(P.camp&&P.camp[ch]&&P.camp[ch][lv-1]);duelInit({ch:ch,lv:lv,waves:3+Math.floor((lv-1)/3),boss:lv===10});var ez=campEasy(ch);st.hpm*=ez;st.cfg.edm*=ez;st.cbk=.35;
@@ -743,7 +743,7 @@ function campDone(){return ((P.camp&&P.camp[CAMP.length]||[])[9]||0)>0}
 function campEnd(win){var cp=st.camp,rw={};
   if(win){P.camp=P.camp||{};var arr=P.camp[cp.ch]=P.camp[cp.ch]||[];
     if(!arr[cp.lv-1]){arr[cp.lv-1]=1;rw=campFirstRw(cp.ch,cp.lv);
-      if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);qEv('win',1);if(st.dhp/st.dmax>=.9)qEv('perfect',1);st.lastArt=cp.lv===10?shardRoll(2+(Math.random()<.3?1:0),cp.ch,1):artRoll(.2,cp.ch,1,1);giveXP(cp.lv===10?20+6*cp.ch:5+2*cp.ch)}}
+      if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);qEv('win',1);if(st.dhp/st.dmax>=.9)qEv('perfect',1);st.lastArt=cp.lv===10?shardRoll(3+(Math.random()<.3?1:0),cp.ch,1):artRoll(.2,cp.ch,1,1);giveXP(cp.lv===10?20+6*cp.ch:5+2*cp.ch)}}
   save();hud();showCampResult(win,rw)}
 function showCampResult(win,rw){var cp=st.camp,nx=win&&(cp.lv<10||cp.ch<CAMP.length),fin=win&&cp.lv===10,chN=cp.lv<10?[cp.ch,cp.lv+1]:[cp.ch+1,1];
   screen('<h2>'+(win?(fin?'Глава пройдена!':'Уровень пройден!'):'Уровень проигран')+'</h2><p style="margin:0">Глава '+cp.ch+' · уровень '+cp.lv+'</p>'+(win?(fin?'<p style="margin:6px 0"><b>«'+CAMP[cp.ch-1].n+'» позади.</b>'+(cp.ch<CAMP.length?' Впереди: «'+CAMP[cp.ch].n+'».':' Новые главы скоро.')+'</p>':'')+'<p>Награда: '+rewTxt(rw)+'</p>'+xpRow()+artRow():'<p>Золото за врагов: <b>+'+st.earned+'</b></p>')+resRow(1)+statsTable()+
