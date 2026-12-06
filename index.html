@@ -10118,19 +10118,19 @@ async function dropChallenge(k) {
       one: 'Установить в один тап',
       ios: 'iPhone (Safari)', ios1: 'Откройте lifechange.uz в <b>Safari</b>', ios2: 'Нажмите <b>«Поделиться»</b> <span class="ia-k">⬆️</span> внизу экрана', ios3: 'Выберите <b>«На экран «Домой»»</b> <span class="ia-k">➕</span> и нажмите <b>«Добавить»</b>', iosN: 'В Chrome на iPhone кнопка «Поделиться» находится вверху, в строке адреса.',
       and: 'Android (Chrome)', and1: 'Откройте lifechange.uz в <b>Chrome</b>', and2: 'Нажмите меню <span class="ia-k">⋮</span> вверху справа', and3: 'Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>',
-      tg: 'Через Telegram-бота', tg1: 'Откройте бота <b>@LifeChangeAuth_bot</b> и нажмите <b>«Старт»</b>', tg2: 'Нажмите кнопку <b>«LifeChange»</b> слева от поля ввода или <b>«Открыть LifeChange»</b>', tg3: 'Платформа откроется прямо в Telegram, без браузера и установки', tgB: 'Открыть бота',
+      tg: 'Через Telegram-бота', tg1: 'Откройте бота <b>@LifeChangeAuth_bot</b> и нажмите <b>«Старт»</b>', tg2: 'Нажмите кнопку <b>«LifeChange»</b> слева от поля ввода или <b>«Открыть LifeChange»</b>', tg3: 'Платформа откроется прямо в Telegram, без браузера и установки', tgB: 'Открыть бота', best: 'Проще всего',
       inapp: 'Вы сейчас внутри другого приложения. Чтобы установить на экран, откройте сайт в Safari или Chrome.', ok: '✅ LifeChange уже установлен на этом устройстве' },
     uz: { h: '📲 LifeChange telefonda', sub: "Uchta usul, qulayini tanlang. Hamma joyda bitta akkaunt, uchqunlar va natijalar.",
       one: "Bir bosishda o'rnatish",
       ios: 'iPhone (Safari)', ios1: "lifechange.uz saytini <b>Safari</b>'da oching", ios2: "Ekran pastidagi <b>«Ulashish»</b> <span class=\"ia-k\">⬆️</span> tugmasini bosing", ios3: "<b>«Bosh ekranga»</b> <span class=\"ia-k\">➕</span> ni tanlang va <b>«Qo'shish»</b> ni bosing", iosN: "iPhone'dagi Chrome'da «Ulashish» tugmasi yuqorida, manzil qatorida.",
       and: 'Android (Chrome)', and1: "lifechange.uz saytini <b>Chrome</b>'da oching", and2: "Yuqori o'ngdagi <span class=\"ia-k\">⋮</span> menyuni bosing", and3: "<b>«Ilovani o'rnatish»</b> yoki <b>«Bosh ekranga qo'shish»</b> ni tanlang",
-      tg: 'Telegram-bot orqali', tg1: "<b>@LifeChangeAuth_bot</b> botini oching va <b>«Start»</b> ni bosing", tg2: "Yozish maydoni chapidagi <b>«LifeChange»</b> tugmasini yoki <b>«Ochish»</b> ni bosing", tg3: "Platforma brauzersiz va o'rnatishsiz to'g'ridan-to'g'ri Telegram'da ochiladi", tgB: 'Botni ochish',
+      tg: 'Telegram-bot orqali', tg1: "<b>@LifeChangeAuth_bot</b> botini oching va <b>«Start»</b> ni bosing", tg2: "Yozish maydoni chapidagi <b>«LifeChange»</b> tugmasini yoki <b>«Ochish»</b> ni bosing", tg3: "Platforma brauzersiz va o'rnatishsiz to'g'ridan-to'g'ri Telegram'da ochiladi", tgB: 'Botni ochish', best: 'Eng oson',
       inapp: "Siz hozir boshqa ilova ichidasiz. Ekranga o'rnatish uchun saytni Safari yoki Chrome'da oching.", ok: "✅ LifeChange bu qurilmada allaqachon o'rnatilgan" },
     en: { h: '📲 LifeChange on your phone', sub: 'Three ways, pick the one you like. Same account, sparks and progress everywhere.',
       one: 'Install in one tap',
       ios: 'iPhone (Safari)', ios1: 'Open lifechange.uz in <b>Safari</b>', ios2: 'Tap <b>Share</b> <span class="ia-k">⬆️</span> at the bottom of the screen', ios3: 'Choose <b>Add to Home Screen</b> <span class="ia-k">➕</span> and tap <b>Add</b>', iosN: 'In Chrome on iPhone the Share button is at the top, in the address bar.',
       and: 'Android (Chrome)', and1: 'Open lifechange.uz in <b>Chrome</b>', and2: 'Tap the <span class="ia-k">⋮</span> menu at the top right', and3: 'Choose <b>Install app</b> or <b>Add to Home screen</b>',
-      tg: 'Through the Telegram bot', tg1: 'Open <b>@LifeChangeAuth_bot</b> and tap <b>Start</b>', tg2: 'Tap the <b>LifeChange</b> button next to the message field or <b>Open LifeChange</b>', tg3: 'The platform opens right inside Telegram, no browser or install needed', tgB: 'Open the bot',
+      tg: 'Through the Telegram bot', tg1: 'Open <b>@LifeChangeAuth_bot</b> and tap <b>Start</b>', tg2: 'Tap the <b>LifeChange</b> button next to the message field or <b>Open LifeChange</b>', tg3: 'The platform opens right inside Telegram, no browser or install needed', tgB: 'Open the bot', best: 'Easiest',
       inapp: "You're inside another app right now. To add it to your home screen, open the site in Safari or Chrome.", ok: '✅ LifeChange is already installed on this device' }
   };
   const css = document.createElement('style');
@@ -10144,7 +10144,16 @@ async function dropChallenge(k) {
     + '#installModal .ia-n{margin:6px 0 0;font-size:.78rem;color:var(--text-secondary)}'
     + '#installModal .ia-warn{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);font-size:.85rem}'
     + '#installModal .ia-ok{margin:0 0 10px;font-weight:700;color:#86efac}'
+    + '#installModal .ia-ban{display:block;width:100%;height:auto;margin:6px 0 12px;border-radius:14px;border:1px solid rgba(251,191,36,.35);box-shadow:0 8px 24px rgba(124,58,237,.35)}'
     + '#installModal .btn.ia-b{display:block;margin:12px 0 0;text-align:center;text-decoration:none;width:100%;box-sizing:border-box}';
+  css.textContent += '#installModal .modal-content{background:radial-gradient(120% 70% at 50% 0%,rgba(124,58,237,.45),rgba(15,12,40,0) 60%),linear-gradient(180deg,#1b1442,#0e0b24)!important;border:1px solid rgba(251,191,36,.45)!important;box-shadow:0 0 0 1px rgba(124,58,237,.25),0 18px 50px rgba(0,0,0,.55),0 0 40px rgba(124,58,237,.25)!important}'
+    + '#installModal h3{background:linear-gradient(90deg,#fde68a,#fbbf24 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.35rem}'
+    + '#installModal .ia-sec{position:relative;background:linear-gradient(160deg,rgba(76,29,149,.35),rgba(15,23,42,.55));border:1px solid rgba(167,139,250,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}'
+    + '#installModal .ia-sec.tg{background:linear-gradient(160deg,rgba(2,132,199,.35),rgba(49,27,110,.55));border:1px solid rgba(251,191,36,.7);box-shadow:0 0 22px rgba(56,189,248,.25),inset 0 1px 0 rgba(255,255,255,.08)}'
+    + '#installModal .ia-best{position:absolute;top:-10px;right:12px;padding:2px 10px;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#2a1500;font-size:.7rem;font-weight:800;letter-spacing:.03em;box-shadow:0 2px 10px rgba(251,191,36,.4)}'
+    + '#installModal ol{list-style:none;padding-left:0;counter-reset:ia}#installModal li{counter-increment:ia;position:relative;padding-left:30px;margin:7px 0}'
+    + '#installModal li::before{content:counter(ia);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#2a1500;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center}'
+    + '#installModal .btn.ia-b{background:linear-gradient(90deg,#fbbf24,#f59e0b)!important;color:#2a1500!important;border:0!important;font-weight:800;box-shadow:0 6px 18px rgba(251,191,36,.3)}';
   document.head.appendChild(css);
   const ua = navigator.userAgent || '';
   const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -10158,10 +10167,10 @@ async function dropChallenge(k) {
     const sec = (cls, ico, title, steps, extra) => '<div class="ia-sec ' + cls + '"><div class="ia-t">' + ico + title + '</div><ol>' + steps.map(x => '<li>' + x + '</li>').join('') + '</ol>' + (extra || '') + '</div>';
     const ios = sec('ios', '', ' ' + t.ios, [t.ios1, t.ios2, t.ios3], '<p class="ia-n">' + t.iosN + '</p>');
     const and = sec('and', '', ' ' + t.and, [t.and1, t.and2, t.and3]);
-    const tg = sec('tg', '<svg aria-hidden="true"><use href="#i-plane"/></svg>', t.tg, [t.tg1, t.tg2, t.tg3], '<a class="btn btn-outline ia-b" href="' + BOT + '" target="_blank" rel="noopener">' + t.tgB + '</a>');
+    const tg = sec('tg', '<span class="ia-best">' + t.best + '</span><svg aria-hidden="true"><use href="#i-plane"/></svg>', t.tg, [t.tg1, t.tg2, t.tg3], '<a class="btn btn-outline ia-b" href="' + BOT + '" target="_blank" rel="noopener">' + t.tgB + '</a>');
     const one = (typeof deferredInstall !== 'undefined' && deferredInstall) ? '<button type="button" class="btn btn-gold" style="margin:0 0 12px" onclick="lcInstallNow()">' + t.one + '</button>' : '';
     const top = standalone() ? '<p class="ia-ok">' + t.ok + '</p>' : (inApp ? '<p class="ia-warn">' + t.inapp + '</p>' : '');
-    m.innerHTML = '<div class="modal-content"><span class="close-modal" onclick="closeModal(\'installModal\')">&times;</span><h3 style="margin-bottom:.8rem">' + t.h + '</h3><p class="ia-sub">' + t.sub + '</p>' + top + one
+    m.innerHTML = '<div class="modal-content"><span class="close-modal" onclick="closeModal(\'installModal\')">&times;</span><img class="ia-ban" src="assets/install-banner.webp" alt="" width="860" height="389"><h3 style="margin-bottom:.8rem">' + t.h + '</h3><p class="ia-sub">' + t.sub + '</p>' + top + one
       + tg + (isIOS ? ios + and : and + ios) + '</div>';
   }
   window.lcInstallNow = function(){ try { if(deferredInstall) { deferredInstall.prompt(); deferredInstall = null; try { track('pwa_install'); } catch(e) {} } } catch(e) {} try { closeModal('installModal'); } catch(e) {} };
