@@ -1474,7 +1474,7 @@ function MAXL(){var m=((mode==='battle'||mode==='result')&&st&&st.cfg&&st.cfg.li
 function bCap(id){return 10}
 var LCOST=[29600,41400,58000,81200,113600],CCOST=[81600,114200,159800,223800,313400];
 function bCost(id,l){if(id==='lair'&&l>=5)return LCOST[l-5];return 10*(id==='lair'?Math.round(90*Math.pow(2.2,l)):Math.round(50*Math.pow(1.9,l)))}
-var GK=.4,GCAP_ALL=600,GCAP_END=250;
+var GK=.4,GCAP_ALL=1500,GCAP_END=600;
 function gDay(){var k=tYmd(new Date());if(!P.gg||P.gg.k!==k)P.gg={k:k,a:0,e:0};return P.gg}
 function gAllow(g){if(st.camp&&st.campNew)return g;var d=gDay(),en=!st.duel,room=Math.min(GCAP_ALL-d.a,en?GCAP_END-d.e:1e9),x=Math.max(0,Math.min(g,room));d.a+=x;if(en)d.e+=x;if(x<g&&!st.gcapMsg){st.gcapMsg=1;try{st.fx.push({x:W/2,y:H*.4,t:0,txt:'Дневной лимит золота',col:'#ffd166',big:1})}catch(e){}}return x}
 function tcPend(){var l=bLv('lair');if(!l)return 0;var h=Math.min(6,Math.max(0,(Date.now()-(P.tc||Date.now()))/3.6e6));return Math.floor(h*6*l*(1+BT('treasury',bLv('treasury'))/100))}
