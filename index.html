@@ -5107,7 +5107,7 @@ try { CH_GROUPS.D.push('c33_title'); } catch(e) {}
   const fit2 = () => { cv2.width = W * DPR; cv2.height = H * DPR; wcx.setTransform(DPR, 0, 0, DPR, 0, 0); }; fit2(); addEventListener('resize', fit2);
   const WS = [];
   function drawWitch(t) {
-    const cx = wcx; cx.clearRect(0, 0, W, H);
+    const cx = wcx; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv2.width, cv2.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if(WITCH.t0 < 0) { if(t < WITCH.next) { return; } WITCH.t0 = t; WITCH.y = rnd(.07, .16); WITCH.dir = -WITCH.dir; }
     const p = (t - WITCH.t0) / WITCH.dur, im = IMG.witch;
     if(p > 1) { WITCH.t0 = -1; WITCH.next = t + rnd(8, 14); WS.length = 0; return; }
@@ -5132,7 +5132,7 @@ try { CH_GROUPS.D.push('c33_title'); } catch(e) {}
     if(document.hidden) { requestAnimationFrame(frame); return; }
     if(now - last < 33) { requestAnimationFrame(frame); return; }
     last = now; const t = (now - T0) / 1000;
-    cx.clearRect(0, 0, W, H);
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0); /* после сворачивания Android сбрасывает холст: чистим целиком и заново ставим масштаб */
     // фон-картина с лёгким «дыханием» камеры
     const IW = 1584, IH = 672, zm = 1 + Math.sin(t * .18) * .015, port = H > W * 1.1;
     const sc = (port ? W * .97 / 850 : Math.min(W / IW, H * .5 / IH)) * zm;
@@ -5285,7 +5285,7 @@ try { CH_GROUPS.D.push('c33_title'); } catch(e) {}
     if(document.hidden) { requestAnimationFrame(frame); return; }
     if(now - last < 33) { requestAnimationFrame(frame); return; }
     const dt = Math.min(.1, (now - last) / 1000); last = now; const t = (now - T0) / 1000;
-    cx.clearRect(0, 0, W, H);
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0); /* после сворачивания Android сбрасывает холст: чистим целиком и заново ставим масштаб */
     // фон «дышит» так же, как осенний: плавный зум и лёгкий дрейф
     pic.style.transform = 'translate(' + (Math.sin(t * .12) * 8).toFixed(2) + 'px,' + (Math.sin(t * .2) * 4).toFixed(2) + 'px) scale(' + (1.016 + Math.sin(t * .18) * .015).toFixed(4) + ')';
     const wind = Math.sin(t * .15) * 14;
