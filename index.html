@@ -10162,7 +10162,7 @@ async function dropChallenge(k) {
     const one = (typeof deferredInstall !== 'undefined' && deferredInstall) ? '<button type="button" class="btn btn-gold" style="margin:0 0 12px" onclick="lcInstallNow()">' + t.one + '</button>' : '';
     const top = standalone() ? '<p class="ia-ok">' + t.ok + '</p>' : (inApp ? '<p class="ia-warn">' + t.inapp + '</p>' : '');
     m.innerHTML = '<div class="modal-content"><span class="close-modal" onclick="closeModal(\'installModal\')">&times;</span><h3 style="margin-bottom:.8rem">' + t.h + '</h3><p class="ia-sub">' + t.sub + '</p>' + top + one
-      + (isIOS ? ios + and : and + ios) + tg + '</div>';
+      + tg + (isIOS ? ios + and : and + ios) + '</div>';
   }
   window.lcInstallNow = function(){ try { if(deferredInstall) { deferredInstall.prompt(); deferredInstall = null; try { track('pwa_install'); } catch(e) {} } } catch(e) {} try { closeModal('installModal'); } catch(e) {} };
   window.installApp = installApp = function(){ try { closeModal('moreModal'); } catch(e) {} render(); openModal('installModal'); };
