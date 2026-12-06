@@ -322,6 +322,7 @@ button.b .ic,.cc button .ic,button.g .ic{filter:drop-shadow(0 0 1px #3a2200) dro
 #adv .art .top b{display:block;color:var(--gold);font-size:16px}
 #adv .art .top span{font-size:12px;color:var(--ok);font-weight:800}
 #adv .need{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#adv .inv.inv6{grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px}#adv .inv.inv6 div{padding:5px 2px}#adv .inv.inv6 img{width:30px;height:30px}#adv .inv.inv6 b{font-size:12px}#adv .fgtabs{display:flex;gap:6px;margin:0 0 6px}#adv .fgtabs button{flex:1;position:relative;padding:9px 6px;border-radius:12px;border:1px solid rgba(233,185,73,.5);background:rgba(27,20,66,.6);color:#c9bfe8;font-weight:800;font-size:13px;font-family:inherit}#adv .fgtabs button.on{background:linear-gradient(#ffd166,#e9a23b);color:#2a1500;border-color:#ffd166}#adv .fgsub{margin:0 2px 8px;font-size:11.5px;opacity:.8;text-align:left}#adv .fggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#adv .fgtile{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 9px;border-radius:14px;border:2px solid rgba(233,185,73,.55);background:linear-gradient(rgba(42,31,92,.55),rgba(27,20,66,.65));color:#f6dc9a;font-family:inherit;cursor:pointer}#adv .fgtile img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}#adv .fgtile b{font-size:12.5px;line-height:1.2;text-align:center}#adv .fgtile .adst{margin:0;font-size:12px}#adv .fgtile small{font-size:11px;color:#a9a3c9}#adv .fgtile.done small{color:var(--ok)}#adv .fgtile.can{border-color:#ffd166;box-shadow:0 0 12px rgba(255,209,102,.35)}#adv .fgtile.can small{color:#ffd166;font-weight:800}#adv .fgtile.cr small{color:#93c5fd}#adv .fgtile.leg{grid-column:1/-1}#adv .fgdot{position:absolute;top:7px;right:7px;width:10px;height:10px;border-radius:50%;background:#ff5d5d;box-shadow:0 0 6px #ff5d5d}#adv .fgsheet .art{margin-bottom:8px}
 #adv .adst{font-style:normal;color:#ffd166;font-size:14px;letter-spacing:1px;margin-left:4px}#adv .adst s{text-decoration:none;opacity:.25}#adv .upst{margin:10px 0 6px;font-size:12px;color:#f6dc9a}#adv .upst b{color:var(--ok)}#adv .upst.max{color:#ffd166;font-weight:800;text-align:center}#adv .gsec{margin:16px 2px 10px;text-align:left}#adv .gsec b{display:block;color:#f6dc9a;font-size:15px}#adv .gsec span{font-size:12px;opacity:.8}#adv .art.gear .top img{width:84px;height:84px}#adv .btn.horn{background:linear-gradient(#ffd166,#e9a23b);color:#2a1500}.fgst{font-style:normal;color:#ffd166;font-size:12px}
 #adv .need div{display:flex;align-items:center;gap:4px;background:#0b1028;border:1px solid var(--line);border-radius:999px;padding:2px 8px 2px 3px;font-size:12px;font-weight:800}
 #adv .need img{width:24px;height:24px;border-radius:50%}
@@ -2346,12 +2347,10 @@ function adTake(id){var S=advS(),r=S.run.filter(function(x){return x.id===id})[0
   h+='</div><p class="note">Всё это уйдёт на склад. Из материалов в Кузнице делают артефакты.</p><button class="btn" id="adOk" style="margin-top:10px">Забрать</button>';
   adE('adSheet').innerHTML=h;adE('adOv').classList.add('on');
   adE('adOk').onclick=function(){adClose();adLoc();adSquad();adForge();try{tvBadge()}catch(e){}}}
-function adForge(){var S=advS(),h='<div class="inv">';
-  ['ore','scale','relic','emerald','ruby','moon'].forEach(function(k){h+='<div><img src="'+ADI[k]+'" alt=""><b>'+(S.inv[k]||0)+'</b>'+AD_MAT[k]+'</div>'});
-  h+='</div>';
-  var adPart=function(A){var cr=S.craft[A.id],dn=S.done[A.id],need='';
+var adFgT=1,adFgId=null;
+function adCard(A){var S=advS(),cr=S.craft[A.id],dn=S.done[A.id],need='';
     for(var k in A.need){var have=adHave(k),ok=have>=A.need[k];need+='<div class="'+(ok?'ok':'no')+'"><img src="'+ADI[k]+'" alt="">'+have+'/'+A.need[k]+'</div>'}
-    var ab=AD_SET[A.id]&&(S.done.scepter||S.craft.scepter);if(ab||dn)need='';
+    var ab=AD_SET[A.id]&&(S.done.scepter||S.craft.scepter);if(ab||dn||cr)need='';
     var act=ab?'<button class="btn alt" disabled>Вошёл в Скипетр Хранителя драконов</button>':dn?'<button class="btn alt" disabled>'+(A.gear?'Готово · работает в походах':'Создан · бонус активен')+'</button>':cr?'<div class="bar"><i data-cb="'+A.id+'"></i></div><div class="st" style="margin-top:4px">Куём… осталось <span data-ct="'+A.id+'">–</span></div>':'<button class="btn" data-craft="'+A.id+'"'+(adCan(A)?'':' disabled')+'>'+(A.gear?'Выковать':'Создать артефакт')+'</button>';
     var up='',sv=AD_SV[A.id],sn=adStar(A.id),bt=A.b;
     if(sv&&adOwnA(A.id)){
@@ -2361,13 +2360,34 @@ function adForge(){var S=advS(),h='<div class="inv">';
         up='<div class="upst">Улучшение до '+'★'.repeat(sn+1)+': <b>'+nx+'</b></div><div class="need">'+un+'</div><button class="btn" data-up="'+A.id+'"'+(adCanUp(A.id)?'':' disabled')+'>Улучшить до ★'+(sn+1)+'</button>'}
       else up='<div class="upst max">★★★ Максимальный уровень</div>'}
     var stars=sv&&adOwnA(A.id)?' <i class="adst">'+'★'.repeat(sn)+'<s>'+'★'.repeat(3-sn)+'</s></i>':'';
-    h+='<div class="art'+(A.leg?' leg':'')+(A.gear?' gear':'')+'"><div class="top"><img src="'+ADI[A.id]+'" alt=""><div><b>'+A.n+stars+'</b><span>'+bt+'</span>'+(dn||ab?'':'<div class="st">Ковка: '+A.h+' ч</div>')+'</div></div><div class="need">'+need+'</div>'+act+up+'</div>'};
-  AD_ARTS.filter(function(A){return !A.gear}).forEach(adPart);
-  h+='<div class="gsec"><b>Снаряжение отряда</b><span>Не влияет на бой. Делает походы быстрее и богаче.</span></div>';
-  AD_GEAR.forEach(adPart);
+    return '<div class="art'+(A.leg?' leg':'')+(A.gear?' gear':'')+'"><div class="top"><img src="'+ADI[A.id]+'" alt=""><div><b>'+A.n+stars+'</b><span>'+bt+'</span>'+(dn||ab?'':'<div class="st">Ковка: '+A.h+' ч</div>')+'</div></div><div class="need">'+need+'</div>'+act+up+'</div>'}
+function adBindAct(root){
+  [].forEach.call(root.querySelectorAll('[data-up]'),function(b){b.onclick=function(){adDoUp(b.dataset.up)}});
+  [].forEach.call(root.querySelectorAll('[data-craft]'),function(b){b.onclick=function(){var S=advS(),A=AD_ARTS.filter(function(x){return x.id===b.dataset.craft})[0];if(S.craft[A.id]||S.done[A.id]||!adCan(A))return;for(var k in A.need){if(AD_SET[k])delete S.done[k];else S.inv[k]-=A.need[k]}var t=A.h*3600*1000;S.craft[A.id]={end:Date.now()+t,total:t};save();adForge()}})}
+function adFgSheet(){var A=AD_ARTS.filter(function(x){return x.id===adFgId})[0];if(!A)return;
+  adE('adSheet').innerHTML='<div class="fgsheet">'+adCard(A)+'</div><button class="btn alt" id="adCx" style="margin-top:4px">Закрыть</button>';
+  adE('adCx').onclick=function(){adFgId=null;adClose()};adBindAct(adE('adSheet'));adE('adOv').classList.add('on');adTick()}
+function adForge(){var S=advS(),h='<div class="inv inv6">';
+  ['ore','scale','relic','emerald','ruby','moon'].forEach(function(k){h+='<div title="'+AD_MAT[k]+'"><img src="'+ADI[k]+'" alt=""><b>'+(S.inv[k]||0)+'</b></div>'});
+  h+='</div>';
+  var arts=AD_ARTS.filter(function(A){return !A.gear}),list=adFgT===2?AD_GEAR:arts;
+  var dot=function(L){return L.some(function(A){var cr=S.craft[A.id],dn=S.done[A.id],ab=AD_SET[A.id]&&(S.done.scepter||S.craft.scepter);return (!dn&&!cr&&!ab&&adCan(A))||(AD_SV[A.id]&&adCanUp(A.id))})?'<i class="fgdot"></i>':''};
+  h+='<div class="fgtabs"><button data-fgt="1" class="'+(adFgT===1?'on':'')+'">Артефакты'+dot(arts)+'</button><button data-fgt="2" class="'+(adFgT===2?'on':'')+'">Снаряжение'+dot(AD_GEAR)+'</button></div>';
+  h+='<p class="fgsub">'+(adFgT===2?'Не влияет на бой: делает походы быстрее и богаче.':'Усиливают дракона в бою. Нажми, чтобы выковать или улучшить.')+'</p><div class="fggrid">';
+  list.forEach(function(A){var cr=S.craft[A.id],dn=S.done[A.id],ab=AD_SET[A.id]&&(S.done.scepter||S.craft.scepter),sv=AD_SV[A.id],sn=adStar(A.id),st,cls='';
+    var stars=sv&&adOwnA(A.id)?'<i class="adst">'+'★'.repeat(sn)+'<s>'+'★'.repeat(3-sn)+'</s></i>':'';
+    if(ab){st='В Скипетре';cls='done'}
+    else if(dn){st=A.gear?'Готово':'Работает';cls='done'}
+    else if(cr){st='⏳ <span data-ct="'+A.id+'">–</span>';cls='cr'}
+    else if(adCan(A)){st='Можно выковать';cls='can'}
+    else st='Нужны материалы';
+    var upd=sv&&adCanUp(A.id)?'<i class="fgdot"></i>':'';
+    h+='<button class="fgtile '+cls+(A.leg?' leg':'')+'" data-fgo="'+A.id+'">'+upd+'<img src="'+ADI[A.id]+'" alt=""><b>'+A.n+'</b>'+stars+'<small>'+st+'</small></button>'});
+  h+='</div>';
   adE('adV3').innerHTML=h;
-  [].forEach.call(adE('adV3').querySelectorAll('[data-up]'),function(b){b.onclick=function(){adDoUp(b.dataset.up)}});
-  [].forEach.call(adE('adV3').querySelectorAll('[data-craft]'),function(b){b.onclick=function(){var S=advS(),A=AD_ARTS.filter(function(x){return x.id===b.dataset.craft})[0];if(S.craft[A.id]||S.done[A.id]||!adCan(A))return;for(var k in A.need){if(AD_SET[k])delete S.done[k];else S.inv[k]-=A.need[k]}var t=A.h*3600*1000;S.craft[A.id]={end:Date.now()+t,total:t};save();adForge()}})}
+  [].forEach.call(adE('adV3').querySelectorAll('[data-fgt]'),function(b){b.onclick=function(){adFgT=+b.dataset.fgt;adForge()}});
+  [].forEach.call(adE('adV3').querySelectorAll('[data-fgo]'),function(b){b.onclick=function(){adFgId=b.dataset.fgo;adFgSheet()}});
+  var ov=adE('adOv');if(adFgId&&ov&&ov.classList.contains('on')&&adE('adSheet').querySelector('.fgsheet'))adFgSheet()}
 function adCanUp(k){var sn=adStar(k);if(!adOwnA(k)||sn>=3)return false;var u=AD_UP[k][sn-1];for(var m in u){if(m==='gold'){if(P.gold<u[m])return false}else if(adHave(m)<u[m])return false}return true}
 function adDoUp(k){if(!adCanUp(k))return;var S=advS(),u=AD_UP[k][adStar(k)-1];for(var m in u){if(m==='gold')P.gold-=u[m];else S.inv[m]-=u[m]}S.star=S.star||{};S.star[k]=adStar(k)+1;save();try{hud()}catch(e){}adForge();adToast((AD_ARTS.filter(function(A){return A.id===k})[0]||{}).n+' улучшен до '+'★'.repeat(S.star[k])+'!')}
 /* глобальный тик: завершает походы и ковку даже при закрытом экране */
@@ -2380,14 +2400,14 @@ function adTick(){var S=P.adv;if(!S||!S.run)return;var now=Date.now(),ch=false,n
     if(open){var t=document.querySelector('#adv [data-t="'+r.id+'"]'),b=document.querySelector('#adv [data-b="'+r.id+'"]');if(t)t.textContent=adFmt(left);if(b)b.style.width=(100-left*1000/r.total*100)+'%'}});
   var cd=false;AD_ARTS.forEach(function(A){var c=S.craft&&S.craft[A.id];if(!c)return;var left=(c.end-now)/1000;
     if(left<=0){S.done[A.id]=1;delete S.craft[A.id];cd=true;na.push(A.n);return}
-    if(open){var t=document.querySelector('#adv [data-ct="'+A.id+'"]'),b=document.querySelector('#adv [data-cb="'+A.id+'"]');if(t)t.textContent=adFmt(left);if(b)b.style.width=(100-left*1000/c.total*100)+'%'}});
+    if(open){[].forEach.call(document.querySelectorAll('#adv [data-ct="'+A.id+'"]'),function(t){t.textContent=adFmt(left)});[].forEach.call(document.querySelectorAll('#adv [data-cb="'+A.id+'"]'),function(b){b.style.width=(100-left*1000/c.total*100)+'%'})}});
     if(ch||cd){try{tvBadge()}catch(e){}save();if(open){adE('adV1')&&adLoc();adE('adV2')&&adSquad();if(cd)adForge()}}}
 setInterval(adTick,1000);
 function adTab_(n){adTab=n;[1,2,3].forEach(function(i){adE('adV'+i).classList.toggle('hide',n!==i);adE('adT'+i).classList.toggle('on',n===i)});if(n===1)adLoc();if(n===2)adSquad();if(n===3)adForge()}
 function advOpen(){advS().dupNote=0;adBpFix();var L=adE('adv')||mkLay('adv','l2');
   L.innerHTML='<div class="lh"><b>Авантюристы</b><button id="advX">Назад</button></div><div class="lb"><p class="sub" style="margin:2px 0 8px">Отправляй героев в походы за материалами и куй из них артефакты, которые усиливают дракона.</p>'+(advS().dupNote?'<p class="sub" style="margin:0 0 8px;color:#ffd166">'+advS().dupNote+'</p>':'')+'<div class="sum" id="adSum"></div><div class="tabs"><button id="adT1" class="on">Походы</button><button id="adT2">Отряд</button><button id="adT3">Кузница</button></div><div id="adV1"></div><div id="adV2" class="hide"></div><div id="adV3" class="hide"></div></div><div class="ov" id="adOv"><div class="sheet" id="adSheet"></div></div>';
   L.classList.add('on');adE('advX').onclick=function(){L.classList.remove('on')};
-  adE('adOv').onclick=function(e){if(e.target===adE('adOv'))adClose()};
+  adE('adOv').onclick=function(e){if(e.target===adE('adOv')){adFgId=null;adClose()}};
   [1,2,3].forEach(function(i){adE('adT'+i).onclick=function(){adTab_(i)}});
   adTab_(adTab||1);adTick()}
 function showLeagues(){var L=document.getElementById('lgs')||mkLay('lgs','l2'),real=RELEASE&&PLATST&&plCl,D=null,open=-1,err='';
