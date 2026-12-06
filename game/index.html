@@ -2262,11 +2262,11 @@ var AD_ARTS=[
  {id:'scepter',h:72,leg:1,n:'Скипетр Хранителя драконов',b:'Силы трёх артефактов ×2 и огненный залп каждые 12 секунд боя',need:{bp_scepter:1,amulet:1,staff:1,heart:1,ore:60,scale:60,relic:40,emerald:15,ruby:15,moon:15}}];
 var AD_SET={amulet:1,staff:1,heart:1};
 /* звёзды кованых артефактов: ★1 после ковки, улучшение до ★3 за материалы и золото */
-var AD_SV={amulet:[.10,.13,.16],staff:[.10,.13,.16],heart:[.15,.19,.23],scepter:[12,10,8]};
-var AD_UP={amulet:[{ore:45,scale:12,relic:6,emerald:18,gold:3000},{ore:90,scale:25,relic:12,emerald:30,moon:5,gold:8000}],
- staff:[{ore:15,scale:12,relic:22,moon:18,gold:3000},{ore:30,scale:25,relic:45,moon:30,ruby:5,gold:8000}],
- heart:[{ore:15,scale:45,relic:6,ruby:18,gold:3000},{ore:30,scale:90,relic:12,ruby:30,emerald:5,gold:8000}],
- scepter:[{ore:90,scale:90,relic:60,emerald:20,ruby:20,moon:20,gold:6000},{ore:150,scale:150,relic:100,emerald:35,ruby:35,moon:35,gold:15000}]};
+var AD_SV={amulet:[.10,.11,.13,.14,.16],staff:[.10,.11,.13,.14,.16],heart:[.15,.17,.19,.21,.23],scepter:[12,11,10,9,8]};
+var AD_UP={amulet:[{ore:20,scale:5,relic:3,emerald:8,gold:1400},{ore:27,scale:7,relic:4,emerald:11,gold:1800},{ore:40,scale:11,relic:5,emerald:14,moon:2,gold:3600},{ore:54,scale:15,relic:7,emerald:18,moon:3,gold:4800}],
+ staff:[{ore:7,scale:5,relic:10,moon:8,gold:1400},{ore:9,scale:7,relic:13,moon:11,gold:1800},{ore:14,scale:11,relic:20,moon:14,ruby:2,gold:3600},{ore:18,scale:15,relic:27,moon:18,ruby:3,gold:4800}],
+ heart:[{ore:7,scale:20,relic:3,ruby:8,gold:1400},{ore:9,scale:27,relic:4,ruby:11,gold:1800},{ore:14,scale:40,relic:5,ruby:14,emerald:2,gold:3600},{ore:18,scale:54,relic:7,ruby:18,emerald:3,gold:4800}],
+ scepter:[{ore:40,scale:40,relic:27,emerald:9,ruby:9,moon:9,gold:2700},{ore:54,scale:54,relic:36,emerald:12,ruby:12,moon:12,gold:3600},{ore:68,scale:68,relic:45,emerald:16,ruby:16,moon:16,gold:6800},{ore:90,scale:90,relic:60,emerald:21,ruby:21,moon:21,gold:9000}]};
 /* снаряжение отряда: не влияет на бой, ускоряет и обогащает походы */
 var AD_GEAR=[
  {id:'compass',gear:1,h:8,n:'Компас следопыта',b:'Все походы на 20% быстрее',need:{ore:25,relic:8,emerald:8}},
@@ -2275,7 +2275,7 @@ var AD_GEAR=[
  {id:'horn',gear:1,h:12,n:'Рог возвращения',b:'Раз в сутки мгновенно возвращает авантюриста из похода',need:{scale:25,relic:10,ruby:8,moon:4}}];
 AD_ARTS=AD_ARTS.concat(AD_GEAR);
 function adOwnA(k){var S=advS();return !!(S.done[k]||(AD_SET[k]&&(S.done.scepter||S.craft.scepter)))}
-function adStar(k){var S=P.adv;var v=S&&S.star&&S.star[k];return v>=2&&v<=3?v:1}
+function adStar(k){var S=P.adv;if(S&&S.star&&S.starV!==2){for(var q in S.star)S.star[q]=S.star[q]>=3?5:S.star[q]>=2?3:1;S.starV=2}var v=S&&S.star&&S.star[k];return v>=2&&v<=5?v:1}
 function adGear(k){var S=P.adv;return !!(S&&S.done&&S.done[k])}
 function adToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function adHrs(L){var h=L.h*(adGear('compass')?.8:1);return h>=1?(Math.round(h*10)/10+' ч').replace('.',','):Math.round(h*60)+' мин'}
@@ -2355,11 +2355,11 @@ function adCard(A){var S=advS(),cr=S.craft[A.id],dn=S.done[A.id],need='';
     var up='',sv=AD_SV[A.id],sn=adStar(A.id),bt=A.b;
     if(sv&&adOwnA(A.id)){
       bt=A.id==='scepter'?'Силы трёх артефактов ×2 и огненный залп каждые '+sv[sn-1]+' секунд боя':A.b.replace(/\d+%/,Math.round(sv[sn-1]*100)+'%');
-      if(sn<3){var u=AD_UP[A.id][sn-1],un='';for(var k in u){var hv=k==='gold'?P.gold:adHave(k),ok=hv>=u[k];un+='<div class="'+(ok?'ok':'no')+'"><img src="'+ADI[k==='gold'?'coin':k]+'" alt="">'+(k==='gold'?adNf(u[k]):hv+'/'+u[k])+'</div>'}
+      if(sn<5){var u=AD_UP[A.id][sn-1],un='';for(var k in u){var hv=k==='gold'?P.gold:adHave(k),ok=hv>=u[k];un+='<div class="'+(ok?'ok':'no')+'"><img src="'+ADI[k==='gold'?'coin':k]+'" alt="">'+(k==='gold'?adNf(u[k]):hv+'/'+u[k])+'</div>'}
         var nx=A.id==='scepter'?'залп каждые '+sv[sn]+' с':'+'+Math.round(sv[sn]*100)+'%';
         up='<div class="upst">Улучшение до '+'★'.repeat(sn+1)+': <b>'+nx+'</b></div><div class="need">'+un+'</div><button class="btn" data-up="'+A.id+'"'+(adCanUp(A.id)?'':' disabled')+'>Улучшить до ★'+(sn+1)+'</button>'}
-      else up='<div class="upst max">★★★ Максимальный уровень</div>'}
-    var stars=sv&&adOwnA(A.id)?' <i class="adst">'+'★'.repeat(sn)+'<s>'+'★'.repeat(3-sn)+'</s></i>':'';
+      else up='<div class="upst max">★★★★★ Максимальный уровень</div>'}
+    var stars=sv&&adOwnA(A.id)?' <i class="adst">'+'★'.repeat(sn)+'<s>'+'★'.repeat(5-sn)+'</s></i>':'';
     return '<div class="art'+(A.leg?' leg':'')+(A.gear?' gear':'')+'"><div class="top"><img src="'+ADI[A.id]+'" alt=""><div><b>'+A.n+stars+'</b><span>'+bt+'</span>'+(dn||ab?'':'<div class="st">Ковка: '+A.h+' ч</div>')+'</div></div><div class="need">'+need+'</div>'+act+up+'</div>'}
 function adBindAct(root){
   [].forEach.call(root.querySelectorAll('[data-up]'),function(b){b.onclick=function(){adDoUp(b.dataset.up)}});
@@ -2367,7 +2367,7 @@ function adBindAct(root){
 function adFgSheet(){var A=AD_ARTS.filter(function(x){return x.id===adFgId})[0];if(!A)return;
   adE('adSheet').innerHTML='<div class="fgsheet">'+adCard(A)+'</div><button class="btn alt" id="adCx" style="margin-top:4px">Закрыть</button>';
   adE('adCx').onclick=function(){adFgId=null;adClose()};adBindAct(adE('adSheet'));adE('adOv').classList.add('on');adTick()}
-function adForge(){var S=advS(),h='<div class="inv inv6">';
+function adForge(){if(!adE('adV3'))return;var S=advS(),h='<div class="inv inv6">';
   ['ore','scale','relic','emerald','ruby','moon'].forEach(function(k){h+='<div title="'+AD_MAT[k]+'"><img src="'+ADI[k]+'" alt=""><b>'+(S.inv[k]||0)+'</b></div>'});
   h+='</div>';
   var arts=AD_ARTS.filter(function(A){return !A.gear}),list=adFgT===2?AD_GEAR:arts;
@@ -2375,7 +2375,7 @@ function adForge(){var S=advS(),h='<div class="inv inv6">';
   h+='<div class="fgtabs"><button data-fgt="1" class="'+(adFgT===1?'on':'')+'">Артефакты'+dot(arts)+'</button><button data-fgt="2" class="'+(adFgT===2?'on':'')+'">Снаряжение'+dot(AD_GEAR)+'</button></div>';
   h+='<p class="fgsub">'+(adFgT===2?'Не влияет на бой: делает походы быстрее и богаче.':'Усиливают дракона в бою. Нажми, чтобы выковать или улучшить.')+'</p><div class="fggrid">';
   list.forEach(function(A){var cr=S.craft[A.id],dn=S.done[A.id],ab=AD_SET[A.id]&&(S.done.scepter||S.craft.scepter),sv=AD_SV[A.id],sn=adStar(A.id),st,cls='';
-    var stars=sv&&adOwnA(A.id)?'<i class="adst">'+'★'.repeat(sn)+'<s>'+'★'.repeat(3-sn)+'</s></i>':'';
+    var stars=sv&&adOwnA(A.id)?'<i class="adst">'+'★'.repeat(sn)+'<s>'+'★'.repeat(5-sn)+'</s></i>':'';
     if(ab){st='В Скипетре';cls='done'}
     else if(dn){st=A.gear?'Готово':'Работает';cls='done'}
     else if(cr){st='⏳ <span data-ct="'+A.id+'">–</span>';cls='cr'}
@@ -2388,8 +2388,8 @@ function adForge(){var S=advS(),h='<div class="inv inv6">';
   [].forEach.call(adE('adV3').querySelectorAll('[data-fgt]'),function(b){b.onclick=function(){adFgT=+b.dataset.fgt;adForge()}});
   [].forEach.call(adE('adV3').querySelectorAll('[data-fgo]'),function(b){b.onclick=function(){adFgId=b.dataset.fgo;adFgSheet()}});
   var ov=adE('adOv');if(adFgId&&ov&&ov.classList.contains('on')&&adE('adSheet').querySelector('.fgsheet'))adFgSheet()}
-function adCanUp(k){var sn=adStar(k);if(!adOwnA(k)||sn>=3)return false;var u=AD_UP[k][sn-1];for(var m in u){if(m==='gold'){if(P.gold<u[m])return false}else if(adHave(m)<u[m])return false}return true}
-function adDoUp(k){if(!adCanUp(k))return;var S=advS(),u=AD_UP[k][adStar(k)-1];for(var m in u){if(m==='gold')P.gold-=u[m];else S.inv[m]-=u[m]}S.star=S.star||{};S.star[k]=adStar(k)+1;save();try{hud()}catch(e){}adForge();adToast((AD_ARTS.filter(function(A){return A.id===k})[0]||{}).n+' улучшен до '+'★'.repeat(S.star[k])+'!')}
+function adCanUp(k){var sn=adStar(k);if(!adOwnA(k)||sn>=5)return false;var u=AD_UP[k][sn-1];for(var m in u){if(m==='gold'){if(P.gold<u[m])return false}else if(adHave(m)<u[m])return false}return true}
+function adDoUp(k){if(!adCanUp(k))return;var S=advS(),u=AD_UP[k][adStar(k)-1];for(var m in u){if(m==='gold')P.gold-=u[m];else S.inv[m]-=u[m]}S.star=S.star||{};S.starV=2;S.star[k]=adStar(k)+1;save();try{hud()}catch(e){}adForge();adToast((AD_ARTS.filter(function(A){return A.id===k})[0]||{}).n+' улучшен до '+'★'.repeat(S.star[k])+'!')}
 /* глобальный тик: завершает походы и ковку даже при закрытом экране */
 function advDone(){var S=P.adv;return S&&S.run?S.run.filter(function(r){return r.done}).length:0}
 function adToast(t){var T=document.getElementById('advToast');if(!T){T=document.createElement('div');T.id='advToast';T.style.cssText='position:absolute;left:10px;right:10px;top:58px;z-index:80;padding:10px 12px;border-radius:14px;background:linear-gradient(#2a1f5c,#17133a);border:2px solid rgba(233,185,73,.9);color:#f6dc9a;font-weight:700;font-size:13px;text-align:center;display:none;box-shadow:0 6px 18px rgba(0,0,0,.5)';document.getElementById('fieldbox').appendChild(T);T.onclick=function(){T.style.display='none';advOpen()}}
