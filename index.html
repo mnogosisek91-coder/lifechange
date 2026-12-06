@@ -10170,7 +10170,7 @@ async function dropChallenge(k) {
     const tg = sec('tg', '<span class="ia-best">' + t.best + '</span><svg aria-hidden="true"><use href="#i-plane"/></svg>', t.tg, [t.tg1, t.tg2, t.tg3], '<a class="btn btn-outline ia-b" href="' + BOT + '" target="_blank" rel="noopener">' + t.tgB + '</a>');
     const one = (typeof deferredInstall !== 'undefined' && deferredInstall) ? '<button type="button" class="btn btn-gold" style="margin:0 0 12px" onclick="lcInstallNow()">' + t.one + '</button>' : '';
     const top = standalone() ? '<p class="ia-ok">' + t.ok + '</p>' : (inApp ? '<p class="ia-warn">' + t.inapp + '</p>' : '');
-    m.innerHTML = '<div class="modal-content"><span class="close-modal" onclick="closeModal(\'installModal\')">&times;</span><img class="ia-ban" src="assets/install-banner.webp" alt="" width="860" height="389"><h3 style="margin-bottom:.8rem">' + t.h + '</h3><p class="ia-sub">' + t.sub + '</p>' + top + one
+    m.innerHTML = '<div class="modal-content"><span class="close-modal" onclick="closeModal(\'installModal\')">&times;</span><img class="ia-ban" src="assets/install-banner.webp?v=2" alt="" width="860" height="389"><h3 style="margin-bottom:.8rem">' + t.h + '</h3><p class="ia-sub">' + t.sub + '</p>' + top + one
       + tg + (isIOS ? ios + and : and + ios) + '</div>';
   }
   window.lcInstallNow = function(){ try { if(deferredInstall) { deferredInstall.prompt(); deferredInstall = null; try { track('pwa_install'); } catch(e) {} } } catch(e) {} try { closeModal('installModal'); } catch(e) {} };
