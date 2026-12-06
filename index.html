@@ -9915,5 +9915,44 @@ async function dropChallenge(k) {
 
 
 
+<style>
+.rkwrap{position:relative}
+.rkwrap .rank-ladder{position:relative;scroll-behavior:auto;scrollbar-width:none;padding-top:6px}
+.rkwrap .rank-ladder::-webkit-scrollbar{display:none}
+.rkwrap .rk.cur{opacity:1;border-color:var(--gold-color);box-shadow:0 0 0 2px rgba(245,158,11,.55),0 0 14px rgba(245,158,11,.35);transform:translateY(-2px)}
+.rkar{position:absolute;top:50%;transform:translateY(-60%);width:30px;height:30px;border-radius:50%;border:1px solid var(--gold-color);background:rgba(15,18,40,.92);color:var(--gold-color);font-size:20px;line-height:26px;font-weight:700;cursor:pointer;z-index:2;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.rkar.rkl{left:-6px}.rkar.rkr{right:-6px}
+.rkar.off{opacity:.25;pointer-events:none}
+.rkwrap.noscroll .rkar{display:none}
+</style>
+<script>
+// ===================== Лестница рангов: старт на текущем ранге + стрелки =====================
+(function(){
+  const lad = document.getElementById('rankLadder'); if(!lad) return;
+  const wrap = document.createElement('div'); wrap.className = 'rkwrap';
+  lad.parentNode.insertBefore(wrap, lad); wrap.appendChild(lad);
+  const mk = (cls, txt, lab) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rkar ' + cls; b.textContent = txt; b.setAttribute('aria-label', lab); wrap.appendChild(b); return b; };
+  const prev = mk('rkl', '‹', 'Предыдущие ранги'), next = mk('rkr', '›', 'Следующие ранги');
+  const step = () => { const it = lad.querySelector('.rk'); return it ? it.offsetWidth + 8 : 100; };
+  prev.onclick = () => lad.scrollBy({ left: -step(), behavior: 'smooth' });
+  next.onclick = () => lad.scrollBy({ left: step(), behavior: 'smooth' });
+  function arrows(){ const max = lad.scrollWidth - lad.clientWidth - 2; prev.classList.toggle('off', lad.scrollLeft <= 2); next.classList.toggle('off', lad.scrollLeft >= max); wrap.classList.toggle('noscroll', max <= 0); }
+  let lastCur = -1;
+  function center(force){
+    const all = lad.querySelectorAll('.rk'), on = lad.querySelectorAll('.rk.on'); if(!all.length) return;
+    all.forEach(x => x.classList.remove('cur'));
+    const cur = on.length ? on[on.length - 1] : all[0]; cur.classList.add('cur');
+    const idx = [].indexOf.call(all, cur);
+    if(!lad.clientWidth) return;
+    if(force || idx !== lastCur){ lastCur = idx; lad.scrollLeft = Math.max(0, cur.offsetLeft - (lad.clientWidth - cur.offsetWidth) / 2); }
+    arrows();
+  }
+  new MutationObserver(() => center(false)).observe(lad, { childList: true });
+  if('IntersectionObserver' in window) new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting) center(true); }); }).observe(lad);
+  lad.addEventListener('scroll', arrows, { passive: true });
+  window.addEventListener('resize', () => center(true));
+  center(true);
+})();
+</script>
 </body>
 </html>
