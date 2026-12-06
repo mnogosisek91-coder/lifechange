@@ -10144,7 +10144,7 @@ async function dropChallenge(k) {
     + '#installModal .ia-n{margin:6px 0 0;font-size:.78rem;color:var(--text-secondary)}'
     + '#installModal .ia-warn{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);font-size:.85rem}'
     + '#installModal .ia-ok{margin:0 0 10px;font-weight:700;color:#86efac}'
-    + '#installModal .ia-ban{display:block;width:100%;height:auto;margin:6px 0 12px;border-radius:14px;border:1px solid rgba(251,191,36,.35);box-shadow:0 8px 24px rgba(124,58,237,.35)}'
+    + ''
     + '#installModal .btn.ia-b{display:block;margin:12px 0 0;text-align:center;text-decoration:none;width:100%;box-sizing:border-box}';
   css.textContent += '#installModal .modal-content{background:radial-gradient(120% 70% at 50% 0%,rgba(124,58,237,.45),rgba(15,12,40,0) 60%),linear-gradient(180deg,#1b1442,#0e0b24)!important;border:1px solid rgba(251,191,36,.45)!important;box-shadow:0 0 0 1px rgba(124,58,237,.25),0 18px 50px rgba(0,0,0,.55),0 0 40px rgba(124,58,237,.25)!important}'
     + '#installModal h3{background:linear-gradient(90deg,#fde68a,#fbbf24 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.35rem}'
@@ -10170,7 +10170,7 @@ async function dropChallenge(k) {
     const tg = sec('tg', '<span class="ia-best">' + t.best + '</span><svg aria-hidden="true"><use href="#i-plane"/></svg>', t.tg, [t.tg1, t.tg2, t.tg3], '<a class="btn btn-outline ia-b" href="' + BOT + '" target="_blank" rel="noopener">' + t.tgB + '</a>');
     const one = (typeof deferredInstall !== 'undefined' && deferredInstall) ? '<button type="button" class="btn btn-gold" style="margin:0 0 12px" onclick="lcInstallNow()">' + t.one + '</button>' : '';
     const top = standalone() ? '<p class="ia-ok">' + t.ok + '</p>' : (inApp ? '<p class="ia-warn">' + t.inapp + '</p>' : '');
-    m.innerHTML = '<div class="modal-content"><span class="close-modal" onclick="closeModal(\'installModal\')">&times;</span><img class="ia-ban" src="assets/install-banner.webp?v=2" alt="" width="860" height="389"><h3 style="margin-bottom:.8rem">' + t.h + '</h3><p class="ia-sub">' + t.sub + '</p>' + top + one
+    m.innerHTML = '<div class="modal-content"><span class="close-modal" onclick="closeModal(\'installModal\')">&times;</span><h3 style="margin-bottom:.8rem">' + t.h + '</h3><p class="ia-sub">' + t.sub + '</p>' + top + one
       + tg + (isIOS ? ios + and : and + ios) + '</div>';
   }
   window.lcInstallNow = function(){ try { if(deferredInstall) { deferredInstall.prompt(); deferredInstall = null; try { track('pwa_install'); } catch(e) {} } } catch(e) {} try { closeModal('installModal'); } catch(e) {} };
