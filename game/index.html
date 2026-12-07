@@ -749,7 +749,7 @@ function campEnd(win){var cp=st.camp,rw={},lk=cp.ch+'-'+cp.lv;st.giftCh=null;
   if(win)P.lossN=null;else{P.lossN=(P.lossN&&P.lossN.k===lk)?{k:lk,n:P.lossN.n+1}:{k:lk,n:1}}
   if(win){P.camp=P.camp||{};var arr=P.camp[cp.ch]=P.camp[cp.ch]||[];
     if(!arr[cp.lv-1]){arr[cp.lv-1]=1;rw=campFirstRw(cp.ch,cp.lv);
-      if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);qEv('win',1);if(st.dhp/st.dmax>=.9)qEv('perfect',1);st.lastArt=cp.lv===10?shardRoll(3+(Math.random()<.3?1:0),cp.ch,1):artRoll(.2,cp.ch,1,1);giveXP(cp.lv===10?20+6*cp.ch:5+2*cp.ch);
+      if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);qEv('win',1);if(st.dhp/st.dmax>=.9)qEv('perfect',1);st.lastArt=cp.lv===10?shardRoll(3+(Math.random()<.3?1:0),cp.ch,1):artRoll(.2,cp.ch,1,1);giveXP(5*(cp.lv===10?20+6*cp.ch:5+2*cp.ch));
       if(cp.ch===1&&cp.lv===3){P.chests++;st.giftCh=rollChest('wood')}}}
   save();hud();showCampResult(win,rw)}
 function campHelpOk(){return !!(CLS()&&P.lossN&&P.lossN.n>=2&&P.helpDay!==dayKey())}
@@ -813,7 +813,7 @@ function startTempt(idx){var T=tpState(),m=tpMods()[idx];if(!m||T.done[idx]||(T.
   st.hpm=st.cfg.hpm;st.tp={idx:idx,m:m};st.shield=0;duelInit({ch:ch,lv:7,waves:m.boss?0:Math.max(2,Math.round(3/(m.gap||1))),boss:true,lives:m.lives});newBag();dealHand();
   st.fx=[{x:W/2,y:H*.3,t:0,txt:m.n,col:'#ffd166',big:1}];hud()}
 function tpEnd(win){var tp=st.tp,rw={};
-  if(win){tpState().done[tp.idx]=1;rw=Object.assign({},TRW[tp.m.diff]);if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);st.lastArt=shardRoll(tp.m.diff>=3?2:1,tpBase());giveXP(15*tp.m.diff);qEv('win',1);if(st.lives>=MAXL())qEv('perfect',1)}
+  if(win){tpState().done[tp.idx]=1;rw=Object.assign({},TRW[tp.m.diff]);if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);st.lastArt=shardRoll(tp.m.diff>=3?2:1,tpBase());giveXP(30*tp.m.diff);qEv('win',1);if(st.lives>=MAXL())qEv('perfect',1)}
   save();hud();var left=3-(tpState().used[tp.idx]||0);
   screen('<h2>'+(win?'Искушение побеждено!':'Не получилось')+'</h2><p style="margin:0">'+tp.m.n+'</p>'+(win?'<p>Награда: '+rewTxt(rw)+'</p>'+xpRow()+artRow():'<p>Осталось попыток: '+left+'</p>')+resRow(1)+statsTable()+
     (!win&&left>0?'<button class="b" id="tAgain">Ещё раз</button>':'')+'<button class="b alt" id="tList">К испытаниям</button><button class="g" id="tHome">На главную</button>');
@@ -897,8 +897,8 @@ function startRivalFight(kind,seed,rd){var rv=tRival(seed),ch=tChap(),b=campCfg(
 if(!RELEASE)window.__rival=function(sd){startRivalFight('ct',sd)};
 function rvStars(win){if(!win)return 0;var q=st.dhp/st.dmax;return q>=.8?3:q>=.5?2:1}
 function rvEnd(win){var rv=st.rv,stars=rvStars(win),left=0;st.rv=null;
-  if(rv.kind==='d1'){var t=P.t1;t.st=t.st||[];t.st[rv.rd]=stars;t.wait=Date.now()+D1_WAIT;if(win){qEv('win',1);giveXP(8)}P.tot=P.tot||{kill:0};P.tot.cts=(P.tot.cts||0)+stars}
-  else{var c=P.ct;c.fights=(c.fights||0)+1;c.stars=(c.stars||0)+stars;left=CT_FIGHTS-c.fights;if(win){qEv('win',1);giveXP(4)}P.tot=P.tot||{kill:0};P.tot.cts=(P.tot.cts||0)+stars}
+  if(rv.kind==='d1'){var t=P.t1;t.st=t.st||[];t.st[rv.rd]=stars;t.wait=Date.now()+D1_WAIT;if(win){qEv('win',1);giveXP(16)}P.tot=P.tot||{kill:0};P.tot.cts=(P.tot.cts||0)+stars}
+  else{var c=P.ct;c.fights=(c.fights||0)+1;c.stars=(c.stars||0)+stars;left=CT_FIGHTS-c.fights;if(win){qEv('win',1);giveXP(8)}P.tot=P.tot||{kill:0};P.tot.cts=(P.tot.cts||0)+stars}
   save();hud();
   screen('<h2>'+(win?'Победа!':'Поражение')+'</h2><p style="margin:0">Соперник: '+rv.n+' · ур. '+rv.lv+'</p><p style="font-size:34px;margin:6px 0;text-align:center">'+'⭐'.repeat(stars)+'<span style="opacity:.25">'+'⭐'.repeat(3-stars)+'</span></p><p class="qinfo" style="text-align:center">'+(rv.kind==='ct'?'Звёзд клану: +'+stars+' · боёв осталось: '+left+' / '+CT_FIGHTS:'Звёзд за раунд: '+stars+' · раунд '+(rv.rd+1)+' из '+D1_R)+'</p>'+(win?xpRow():'')+resRow(1)+statsTable()+
     (rv.kind==='ct'&&left>0&&ctInfo().ph==='fight'?'<button class="b" id="rvAgain">Следующий бой</button>':'')+'<button class="b alt" id="rvBack">К таблице</button><button class="g" id="rvHome">На главную</button>');
