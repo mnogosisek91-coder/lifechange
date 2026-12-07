@@ -5678,6 +5678,16 @@ Object.assign(EN_EXACT, {"Изменить цель…": "Change goal…", "🔑
   window.addEventListener('hashchange', go);
 })();
 </script>
+<script id="lcDeepCh">
+/* Ссылка на челленджи: lifechange.uz/#challenges (кнопка помощи в «Хранителе привычек») */
+(function(){
+  function want(){ try { return /^#challenges$/i.test(location.hash); } catch(e) { return false; } }
+  function go(){ if(!want() || typeof switchTab !== 'function') return false; try { switchTab('challenges'); } catch(e) { return false; } return true; }
+  function run(){ if(!want()) return; let n = 0; const t = setInterval(function(){ n++; if(go() || n > 20) clearInterval(t); }, 300); setTimeout(go, 3500); }
+  if(document.readyState === 'complete') run(); else window.addEventListener('load', run, {once:true});
+  window.addEventListener('hashchange', go);
+})();
+</script>
 <script id="lcTreeSkins">
 (function(){
   var T='assets/tree/';

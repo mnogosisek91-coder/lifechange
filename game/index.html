@@ -649,7 +649,7 @@ function bossK(){var ch=st.dch||1,C=CAMP[ch-1];return (st.camp&&!st.rv&&st.cbk?s
 function dspawn(def,boss,slot){var e={d:def,age:0,x:W+60+Math.random()*50,sx:slot.x,y:slot.y,l:0,hp:def.hp*st.hpm*(st.rv?1:EHP)*(boss?bossK():(0.9+Math.random()*0.3)*(1+.09*Math.max(0,(st.dch||1)-6))),sp:0,stun:0,slow:0,poison:0,frost:0,push:0,boss:!!boss,wob:Math.random()*6,hit:0,lunge:0};
   e.ai=(boss?3.4:Math.min(3.2,Math.max(1.6,3.6-def.sp/40)))/(st.cfg.spd||1)*(1+.08*PS('aura'));e.atk=1.2+Math.random()*1.4;e.max=e.hp;st.en.push(e)}
 function duelNext(){if(st.raid){if(!st.bossSpawned){st.bossSpawned=true;raidSpawn()}return}if(st.bossSpawned)return;
-  if(st.dw<st.dwn){var i=st.dw++,n=Math.min(3,1+Math.floor((st.dlv-1)/3)+(i%2)),ids=st.cfg.pool,sl=duelSlots(n);
+  if(st.dw<st.dwn){var i=st.dw++,n=(st.camp&&!st.rv&&st.dch===1)?1+(i%2):Math.min(3,1+Math.floor((st.dlv-1)/3)+(i%2)),ids=st.cfg.pool,sl=duelSlots(n);
     for(var k=0;k<n;k++){var id=ids[Math.floor(Math.random()*ids.length)];dspawn(ENEMIES.filter(function(x){return x.id===id})[0],false,sl[k])}
     st.fx.push({x:W/2,y:H*.3,t:0,txt:'Волна '+st.dw+' / '+st.dwn,col:'#9fe8ff',big:1,sz:30})}
   else if(st.dboss){st.bossSpawned=true;var bdef=BOSSES[st.cfg.boss];if(st.rv)bdef=Object.assign({},bdef,{id:'rival',name:st.rv.n+' · ур.'+st.rv.lv,r:50});dspawn(bdef,true,{x:W*.72,y:H*.64});if(st.camp&&!st.rv&&CAB[st.dch-1]){var ce=st.en[st.en.length-1];ce.cab=CAB[st.dch-1];ce.cast=4;ce.hp=ce.max=Math.min(ce.hp,campBossCap(st.dch))}if(st.rv){var re=st.en[st.en.length-1];re.hp*=st.rv.r*(1+.05*Math.max(0,st.dch-6));re.max=re.hp;re.rv=st.rv;re.cast=4+Math.random()*2}st.fx.push({x:W/2,y:H*.3,t:0,txt:'БОСС!',col:'#ff4a4a',big:1})}
@@ -742,19 +742,34 @@ function campNext(){for(var c=1;c<=CAMP.length;c++)for(var l=1;l<=10;l++){if(cam
 function campFirstRw(ch,lv){var r={gold:40+12*lv+60*(ch-1)};if(lv===10){r.gold=Math.round(r.gold*2.5);r.sparks=4;r.gems=2}return r}
 function campBossCap(ch){return Math.round(3700*Math.pow((10+ch)/12,1.05)*(1.5+ch/50)/100)*100}
 function campEasy(ch){return ch<=10?.55+.05*(ch-1):1}
-function startCamp(ch,lv){hideScreen();startRound();st.cfg=campCfg(ch,lv);st.hpm=st.cfg.hpm;st.camp={ch:ch,lv:lv};st.cu={};st.campNew=!(P.camp&&P.camp[ch]&&P.camp[ch][lv-1]);duelInit({ch:ch,lv:lv,waves:3+Math.floor((lv-1)/3),boss:lv===10});var ez=campEasy(ch);st.hpm*=ez;st.cfg.edm*=ez;st.cbk=.35;
+function startCamp(ch,lv){hideScreen();startRound();st.cfg=campCfg(ch,lv);st.hpm=st.cfg.hpm;st.camp={ch:ch,lv:lv};st.cu={};st.campNew=!(P.camp&&P.camp[ch]&&P.camp[ch][lv-1]);duelInit({ch:ch,lv:lv,waves:ch===1?3:3+Math.floor((lv-1)/3),boss:lv===10});var ez=campEasy(ch);st.hpm*=ez;st.cfg.edm*=ez;st.cbk=ch===1?.24:.35;
   st.fx=[{x:W/2,y:H*.3,t:0,txt:lv===10?'Босс: '+CAMP[ch-1].bn:'Уровень '+lv,col:lv===10?'#ff6b6b':'#ffd166',big:1}];hud()}
 function campDone(){return ((P.camp&&P.camp[CAMP.length]||[])[9]||0)>0}
-function campEnd(win){var cp=st.camp,rw={};
+function campEnd(win){var cp=st.camp,rw={},lk=cp.ch+'-'+cp.lv;st.giftCh=null;
+  if(win)P.lossN=null;else{P.lossN=(P.lossN&&P.lossN.k===lk)?{k:lk,n:P.lossN.n+1}:{k:lk,n:1}}
   if(win){P.camp=P.camp||{};var arr=P.camp[cp.ch]=P.camp[cp.ch]||[];
     if(!arr[cp.lv-1]){arr[cp.lv-1]=1;rw=campFirstRw(cp.ch,cp.lv);
-      if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);qEv('win',1);if(st.dhp/st.dmax>=.9)qEv('perfect',1);st.lastArt=cp.lv===10?shardRoll(3+(Math.random()<.3?1:0),cp.ch,1):artRoll(.2,cp.ch,1,1);giveXP(cp.lv===10?20+6*cp.ch:5+2*cp.ch)}}
+      if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);qEv('win',1);if(st.dhp/st.dmax>=.9)qEv('perfect',1);st.lastArt=cp.lv===10?shardRoll(3+(Math.random()<.3?1:0),cp.ch,1):artRoll(.2,cp.ch,1,1);giveXP(cp.lv===10?20+6*cp.ch:5+2*cp.ch);
+      if(cp.ch===1&&cp.lv===3){P.chests++;st.giftCh=rollChest('wood')}}}
   save();hud();showCampResult(win,rw)}
+function campHelpOk(){return !!(CLS()&&P.lossN&&P.lossN.n>=2&&P.helpDay!==dayKey())}
+function campHelpH(){if(!campHelpOk())return '';return '<div class="cinfo lhint" id="cHelp"><small>🎁 ПОМОЩЬ</small><b>Застрял? Забери сундук бесплатно</b><span>Сдай сегодня отчёт по любому своему челленджу на LifeChange, и дракон получит деревянный сундук. Один раз в день.</span><p id="cHelpM" style="margin:6px 0 0;color:#ffd166;display:none"></p></div><div class="lhb"><button class="b alt" id="cHelpGo">📜 К челленджам</button><button class="b" id="cHelpGet">🎁 Забрать</button></div>'}
+function campHelpBind(){var go=document.getElementById('cHelpGo'),gt=document.getElementById('cHelpGet');if(!go||!gt)return;var cp0=st.camp;
+  go.onclick=function(){location.href='/#challenges'};
+  gt.onclick=function(){var m=document.getElementById('cHelpM');gt.disabled=true;m.style.display='';m.textContent='Проверяю…';
+    plCl.rpc('get_state').then(function(q){var d=q&&q.data;if(!q||q.error||!d){m.textContent='Не получилось проверить. Попробуй ещё раз.';gt.disabled=false;return}
+      if(!(d.reported_today&&d.reported_today.length)){m.textContent='Отчёта за сегодня пока нет. Сдай его в любом челлендже и возвращайся.';gt.disabled=false;return}
+      if(P.helpDay===dayKey()){m.textContent='Сегодня сундук уже получен.';return}
+      P.helpDay=dayKey();P.chests++;var rw=rollChest('wood');save();hud();
+      screen('<h2>Сундук получен!</h2><p style="text-align:center;margin:4px 0">Спасибо, что держишь привычку 💪</p><div class="rw">'+rw.map(function(r){return '<div class="reveal">'+r.icon+'<div><b>'+r.t+'</b><span>'+r.s+'</span></div></div>'}).join('')+'</div><button class="b" id="hAg">Попробовать снова</button><button class="g" id="hDr">К дракону</button>');
+      document.getElementById('hAg').onclick=function(){startCamp(cp0.ch,cp0.lv)};document.getElementById('hDr').onclick=function(){goHome();showDragon('z')}
+    }).catch(function(){m.textContent='Нет связи. Попробуй ещё раз.';gt.disabled=false})}}
 function showCampResult(win,rw){var cp=st.camp,nx=win&&(cp.lv<10||cp.ch<CAMP.length),fin=win&&cp.lv===10,chN=cp.lv<10?[cp.ch,cp.lv+1]:[cp.ch+1,1];
-  screen('<h2>'+(win?(fin?'Глава пройдена!':'Уровень пройден!'):'Уровень проигран')+'</h2><p style="margin:0">Глава '+cp.ch+' · уровень '+cp.lv+'</p>'+(win?(fin?'<p style="margin:6px 0"><b>«'+CAMP[cp.ch-1].n+'» позади.</b>'+(cp.ch<CAMP.length?' Впереди: «'+CAMP[cp.ch].n+'».':' Новые главы скоро.')+'</p>':'')+'<p>Награда: '+rewTxt(rw)+'</p>'+xpRow()+artRow():'<div class="cinfo lhint"><small>💡 КАК ПРОЙТИ</small><b>Стань сильнее</b><span>Дракону не хватило силы. Улучши заклинания и статы дракона (сила, здоровье, броня), и этот уровень станет проще.</span></div><div class="lhb"><button class="b alt" id="cSp">📖 Заклинания</button><button class="b alt" id="cSt">💪 Статы</button></div><p>Золото за врагов: <b>+'+st.earned+'</b></p>')+resRow(1)+statsTable()+
+  screen('<h2>'+(win?(fin?'Глава пройдена!':'Уровень пройден!'):'Уровень проигран')+'</h2><p style="margin:0">Глава '+cp.ch+' · уровень '+cp.lv+'</p>'+(win?(fin?'<p style="margin:6px 0"><b>«'+CAMP[cp.ch-1].n+'» позади.</b>'+(cp.ch<CAMP.length?' Впереди: «'+CAMP[cp.ch].n+'».':' Новые главы скоро.')+'</p>':'')+'<p>Награда: '+rewTxt(rw)+'</p>'+(st.giftCh?'<div class="cinfo lhint"><small>🎁 ПОДАРОК</small><b>Деревянный сундук</b><span>За первые шаги на Пути дракона</span></div><div class="rw">'+st.giftCh.map(function(r){return '<div class="reveal">'+r.icon+'<div><b>'+r.t+'</b><span>'+r.s+'</span></div></div>'}).join('')+'</div>':'')+xpRow()+artRow():campHelpH()+'<div class="cinfo lhint"><small>💡 КАК ПРОЙТИ</small><b>Стань сильнее</b><span>Дракону не хватило силы. Улучши заклинания и статы дракона (сила, здоровье, броня), и этот уровень станет проще.</span></div><div class="lhb"><button class="b alt" id="cSp">📖 Заклинания</button><button class="b alt" id="cSt">💪 Статы</button></div><p>Золото за врагов: <b>+'+st.earned+'</b></p>')+resRow(1)+statsTable()+
     (nx?'<button class="b" id="cNext">'+(fin?'Следующая глава':'Дальше — уровень '+chN[1])+'</button>':'')+(win?'':'<button class="b" id="cAgain">Попробовать снова</button>')+'<button class="g" id="cMap">К главам</button><button class="g" id="cHome" style="margin-top:6px">На главную</button>');
   var n=document.getElementById('cNext');if(n)n.onclick=function(){startCamp(chN[0],chN[1])};
   var ag=document.getElementById('cAgain');if(ag)ag.onclick=function(){startCamp(cp.ch,cp.lv)};
+  campHelpBind();
   var sp=document.getElementById('cSp');if(sp)sp.onclick=function(){goHome();showDragon('z')};var stb=document.getElementById('cSt');if(stb)stb.onclick=function(){goHome();showDragon('s')};
   document.getElementById('cMap').onclick=function(){showCampaign()};document.getElementById('cHome').onclick=goHome}
 function showCampaign(){setMode('events');tipSeq('camp');hud();P.camp=P.camp||{};
@@ -1925,7 +1940,7 @@ function rollChest(k){
   function xp(f,a,b){var d=dLevel();if(d.l>=DLMAX)return gm(a,b);var rem=d.n-d.x,n=Math.min(Math.round(xpNeed(d.l)*f),rem-1);if(n<10)return gm(a,b);P.xp=(P.xp||0)+n;return {icon:'<div class="big">'+IC('dragon')+'</div>',t:'+'+n+' опыта дракона',s:'До следующего уровня ещё '+(rem-n)}}
   function spOr(fa,a,b){return locked().length?unlock():xp(fa,a,b)}
   if(k==='wood'){var roll=Math.random();
-    if(P.chests===1&&locked().length)return [unlock()];
+    if(P.chests===1&&locked().length){var la=locked().filter(function(s){return BKS[0].l.indexOf(s.id)>=0});if(la.length){var s1=la[Math.floor(Math.random()*la.length)];P.unlocked.push(s1.id);return [{icon:sIcon(s1.id),t:'Новое заклинание: '+s1.n,s:s1.d}]}return [unlock()]}
     if(roll<.30&&locked().length)return [unlock()];
     if(roll<.70)return [gm(400,1200)];
     if(roll<.85)return [xp(.06,400,1200)];
