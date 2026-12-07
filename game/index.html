@@ -390,7 +390,7 @@ button.b .ic,.cc button .ic,button.g .ic{filter:drop-shadow(0 0 1px #3a2200) dro
 .rdab{display:grid;gap:6px}.rdab div{padding:7px 10px;border-radius:12px;background:rgba(30,41,59,.85);border:1px solid rgba(255,255,255,.12)}.rdab div.off{opacity:.5}.rdab b{display:block;font-size:13px;color:#ffb36b}.rdab span{font-size:12px;opacity:.85}
 .rdrow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #2c3562;font-size:13px}.rdrow:first-child{border-top:0}.rdrow.me{color:#ffd166;font-weight:800}
 #ov.page[data-bg=raid]{background:linear-gradient(rgba(10,8,24,.12),rgba(10,8,24,.3) 45%,rgba(10,8,22,.62)),url(assets/d92b979d1d.webp) center top/cover}
-.rdico{width:40px;height:40px;object-fit:contain;vertical-align:middle;margin:-6px 8px 0 0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.lhint{border-color:#ffd166!important}.lhint small{color:#ffd166}.lhb{display:flex;gap:8px;margin:6px 0 4px}.lhb .b{flex:1;margin:0;padding-left:6px;padding-right:6px;white-space:nowrap;font-size:15px}.lhb .b .ic{display:inline-block;height:1.2em;width:auto;vertical-align:-.25em;margin:0 4px 0 0}.rdico{width:44px;height:44px;object-fit:contain;flex:none;margin:0 10px 0 0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}.hdr h2.rdh{display:flex;align-items:center;overflow:visible;padding:2px 0}.hdr h2.rdh span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <div id="splash"><img alt="" src="assets/2692e8dba5.webp"><b>Хранитель привычек</b><i></i></div>
 <div id="app">
@@ -613,7 +613,10 @@ function acctSwitch(uid){try{uid=String(uid||'').replace(/[^a-zA-Z0-9-]/g,'');if
   if(!own){localStorage.setItem('ldd_owner',uid);localStorage.setItem('ldd_cur',uid);KEY=nk;try{localStorage.setItem(nk,JSON.stringify(P))}catch(e){}return false}
   localStorage.setItem('ldd_cur',uid);acctReload();return true}catch(e){return false}}
 function defP(){return {gold:0,heat:0,sparks:0,gems:0,unlocked:['bolt','heal'],lv:{},chests:0,round:0,best:0,b:{lair:1},clan:null,tc:Date.now(),adv:{own:{1:1},run:[],inv:{},craft:{},done:{},uid:1}}}
-function load(){try{var s=localStorage.getItem(KEY);if(s){var o=Object.assign(defP(),JSON.parse(s));if(o.sparks){o.gold=(o.gold||0)+o.sparks*40;o.sparks=0}return o}}catch(e){}return defP()}
+var START_GOLD=2000;
+function starterGift(o){try{if(o.starter)return o;var cl=0;if(o.camp)for(var k in o.camp)cl+=(o.camp[k]||[]).filter(Boolean).length;
+  if((o.round||0)<5&&cl<10&&(o.unlocked||[]).length<=4)o.gold=(o.gold||0)+START_GOLD;o.starter=1}catch(e){}return o}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=Object.assign(defP(),JSON.parse(s));if(o.sparks){o.gold=(o.gold||0)+o.sparks*40;o.sparks=0}return starterGift(o)}}catch(e){}return starterGift(defP())}
 function eggUpd(){var e=document.getElementById('egg');if(e)e.classList.toggle('on',!!P.egg)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(window.kpSoon)window.kpSoon();if(window.cloudSoon)window.cloudSoon()}
 var P=load();
@@ -748,10 +751,11 @@ function campEnd(win){var cp=st.camp,rw={};
       if(rw.gold)rw.gold=Math.round(rw.gold*(1+A('rw')));giveRC(rw);qEv('win',1);if(st.dhp/st.dmax>=.9)qEv('perfect',1);st.lastArt=cp.lv===10?shardRoll(3+(Math.random()<.3?1:0),cp.ch,1):artRoll(.2,cp.ch,1,1);giveXP(cp.lv===10?20+6*cp.ch:5+2*cp.ch)}}
   save();hud();showCampResult(win,rw)}
 function showCampResult(win,rw){var cp=st.camp,nx=win&&(cp.lv<10||cp.ch<CAMP.length),fin=win&&cp.lv===10,chN=cp.lv<10?[cp.ch,cp.lv+1]:[cp.ch+1,1];
-  screen('<h2>'+(win?(fin?'Глава пройдена!':'Уровень пройден!'):'Уровень проигран')+'</h2><p style="margin:0">Глава '+cp.ch+' · уровень '+cp.lv+'</p>'+(win?(fin?'<p style="margin:6px 0"><b>«'+CAMP[cp.ch-1].n+'» позади.</b>'+(cp.ch<CAMP.length?' Впереди: «'+CAMP[cp.ch].n+'».':' Новые главы скоро.')+'</p>':'')+'<p>Награда: '+rewTxt(rw)+'</p>'+xpRow()+artRow():'<p>Золото за врагов: <b>+'+st.earned+'</b></p>')+resRow(1)+statsTable()+
+  screen('<h2>'+(win?(fin?'Глава пройдена!':'Уровень пройден!'):'Уровень проигран')+'</h2><p style="margin:0">Глава '+cp.ch+' · уровень '+cp.lv+'</p>'+(win?(fin?'<p style="margin:6px 0"><b>«'+CAMP[cp.ch-1].n+'» позади.</b>'+(cp.ch<CAMP.length?' Впереди: «'+CAMP[cp.ch].n+'».':' Новые главы скоро.')+'</p>':'')+'<p>Награда: '+rewTxt(rw)+'</p>'+xpRow()+artRow():'<div class="cinfo lhint"><small>💡 КАК ПРОЙТИ</small><b>Стань сильнее</b><span>Дракону не хватило силы. Улучши заклинания и статы дракона (сила, здоровье, броня), и этот уровень станет проще.</span></div><div class="lhb"><button class="b alt" id="cSp">📖 Заклинания</button><button class="b alt" id="cSt">💪 Статы</button></div><p>Золото за врагов: <b>+'+st.earned+'</b></p>')+resRow(1)+statsTable()+
     (nx?'<button class="b" id="cNext">'+(fin?'Следующая глава':'Дальше — уровень '+chN[1])+'</button>':'')+(win?'':'<button class="b" id="cAgain">Попробовать снова</button>')+'<button class="g" id="cMap">К главам</button><button class="g" id="cHome" style="margin-top:6px">На главную</button>');
   var n=document.getElementById('cNext');if(n)n.onclick=function(){startCamp(chN[0],chN[1])};
   var ag=document.getElementById('cAgain');if(ag)ag.onclick=function(){startCamp(cp.ch,cp.lv)};
+  var sp=document.getElementById('cSp');if(sp)sp.onclick=function(){goHome();showDragon('z')};var stb=document.getElementById('cSt');if(stb)stb.onclick=function(){goHome();showDragon('s')};
   document.getElementById('cMap').onclick=function(){showCampaign()};document.getElementById('cHome').onclick=goHome}
 function showCampaign(){setMode('events');tipSeq('camp');hud();P.camp=P.camp||{};
   if(campDone()){screen('<div class="hdr"><h2>Путь дракона</h2></div>'+resRow(1)+'<div class="cinfo"><b>Все главы пройдены!</b><span>Ты прошёл весь путь дракона. Новые главы скоро.</span></div><button class="g" id="cBack">К событиям</button>',true);document.getElementById('cBack').onclick=showEvents;return}
@@ -1497,7 +1501,7 @@ function layoutB(){var h=document.getElementById('home'),W=h.clientWidth,H=h.cli
       if(r.top<er.bottom+6&&r.bottom>er.top-6&&r.left<er.right+8&&r.right>er.left-8){var sh=er.right+8-r.left;if(r.right+sh>hr.right-4)sh=Math.max(0,hr.right-4-r.right);d.style.left=(parseFloat(d.style.left)+sh)+'px'}})}}
 window.addEventListener('resize',function(){if(mode==='home')layoutB()});
 function bFit(im){if(!im.naturalWidth)return;var r=im.naturalHeight/im.naturalWidth;im.style.width=r>1.55?Math.round(155/r)+'%':'100%';im.style.margin='0 auto'}
-function updateBuildings(){layoutB();trBanner();trNav();var nc=document.querySelector('#nav button[data-m="clan"]');if(nc)nc.classList.toggle('pulse',!P.clan);BLD.forEach(function(b){var d=bEls[b.id];if(!d)return;var l=bLv(b.id);
+function updateBuildings(){layoutB();trBanner();trNav();var nc=document.querySelector('#nav button[data-m="clan"]');if(nc)nc.classList.remove('pulse');BLD.forEach(function(b){var d=bEls[b.id];if(!d)return;var l=bLv(b.id);
   d.style.display=b.id==='lair'?'':'none';d.classList.toggle('off',!l);var im2=d.querySelector('img'),ns=bImg(b.id);if(im2.getAttribute('src')!==ns){im2.onload=function(){bFit(im2)};im2.src=ns}bFit(im2);
   d.querySelector('.bt').textContent=l?(b.s||b.n)+' · '+l:(b.id==='lair'?'🔨 '+bCost(b.id,0)+' 🪙':(b.s||b.n)+' · клан');
   var g=d.querySelector('.bg'),pd=b.id==='lair'?tcPend():0;g.style.display=pd>0?'':'none';g.textContent='+'+pd+' 🪙'})}
@@ -1856,7 +1860,7 @@ function showDragon(tab){artMig();if(tab)dTab=tab;P.ds=P.ds||{s:0,h:0,a:0};P.art
   [].forEach.call(ovbox.querySelectorAll('button[data-fg]'),function(b){b.onclick=function(){advOpen();adTab_(3)}});
   [].forEach.call(ovbox.querySelectorAll('button[data-up]'),function(b){b.onclick=function(){var o=P.art[b.dataset.up];var ua=ABYID[b.dataset.up];if(!o||o.l>=AMAX||(P.sh[b.dataset.up]||0)<o.l*shN(ua))return;P.sh[b.dataset.up]-=o.l*shN(ua);o.l++;save();showDragon()}});
   [].forEach.call(document.querySelectorAll('.gi[data-sp]'),function(x){x.onclick=function(){showSpell(x.dataset.sp)}});
-  var rb=document.getElementById('rstBtn');if(rb)rb.onclick=function(){if(!resetArm){resetArm=true;rb.textContent='Точно сбросить? Нажми ещё раз';return}P=defP();save();hud();showDragon()};
+  var rb=document.getElementById('rstBtn');if(rb)rb.onclick=function(){if(!resetArm){resetArm=true;rb.textContent='Точно сбросить? Нажми ещё раз';return}P=defP();P.starter=1;save();hud();showDragon()};
   ov.dataset.bg='dragon';document.getElementById('dsX').onclick=hideScreen;[].forEach.call(navEl.children,function(x){x.classList.toggle('on',x.dataset.m==='dragon')});try{tipMode('dragon_'+dTab)}catch(e){}}
 function updateDPill(){if(RELEASE&&window.dsync)window.dsync();var el=document.getElementById('dpill');if(el)el.innerHTML=(PLATST&&PLATST.name?'<b>'+sEsc(PLATST.name)+'</b> · ':'')+'Ур. <b>'+dLevel().l+'</b>'}
 function layoutD(){var h=document.getElementById('home'),W=h.clientWidth,H=h.clientHeight,el=document.getElementById('dpill'),hs=document.getElementById('dhot');if(!el||!W||!H)return;
@@ -1878,7 +1882,7 @@ var CH={wood:{ic:IC('chestW'),n:'Деревянный сундук',d:'1 наг�
         royal:{ic:IC('chestR'),n:'Королевский сундук',d:'2 награды: заклинание, опыт дракона или золото + подарок в золоте',cur:'gems',cost:10}};
 
 var ODDS={
- wood:{note:'Первый деревянный сундук всегда даёт новое заклинание. Если все заклинания уже открыты, вместо них выпадает золото. Опыт добавляется к шкале уровня дракона, но сам уровень повысить не может.',g:[['Одна награда',[['book','Новое заклинание',30],['coin','Золото, 400–1200',40],['dragon','Опыт дракона, небольшая прибавка',15],['gem','Самоцвет, 1',3],['coin','Золото, 300–500',12]]]]},
+ wood:{note:'Первый деревянный сундук всегда даёт новое заклинание. Если все заклинания уже открыты, вместо них выпадает золото. Опыт добавляется к шкале уровня дракона, но сам уровень повысить не может.',g:[['Одна награда',[['book','Новое заклинание',30],['coin','Золото, 300–1200',52],['dragon','Опыт дракона, небольшая прибавка',15],['gem','Самоцвет, 1',3]]]]},
  silver:{note:'Если все заклинания уже открыты, вместо них выпадают опыт и золото. Опыт добавляется к шкале уровня дракона, но сам уровень повысить не может.',g:[['Одна награда',[['book','Новое заклинание',55],['dragon','Опыт дракона, небольшая прибавка',30],['coin','Золото, 1200–2800',15]]]]},
  royal:{note:'Если все заклинания уже открыты, вместо них выпадают опыт и золото. Опыт добавляется к шкале уровня дракона, но сам уровень повысить не может.',g:[['Награда 1',[['book','Новое заклинание',60],['dragon','Опыт дракона, прибавка',30],['coin','Золото, 1600–3200',10]]],['Награда 2',[['book','Новое заклинание',40],['dragon','Опыт дракона, прибавка',35],['coin','Золото, 1600–3200',25]]],['Всегда в подарок',[['coin','Золото, 800',100]]]]}};
 function showOdds(k){var o=ODDS[k],c=CH[k],old=document.getElementById('ipop');if(old)old.remove();
@@ -2655,12 +2659,12 @@ function raidCardH(){return CLS()?'<div id="kRaidW">'+raidCardI()+'</div>':''}
 function raidCardI(){if(!RAID||!RAID.max_stage)return '';var r=RAID&&RAID.raid,s=r?r.stage:1,sub=r?(r.done?'Все 50 уровней пройдены!':'Этап '+r.stage+' · ур. '+raidGl(r.stage,r.lvl)+' / 50 · ещё '+raidLeft(r.ends_at)):'Рейд клана: общий босс, бейте вместе';
   return '<button class="kraid" id="kRaid"><img alt="" src="'+raidImg(s,r?r.lvl:1)+'"><div><b>Пробуждение древних</b><span id="kRaidS">'+sub+'</span></div><i>›</i></button>'}
 function raidCardBind(){var b=document.getElementById('kRaid');if(b)b.onclick=function(){showRaid()};
-  if(CLS()&&plCl&&document.getElementById('kRaidW')&&Date.now()-RAIDAt>60000){RAIDAt=Date.now();plCl.rpc('raid_get',{}).then(function(q){if(q&&!q.error&&q.data){RAID=q.data;var w=document.getElementById('kRaidW');if(w){w.innerHTML=raidCardI();var nb=document.getElementById('kRaid');if(nb)nb.onclick=function(){showRaid()}}}}).catch(function(){})}}
+  if(CLS()&&plCl&&document.getElementById('kRaidW')&&Date.now()-RAIDAt>8000){RAIDAt=Date.now();plCl.rpc('raid_get',{}).then(function(q){if(q&&!q.error&&q.data){RAID=q.data;var w=document.getElementById('kRaidW');if(w){w.innerHTML=raidCardI();var nb=document.getElementById('kRaid');if(nb)nb.onclick=function(){showRaid()}}}}).catch(function(){})}}
 function showRaid(noFetch){setMode('clan');hud();
-  if(!noFetch||!RAID){if(CLS()&&plCl){screen('<div class="hdr"><h2><img class="rdico" alt="" src="assets/e1ea4a5c7a.webp">Пробуждение древних</h2></div><p class="rdsub0">Рейд клана</p>'+resRow(1)+'<p class="qinfo" style="text-align:center;margin:24px 0">Загрузка…</p>',true);ov.dataset.bg='raid';
+  if(!noFetch||!RAID){if(CLS()&&plCl){screen('<div class="hdr"><h2 class="rdh"><img class="rdico" alt="" src="assets/e1ea4a5c7a.webp"><span>Пробуждение древних</span></h2></div><p class="rdsub0">Рейд клана</p>'+resRow(1)+'<p class="qinfo" style="text-align:center;margin:24px 0">Загрузка…</p>',true);ov.dataset.bg='raid';
     return plCl.rpc('raid_get',{}).then(function(q){if(q.error){raidMsg=raidErr(q.error);RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}}}else{RAID=q.data;RAIDAt=Date.now()}showRaid(true)}).catch(function(){raidMsg='Нет связи';RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}};showRaid(true)})}
     RAID=RAID||{raid:null,max_stage:1,bank:{levels:0}}}
-  var d=RAID,r=d.raid,h='<div class="hdr"><h2><img class="rdico" alt="" src="assets/e1ea4a5c7a.webp">Пробуждение древних</h2></div><p class="rdsub0">Рейд клана</p>'+resRow(1);
+  var d=RAID,r=d.raid,h='<div class="hdr"><h2 class="rdh"><img class="rdico" alt="" src="assets/e1ea4a5c7a.webp"><span>Пробуждение древних</span></h2></div><p class="rdsub0">Рейд клана</p>'+resRow(1);
   if(raidMsg)h+='<p class="rdmsg">'+raidMsg+'</p>';raidMsg='';
   if(d.bank&&d.bank.levels>0)h+='<div class="rdbank"><div><b>🎁 Награды рейда</b><span>Пройдено уровней с твоим участием: '+d.bank.levels+'</span></div><button class="b" id="rCl">Забрать +'+raidFmt(d.bank.gold)+' 🪙</button></div>';
   if(!r){
