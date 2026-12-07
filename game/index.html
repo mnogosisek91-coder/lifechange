@@ -2662,7 +2662,7 @@ var RAID_B=[
 var RAID_IMG={"rb1": "assets/848cf30640.webp", "rb2": "assets/eb3ab38b4a.webp", "rb3": "assets/7bd58f1e78.webp", "rb4": "assets/0a5d7dc220.webp", "rb5": "assets/29a437e611.webp", "rb1r": "assets/caa7209ba5.webp", "rb2r": "assets/19e906603b.webp", "rb3r": "assets/f261e8aed5.webp", "rb4r": "assets/0c1237a46e.webp", "rb5r": "assets/7c711cced2.webp", "rm1": "assets/f074cd8351.webp", "rm2": "assets/32d8dfcae7.webp", "rm3": "assets/04ba33846d.webp", "rm4": "assets/e8725d8c44.webp", "rm5": "assets/347e355077.webp"};
 Object.keys(RAID_IMG).forEach(function(k){_src[k]=RAID_IMG[k];Object.defineProperty(EIMG,k,{configurable:true,enumerable:true,get:function(){var v=img(RAID_IMG[k]);Object.defineProperty(EIMG,k,{value:v,writable:true,configurable:true,enumerable:true});return v},set:function(v){Object.defineProperty(EIMG,k,{value:v,writable:true,configurable:true,enumerable:true})}});SPK[k]=k.charAt(1)==='b'?1.12:.82});
 var RAID=null,RAIDAt=0,raidMsg='';
-function raidHp(s,l){return Math.round(17000*Math.pow(1.18,l-1)*Math.pow(2.4,s-1)/100)*100}
+function raidHp(s,l){return Math.round(25500*Math.pow(1.18,l-1)*Math.pow(2.4,s-1)/100)*100}
 function raidGl(s,l){return (s-1)*10+l}
 function raidAutoCost(s){return 300+200*s}
 function raidFmt(n){return Math.round(n||0).toLocaleString('ru-RU')}
@@ -2693,7 +2693,7 @@ function showRaid(noFetch){setMode('clan');hud();
       '<div class="rdhp"><i style="width:'+pc.toFixed(1)+'%"></i><span>'+raidFmt(r.hp*VX)+' / '+raidFmt(r.hp_max*VX)+'</span></div>'+
       '<div class="rdsub">Общий прогресс: '+r.kills+' / 50 · до конца рейда '+raidLeft(r.ends_at)+'</div></div>';
     if(r.done)h+='<div class="cinfo" style="text-align:center"><b>🏆 Все 50 уровней пройдены!</b><span>Ваш клан — легенда. Новый рейд можно открыть после окончания этого.</span></div>';
-    else{h+=nx?'<button class="b" disabled>⏳ Следующая попытка через '+raidLeft(nx)+'</button>'+((me.skips_left||0)>0?'<button class="b" id="rSk">⏩ Ускорить сейчас · '+raidFmt(raidSkipCost(s,nx))+' 🪙</button><p class="qinfo" style="text-align:center;margin:2px 0 6px">Ускорений на сегодня: '+me.skips_left+' из 3</p>':(me.skips_left===0?'<p class="qinfo" style="text-align:center;margin:2px 0 6px">Ускорения на сегодня закончились</p>':'')):'<button class="b pulse" id="rGo">⚔️ В бой · 1 минута</button>';
+    else{h+=nx?'<button class="b" disabled>⏳ Следующая попытка через '+raidLeft(nx)+'</button>'+((me.skips_left||0)>0?'<button class="b" id="rSk">⏩ Ускорить сейчас · '+raidFmt(raidSkipCost(s,nx))+' 🪙</button><p class="qinfo" style="text-align:center;margin:2px 0 6px">Ускорений на сегодня: '+me.skips_left+' из 3</p>':(me.skips_left===0?'<p class="qinfo" style="text-align:center;margin:2px 0 6px">Ускорения на сегодня закончились</p>':'')):'<button class="b pulse" id="rGo">⚔️ В бой · 90 секунд</button>';
       if(me.best>0)h+='<button class="b alt" id="rAuto"'+(nx?' disabled':'')+'>⚡ Автобой · ~'+raidFmt(me.best*.9*VX)+' урона · '+raidFmt(raidAutoCost(s))+' 🪙</button>';
       else h+='<p class="qinfo" style="text-align:center;margin:4px 0">Автобой откроется после твоего первого боя в этом рейде.</p>'}
     h+='<div class="sec" style="margin:12px 0 6px">УМЕНИЯ БОССА</div><div class="rdab">'+B.ab.map(function(a,i){return '<div'+(i===2&&!rg?' class="off"':'')+'><b>'+a[0]+(i===2?' · ярость':'')+'</b><span>'+a[1]+'</span></div>'}).join('')+'<div><b>Призыв: '+B.mn+'</b><span>двое помощников; пока они живы, босс получает на 30% меньше урона</span></div></div>';
@@ -2715,7 +2715,7 @@ function showRaid(noFetch){setMode('clan');hud();
 /* --- бой --- */
 function startRaidFight(t){var s=t.stage,ch=Math.min(CAMP.length,[3,8,13,18,23][s-1]||5),b=campCfg(ch,10);hideScreen();startRound();st.cfg=b;st.hpm=b.hpm;
   duelInit({ch:ch,lv:10,waves:0,boss:true});st.dboss=false;st.dch=1;st.shield=Math.min(6,Math.round(A('sh')));
-  st.raid={tok:t.token,s:s,l:t.lvl,hp:t.hp,max:t.hp_max,dmg:0,t:60,kills:0,cap:t.cap||30000};raidEdm();
+  st.raid={tok:t.token,s:s,l:t.lvl,hp:t.hp,max:t.hp_max,dmg:0,t:90,kills:0,cap:t.cap||30000};raidEdm();
   newBag();dealHand();st.fx=[{x:W/2,y:H*.3,t:0,txt:RAID_B[s-1].n,col:'#ff6b6b',big:1}];hud()}
 function raidEdm(){var R=st.raid;st.cfg.edm=st.dmax*(.035+.005*(R.l-1))*(1+.2*(R.s-1))/1.9}
 function raidSpawn(){var R=st.raid,B=RAID_B[R.s-1];dspawn({id:'rb'+R.s+(R.l>=6?'r':''),name:B.n+' · ур. '+raidGl(R.s,R.l),e:B.e,hp:100,sp:28,r:52},true,{x:W*.72,y:H*.64});
