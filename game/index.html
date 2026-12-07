@@ -1307,7 +1307,7 @@ var TIPS={
   {sel:'#skills',t:'Перезарядка',x:'После заклинания короткая пауза, а у каждого заклинания своя перезарядка: она идёт сама. Лечение перезаряжается долго, так что береги его на трудный момент.'},
   {sel:'#xit',t:'Выход из боя',x:'Крестик в углу выводит из боя. Удачи, Хранитель!'}],
  result:[{t:'Итог боя',x:'Награды уже на твоём счету. Проиграл? Не страшно: улучши дракона во вкладке «Дракон», открой сундук в магазине и попробуй ещё раз.'}],
- dragon_s:[{t:'Статы дракона',x:'Сила, Здоровье и Броня улучшаются за золото, максимум до 50 уровня. Осколки артефактов тоже дают небольшую добавку ко всем трём.'}],
+ dragon_s:[{t:'Статы дракона',x:'Сила, Здоровье и Броня улучшаются за золото, максимум до 100 уровня. Осколки артефактов тоже дают небольшую добавку ко всем трём.'}],
  dragon_p:[{t:'Навыки',x:'Навыки открываются с уровнем дракона и улучшаются за самоцветы 💎. Это постоянные бонусы к бою.'}],
  dragon_a:[{t:'Артефакты',x:'Артефакты собираются из осколков, которые падают за победы (в Искушениях не больше 8 осколков в день). Собрал все части, и артефакт готов: надень его. Лишние осколки улучшают артефакт. Новые ячейки открываются с уровнем дракона.'}],
  dragon_z:[{t:'Заклинания',x:'Это заклинания, которые у тебя уже открыты. Нажми на любое, чтобы прочитать, что оно делает, и улучшить. Новые выпадают из сундуков в магазине. В бою заклинание можно использовать снова, когда пройдёт его перезарядка.'}],
@@ -1737,8 +1737,8 @@ var PSLV={fire:5,wis:8,crit:10,regen:15,paw:20,rage:25,thorns:30,hunter:35,critd
 var DST=[{k:'s',n:'Сила',ic:'swords',d:'Больше урона от огня дракона и заклинаний',v:function(l){return Math.round(100*(1+.025*bLv('tower')+.04*bLv('lair')+.06*dsEl('s',l)+.01*shT()+A('dmg')))+' силы'}},
  {k:'h',n:'Здоровье',ic:'heart',d:'Дракон дольше держится в дуэлях',v:function(l){return Math.round((100+dLevel().l+5*bLv('spring')+10*bLv('lair')+10*dsEl('h',l)+shT())*(1+A('hp')))+' здоровья'}},
  {k:'a',n:'Броня',ic:'shield',d:'Враги наносят дракону меньше урона',v:function(l){var a=Math.round(100*Math.min(.6,.04*dsEl('a',l)+.005*shT()+.015*bLv('lair')+A('arm')));return a+' брони'}}];
-var DSMAX=50,DSK={s:.5,h:.6,a:.125};function dsEl(k,l){return Math.min(l,10)+Math.max(0,l-10)*(DSK[k]||.5)}
-function dsCost(l){return l<10?Math.round(80*Math.pow(1.7,l)):Math.round(80*Math.pow(1.7,9)*Math.pow(1.1,l-9))}
+var DSMAX=100,DSK={s:.5,h:.6,a:5/90};function dsEl(k,l){return Math.min(l,10)+Math.max(0,l-10)*(DSK[k]||.5)}
+function dsCost(l){return l<10?Math.round(80*Math.pow(1.7,l)):l<50?Math.round(80*Math.pow(1.7,9)*Math.pow(1.1,l-9)):Math.round(80*Math.pow(1.7,9)*Math.pow(1.1,41)*Math.pow(1.03,l-50))}
 function dsPower(){return dLevel().l*5+100+dsL('s')*60+dsL('h')*50+dsL('a')*40}
 
 var ARTIMG={"fang": "assets/45258d0320.webp", "scale": "assets/92cab1976a.webp", "heart": "assets/1abc3da80f.webp", "clover": "assets/6a7e39b5d1.webp", "sand": "assets/52d469a9b6.webp", "stone": "assets/a343e3fca9.webp", "amulet": "assets/77f4c309af.webp", "clock": "assets/a446774ec4.webp", "spear": "assets/ec4cc378d4.webp", "seal": "assets/b4da3eeb4d.webp", "feather": "assets/530e3d78f6.webp", "eye": "assets/598b4f93ac.webp", "crown": "assets/9e6ab82063.webp"},PSIMG={"fire": "assets/b421ae4a55.webp", "crit": "assets/68450137e8.webp", "critdmg": "assets/f8362d7f22.webp", "rage": "assets/d8c684bc18.webp", "echo": "assets/5b58495397.webp", "regen": "assets/124b68e1e5.webp", "thorns": "assets/c30c6b1160.webp", "revive": "assets/fd0ee52b5e.webp", "aura": "assets/662fc63716.webp", "vamp": "assets/a4b978eb94.webp", "hunter": "assets/6ffb27640f.webp", "wis": "assets/1bc98ae089.webp"};
