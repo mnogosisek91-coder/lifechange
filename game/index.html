@@ -830,7 +830,7 @@ function tMin(ms){return Math.max(0,Math.ceil(ms/6e4))}
 /* дневной турнир 1 на 1: запись 20 мин в 13:00 и 19:00, затем 3 раунда по 10 мин, потом итоги */
 var D1_RW=[{gold:500,gems:3},{gold:350,gems:2},{gold:250,gems:1},{gold:150,gems:0}],D1_R=7,D1_WAIT=7000;
 /* 7 лиг по боевой мощи */
-var LGIMG=["assets/53d90a0a88.webp","assets/eacd93ab8f.webp","assets/051f3034d7.webp","assets/bdf4b80e62.webp","assets/9afa7e4cca.webp","assets/fb3d075624.webp","assets/88587e6184.webp"],LG=[{n:'Бронзовая',min:0},{n:'Серебряная',min:600},{n:'Золотая',min:1400},{n:'Платиновая',min:2500},{n:'Алмазная',min:3800},{n:'Древних драконов',min:5500},{n:'Легенд',min:7500}];
+var LGIMG=["assets/53d90a0a88.webp","assets/eacd93ab8f.webp","assets/051f3034d7.webp","assets/bdf4b80e62.webp","assets/9afa7e4cca.webp","assets/fb3d075624.webp","assets/88587e6184.webp"],LG=[{n:'Бронзовая',min:0},{n:'Серебряная',min:1200},{n:'Золотая',min:2700},{n:'Платиновая',min:4800},{n:'Алмазная',min:7300},{n:'Древних драконов',min:10600},{n:'Легенд',min:14400}];
 function leagueOf(pw){var k=0;LG.forEach(function(g,i){if((pw||0)>=g.min)k=i});return {n:LG[k].n,k:k}}
 function lgIc(k){return '<img class="lgi" alt="" src="'+LGIMG[Math.max(0,Math.min(6,k|0))]+'">'}
 function d1Info(){var now=new Date(),D=P.tDbg&&P.tDbg.d1;
@@ -2442,7 +2442,7 @@ function showLeagues(){var L=document.getElementById('lgs')||mkLay('lgs','l2'),r
     document.getElementById('lgsX').onclick=function(){L.classList.remove('on')};
     [].forEach.call(L.querySelectorAll('[data-lg]'),function(x){x.onclick=function(){var k=+x.dataset.lg;open=open===k?-1:k;var sb=L.querySelector('.lb'),sc=sb?sb.scrollTop:0;draw();var nb=L.querySelector('.lb');if(nb)nb.scrollTop=sc}})}
   draw();
-  if(real)plCl.rpc('g_leagues').then(function(q){if(q&&!q.error&&q.data){D=q.data;err=''}else err='Список игроков появится после обновления сервера';if(L.classList.contains('on'))draw()}).catch(function(){err='Нет связи';if(L.classList.contains('on'))draw()})}
+  if(real)plCl.rpc('g_leagues').then(function(q){if(q&&!q.error&&q.data){D=q.data;err='';try{var Ls=D.list||[],sm=(D.counts||[]).reduce(function(x,y){return x+(+y||0)},0);Ls.forEach(function(u){if(u.pw!=null)u.lk=leagueOf(u.pw).k});if(Ls.length&&Ls.length>=sm){var c=[0,0,0,0,0,0,0];Ls.forEach(function(u){c[u.lk]++});D.counts=c}}catch(e){}}else err='Список игроков появится после обновления сервера';if(L.classList.contains('on'))draw()}).catch(function(){err='Нет связи';if(L.classList.contains('on'))draw()})}
 function showFriends(){var L=document.getElementById('frl')||mkLay('frl'),real=RELEASE&&PLATST&&plCl;
   function draw(){var inc=FR.inc||[],fr=(FR.fr||[]).slice().sort(function(a,b){return (b.online-a.online)||(b.level-a.level)}),out=FR.out||[];
     var h=inc.map(function(r){return '<div class="onreq"><b>🤝 '+sEsc(r.name)+' (ур. '+r.level+') хочет дружить</b><div class="fqr"><button class="b" data-y="'+r.id+'">Принять</button><button class="g" data-n="'+r.id+'">Отклонить</button></div></div>'}).join('');if(real){
