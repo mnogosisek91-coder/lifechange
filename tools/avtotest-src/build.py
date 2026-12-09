@@ -3,7 +3,7 @@
 import json, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from signs import S, GROUP
-import q1, q2, q3, q4
+import q1, q2, q3, q4, q5
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'avtotest', 'app', 'q')
 TOPICS = [
@@ -26,7 +26,7 @@ def add(topic, ru, uz, a, c, er, eu, img=None, ref=None):
     assert 0 <= c < len(a) and len(a) >= 2, ru
     data[topic].append({'q': [ru, uz], 'a': [[x[0], x[1]] for x in a], 'c': c, 'e': [er, eu], 'img': img, 'ref': ref})
 
-for mod in (q1, q2, q3, q4):
+for mod in (q1, q2, q3, q4, q5):
     for t, ru, uz, a, c, er, eu, img, ref in mod.Q:
         add(t, ru, uz, a, c, er, eu, img, ref)
 
@@ -44,7 +44,7 @@ for sid, (g, nru, nuz) in S.items():
     add('signs', f'Какой знак называется «{nru}»?', f"Qaysi belgi «{nuz}» deb ataladi?", [(f'sign:{x}', f'sign:{x}') for x in opts], opts.index(sid),
         f'Знак {sid} «{nru}».', f"{sid} «{nuz}» belgisi.", None, 'Прил. 1')
     # 3) к какой группе относится
-    gs = ['warn', 'prio', 'proh', 'mand', 'info']; gs.remove(g); rnd.shuffle(gs); og = [g] + gs[:2]; rnd.shuffle(og)
+    gs = list(GROUP); gs.remove(g); rnd.shuffle(gs); og = [g] + gs[:2]; rnd.shuffle(og)
     add('signs', 'К какой группе относится этот знак?', 'Bu belgi qaysi guruhga kiradi?', [GROUP[x] for x in og], og.index(g),
         f'Знак {sid} «{nru}» — {GROUP[g][0].lower()}.', f"{sid} «{nuz}» belgisi — {GROUP[g][1].lower()}.", f'sign:{sid}', 'Прил. 1')
 
