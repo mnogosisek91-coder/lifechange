@@ -4450,7 +4450,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 
 <script id="lcAI" src="js/lcAI.js?v=bc86ac0a"></script>
 <script id="lcMind" src="js/lcMind.js?v=85c1246a"></script>
-<script id="lcGroups" src="js/lcGroups.js?v=aa989619"></script>
+<script id="lcGroups" src="js/lcGroups.js?v=fbd2600f"></script>
 <script id="lcFreeLine">
 // ===================== Плашка «Все челленджи бесплатно» под заголовками 6 старых групп (только для бесплатного тарифа) =====================
 (function(){
@@ -6102,5 +6102,21 @@ async function dropChallenge(k) {
   window.installApp = installApp = function(){ try { closeModal('moreModal'); } catch(e) {} render(); openModal('installModal'); };
 })();
 </script>
+<script>/* вход для тренажёра автотеста: /?auth=avtotest → окно входа → обратно в тренажёр */
+(function(){ try {
+  var q = new URLSearchParams(location.search); if (q.get('auth') !== 'avtotest') return;
+  var lang = q.get('lang') === 'uz' ? 'uz' : 'ru';
+  var go = function(){ location.replace('/avtotest/app/?lang=' + lang); };
+  var n = 0, t = setInterval(function(){
+    n++; if (typeof sb === 'undefined' || !sb || !sb.auth || typeof openModal !== 'function') { if (n > 150) clearInterval(t); return; }
+    clearInterval(t);
+    sb.auth.onAuthStateChange(function(ev, s){ if (s && s.user) go(); });
+    sb.auth.getSession().then(function(r){
+      if (r && r.data && r.data.session) return go();
+      try { var e = document.getElementById('authNotice'); e.textContent = lang === 'uz' ? "Avtotest trenajyorini ochish uchun kiring yoki profil yarating." : 'Чтобы открыть тренажёр автотеста, войдите или создайте профиль.'; e.style.display = 'block'; } catch(_){}
+      openModal('authModal');
+    });
+  }, 100);
+} catch(e){} })();</script>
 </body>
 </html>
