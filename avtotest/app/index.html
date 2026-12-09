@@ -38,7 +38,7 @@ h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 10px}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--muted)}
 .timer{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
 .dots{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}.dots i{width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}.dots i.c{background:var(--acc2)}.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}
-.pic{display:flex;justify-content:center;margin:4px 0 12px}.pic svg{width:170px;height:170px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}.pic svg.wide{width:100%;max-width:420px;height:auto}
+.pic{display:flex;justify-content:center;margin:4px 0 12px}.pic svg{width:170px;height:170px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}.pic svg.wide{width:100%;max-width:420px;height:auto}.pic svg.scene{max-width:330px;border-radius:14px}
 .qt{font-size:17px;font-weight:650;line-height:1.4;margin:0 0 12px}
 .opts{display:flex;flex-direction:column;gap:8px}.opts.img{flex-direction:row;flex-wrap:wrap;justify-content:center}
 .op{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;color:var(--text);font:inherit;font-size:15px;line-height:1.35;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
@@ -303,8 +303,42 @@ function mk(code){
   if (code==='stop') { s += solid(120)+`<rect x="122" y="40" width="106" height="7" fill="#f5f5f5"/>`; }
   return sv(s + me, '0 0 240 160', 'wide');
 }
+/* ───────── ситуации на перекрёстке (вид сверху) ───────── */
+const SC_COL = {A:'#e03131', B:'#1f6feb', C:'#f59f00', D:'#2f9e44'};
+const SC_ROT = {s:0, w:90, n:180, e:270};
+function scRot(x, y, d){ const a = SC_ROT[d]*Math.PI/180, dx = x-120, dy = y-120; return [120 + dx*Math.cos(a) - dy*Math.sin(a), 120 + dx*Math.sin(a) + dy*Math.cos(a)]; }
+const SC_PATH = {s:'M140 168 L140 8', r:'M140 168 L140 152 Q140 140 152 140 L232 140', l:'M140 168 L140 124 Q140 100 116 100 L8 100'};
+function scene(o){
+  const arms = o.arms || 'nesw';
+  let s = `<rect width="240" height="240" fill="#6b7f5a"/>`;
+  const road = d => { const r = {n:[80,0,80,82], s:[80,158,80,82], w:[0,80,82,80], e:[158,80,82,80]}[d]; return `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="#3b4250"/>`; };
+  s += `<rect x="78" y="78" width="84" height="84" fill="#3b4250"/>` + [...arms].map(road).join('');
+  // осевые прерывистые
+  for (const d of arms) s += `<g transform="rotate(${SC_ROT[d]} 120 120)">${[0,1,2].map(i=>`<rect x="119" y="${170+i*24}" width="2" height="12" fill="#f5f5f5"/>`).join('')}</g>`;
+  if (o.tram) { const v = o.tram==='ns'; s += v ? `<rect x="114" y="0" width="2" height="240" fill="#999"/><rect x="124" y="0" width="2" height="240" fill="#999"/>` : `<rect x="0" y="114" width="240" height="2" fill="#999"/><rect x="0" y="124" width="240" height="2" fill="#999"/>`; }
+  if (o.zebra) for (const d of o.zebra) s += `<g transform="rotate(${SC_ROT[d]} 120 120)">${[0,1,2,3,4,5].map(i=>`<rect x="${83+i*13}" y="166" width="8" height="14" fill="#f5f5f5"/>`).join('')}</g>`;
+  // знаки и светофоры у правого края подхода
+  for (const g of (o.signs||[])) { const [x,y] = scRot(172, 186, g.d); s += `<g transform="translate(${x-15},${y-15}) scale(.3)">${SIGN[g.id] ? SIGN[g.id]() : ''}</g>`; }
+  for (const g of (o.tl||[])) { const [x,y] = scRot(172, 186, g.d); const on = c => g.c===c; s += `<g transform="translate(${x-7},${y-19})"><rect width="14" height="38" rx="4" fill="#111" stroke="#fff" stroke-width="1"/><circle cx="7" cy="8" r="4.5" fill="${on('r')?'#ff3b3b':'#333'}"/><circle cx="7" cy="19" r="4.5" fill="${on('y')?'#f6c400':'#333'}"/><circle cx="7" cy="30" r="4.5" fill="${on('g')?'#20c25a':'#333'}"/></g>`; }
+  // пути и машины
+  for (const c of (o.cars||[])) {
+    const col = SC_COL[c.l] || '#888';
+    const p = c.t==='tram' ? 'M120 160 L120 8' : SC_PATH[c.m];
+    s += `<g transform="rotate(${SC_ROT[c.d]} 120 120)"><path d="${p}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="6 4" opacity=".95"/>`;
+    const end = {s:[140,4,0], r:[236,140,90], l:[4,100,-90]}[c.t==='tram'?'s':c.m];
+    s += head(c.t==='tram'?120:end[0], end[1], end[2], col, .55);
+    if (c.t==='tram') s += `<rect x="111" y="166" width="18" height="52" rx="4" fill="${col}" stroke="#fff" stroke-width="1.5"/><rect x="114" y="170" width="12" height="8" fill="#cfe"/>`;
+    else s += `<g transform="translate(140,192)"><rect x="-10" y="-17" width="20" height="34" rx="6" fill="${col}" stroke="#fff" stroke-width="1.5"/><rect x="-7" y="-10" width="14" height="7" rx="2" fill="#cfe3ff"/><rect x="-7" y="8" width="14" height="5" rx="2" fill="#cfe3ff" opacity=".7"/></g>`;
+    s += `</g>`;
+    const [lx,ly] = scRot(c.t==='tram'?140:120, c.t==='tram'?214:212, c.d);
+    s += `<circle cx="${lx}" cy="${ly}" r="9" fill="#fff" stroke="${col}" stroke-width="2.5"/><text x="${lx}" y="${ly+4.5}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="#111">${c.l}</text>`;
+  }
+  for (const p of (o.peds||[])) { const [x,y] = scRot(p.x||100, 173, p.d); s += man(x, y, .7, '#ffd43b'); }
+  return sv(s, '0 0 240 240', 'wide scene');
+}
 function pic(img){
   if (!img) return '';
+  if (img.startsWith('x:')) return scene(JSON.parse(img.slice(2)));
   const [k,v] = img.split(':');
   if (k==='sign' && SIGN[v]) return sv(SIGN[v]());
   if (k==='tl') return tl(v);
@@ -314,7 +348,7 @@ function pic(img){
 const isImgOpt = s => typeof s==='string' && s.startsWith('sign:');
 
 /* ───────── данные ───────── */
-const DATA_V = '8353ef5c10'; // версия базы: проставляет tools/avtotest-src/build.py (sw.js кэширует json навсегда по полному URL)
+const DATA_V = '1ae468a8d4'; // версия базы: проставляет tools/avtotest-src/build.py (sw.js кэширует json навсегда по полному URL)
 let IDX = null; const CACHE = {};
 async function loadIndex(){ if (!IDX) IDX = await (await fetch('q/index.json?v='+DATA_V)).json(); return IDX; }
 async function loadTopic(id){ if (!CACHE[id]) CACHE[id] = await (await fetch('q/'+id+'.json?v='+DATA_V)).json(); return CACHE[id]; }

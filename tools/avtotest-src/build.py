@@ -3,7 +3,7 @@
 import json, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from signs import S, GROUP
-import q1, q2, q3, q4, q5, q6, q7, q8
+import q1, q2, q3, q4, q5, q6, q7, q8, scenes
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'avtotest', 'app', 'q')
 TOPICS = [
@@ -14,6 +14,7 @@ TOPICS = [
  ('pass', 'Обгон', "Quvib o'tish"),
  ('stop', 'Остановка и стоянка', "To'xtash va to'xtab turish"),
  ('cross', 'Перекрёстки и манёвры', 'Chorrahalar va manyovrlar'),
+ ('inter', 'Ситуации на перекрёстках (картинки)', "Chorrahalardagi vaziyatlar (rasmlar)"),
  ('rail', 'Пешеходы, переезды, магистрали', "Piyodalar, kesishmalar, magistrallar"),
  ('tow', 'Свет, сигналы, буксировка, перевозки', "Yorug'lik, signallar, shatakka olish, tashish"),
  ('duty', 'Обязанности водителя', 'Haydovchining majburiyatlari'),
@@ -26,7 +27,7 @@ def add(topic, ru, uz, a, c, er, eu, img=None, ref=None):
     assert 0 <= c < len(a) and len(a) >= 2, ru
     data[topic].append({'q': [ru, uz], 'a': [[x[0], x[1]] for x in a], 'c': c, 'e': [er, eu], 'img': img, 'ref': ref})
 
-for mod in (q1, q2, q3, q4, q5, q6, q7, q8):
+for mod in (q1, q2, q3, q4, q5, q6, q7, q8, scenes):
     for t, ru, uz, a, c, er, eu, img, ref in mod.Q:
         add(t, ru, uz, a, c, er, eu, img, ref)
 
