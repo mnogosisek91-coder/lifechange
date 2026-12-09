@@ -91,6 +91,9 @@ const arrow = (d, w=9) => `<path d="${d}" fill="none" stroke="${WH}" stroke-widt
 const head = (x,y,ang,c=WH,s=1) => `<polygon points="0,-11 10,5 -10,5" fill="${c}" transform="translate(${x},${y}) rotate(${ang}) scale(${s})"/>`;
 const slash = `<line x1="22" y1="22" x2="78" y2="78" stroke="${RED}" stroke-width="8"/>`;
 const car = (x,y,c) => `<g transform="translate(${x},${y})"><rect x="-9" y="-6" width="18" height="16" rx="4" fill="${c}"/><rect x="-6" y="-12" width="12" height="8" rx="3" fill="${c}"/><rect x="-11" y="8" width="5" height="6" rx="1.5" fill="${c}"/><rect x="6" y="8" width="5" height="6" rx="1.5" fill="${c}"/></g>`;
+const man = (x,y,s=1,c=BLK) => `<g transform="translate(${x},${y}) scale(${s})" fill="${c}" stroke="${c}"><circle cx="0" cy="-20" r="5" stroke="none"/><path d="M0 -13 L-2 2 M-2 2 L-9 16 M-2 2 L6 16 M-1 -10 L-10 -2 M-1 -10 L8 -4" stroke-width="4.5" stroke-linecap="round" fill="none"/></g>`;
+const bike = (x,y,s=1,c=BLK) => `<g transform="translate(${x},${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round"><circle cx="-13" cy="6" r="9"/><circle cx="13" cy="6" r="9"/><path d="M-13 6 L-4 -8 L9 -8 L13 6 M-4 -8 L1 6 L9 -8 M-7 -12 L-1 -12 M9 -8 L7 -14 L12 -14"/></g>`;
+const truck = (x,y,c) => `<g transform="translate(${x},${y})" fill="${c}"><rect x="-17" y="-12" width="22" height="18" rx="2"/><path d="M7 -6 L14 -6 L18 0 L18 6 L7 6 Z"/><circle cx="-10" cy="9" r="4.5"/><circle cx="12" cy="9" r="4.5"/></g>`;
 const SIGN = {
  '1.1': () => tri(`<g stroke="${BLK}" stroke-width="4"><line x1="30" y1="72" x2="30" y2="44"/><line x1="50" y1="72" x2="50" y2="44"/><line x1="70" y1="72" x2="70" y2="44"/></g><rect x="24" y="48" width="52" height="7" fill="${BLK}"/><rect x="24" y="61" width="52" height="7" fill="${BLK}"/>`),
  '1.6': () => tri(`<rect x="45" y="34" width="10" height="44" fill="${BLK}"/><rect x="26" y="52" width="48" height="10" fill="${BLK}"/>`),
@@ -139,6 +142,35 @@ const SIGN = {
  '5.19.1': () => sqB(`<rect x="44" y="34" width="12" height="52" fill="${WH}"/><rect x="24" y="22" width="52" height="12" fill="${RED}"/>`),
  '5.22': () => `<rect x="3" y="24" width="94" height="52" rx="5" fill="${WH}" stroke="${BLK}" stroke-width="3"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${BLK}">TOSHKENT</text>`,
  '5.23': () => `<rect x="3" y="24" width="94" height="52" rx="5" fill="${WH}" stroke="${BLK}" stroke-width="3"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${BLK}">TOSHKENT</text><line x1="10" y1="72" x2="90" y2="28" stroke="${RED}" stroke-width="6"/>`,
+ '1.3.1': () => `<g transform="rotate(45 50 50)"><rect x="12" y="43" width="76" height="14" fill="${WH}" stroke="${RED}" stroke-width="3"/><rect x="43" y="12" width="14" height="76" fill="${WH}" stroke="${RED}" stroke-width="3"/><rect x="45" y="45" width="10" height="10" fill="${WH}"/></g><g transform="rotate(45 50 50)"><rect x="16" y="45" width="10" height="10" fill="${RED}"/><rect x="74" y="45" width="10" height="10" fill="${RED}"/><rect x="45" y="16" width="10" height="10" fill="${RED}"/><rect x="45" y="74" width="10" height="10" fill="${RED}"/></g>`,
+ '1.4.1': () => `<rect x="30" y="3" width="40" height="94" fill="${WH}" stroke="#333" stroke-width="2"/><g fill="${RED}"><polygon points="30,30 70,14 70,26 30,42"/><polygon points="30,58 70,42 70,54 30,70"/><polygon points="30,86 70,70 70,82 30,97 30,97"/></g>`,
+ '1.12.1': () => tri(`<path d="M44 80 L44 68 Q44 62 50 60 Q58 57 58 50 Q58 44 50 42 Q44 40 44 36" fill="none" stroke="${BLK}" stroke-width="6" stroke-linecap="round"/>${head(46,31,-20,BLK,.75)}`),
+ '1.13': () => tri(`<polygon points="22,46 78,80 22,80" fill="${BLK}"/><text x="58" y="56" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${BLK}">10%</text>`),
+ '1.14': () => tri(`<polygon points="78,46 78,80 22,80" fill="${BLK}"/><text x="42" y="56" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${BLK}">10%</text>`),
+ '1.16': () => tri(`<path d="M20 78 Q30 60 40 78 Q50 60 60 78 Q70 60 80 78 Z" fill="${BLK}"/>`),
+ '1.20': () => tri(`<g transform="translate(0,4)">${man(52,56,1)}</g><g fill="${BLK}"><rect x="28" y="76" width="8" height="5"/><rect x="40" y="76" width="8" height="5"/><rect x="52" y="76" width="8" height="5"/><rect x="64" y="76" width="8" height="5"/></g>`),
+ '1.21': () => tri(`${man(42,62,.9)}${man(60,66,.75)}`),
+ '1.29': () => tri(`<path d="M26 80 L26 60 Q26 38 50 38 Q74 38 74 60 L74 80 L64 80 L64 62 Q64 48 50 48 Q36 48 36 62 L36 80 Z" fill="${BLK}"/>`),
+ '1.32': () => tri(`${car(38,72,BLK).replace('translate(38,72)','translate(38,72) scale(.8)')}${car(62,72,BLK).replace('translate(62,72)','translate(62,72) scale(.8)')}${car(50,52,BLK).replace('translate(50,52)','translate(50,52) scale(.8)')}`),
+ '2.3.2': () => tri(`<rect x="45" y="32" width="10" height="46" fill="${BLK}"/><rect x="50" y="52" width="24" height="6" fill="${BLK}"/>`),
+ '2.3.3': () => tri(`<rect x="45" y="32" width="10" height="46" fill="${BLK}"/><rect x="26" y="52" width="24" height="6" fill="${BLK}"/>`),
+ '3.4': () => circR(truck(52,50,BLK)),
+ '3.9': () => circR(bike(50,50,1.1)),
+ '3.10': () => circR(man(50,56,1.3)),
+ '3.14': () => circR(`<text x="50" y="58" text-anchor="middle" font-family="Arial" font-weight="800" font-size="22" fill="${BLK}">2.5</text>${head(24,50,-90,BLK,.6)}${head(76,50,90,BLK,.6)}`),
+ '3.16': () => circR(`${car(50,36,BLK).replace('translate(50,36)','translate(50,36) scale(.8)')}<text x="50" y="74" text-anchor="middle" font-family="Arial" font-weight="800" font-size="20" fill="${BLK}">70m</text>`),
+ '3.22': () => circR(truck(36,50,RED).replace('translate(36,50)','translate(36,50) scale(.8)')+car(66,48,BLK)),
+ '3.26': () => circR(`<path d="M26 44 L40 44 L62 30 L62 70 L40 56 L26 56 Z" fill="${BLK}"/>${slash}`),
+ '3.29': () => `<circle cx="50" cy="50" r="43" fill="${BLU}" stroke="${RED}" stroke-width="9"/><line x1="23" y1="23" x2="77" y2="77" stroke="${RED}" stroke-width="8"/><rect x="34" y="30" width="7" height="40" fill="${WH}"/>`,
+ '3.30': () => `<circle cx="50" cy="50" r="43" fill="${BLU}" stroke="${RED}" stroke-width="9"/><line x1="23" y1="23" x2="77" y2="77" stroke="${RED}" stroke-width="8"/><rect x="28" y="30" width="7" height="40" fill="${WH}"/><rect x="39" y="30" width="7" height="40" fill="${WH}"/>`,
+ '4.5': () => circB(bike(50,50,1.15,WH)),
+ '4.6': () => circB(man(50,56,1.3,WH)),
+ '4.8': () => `<circle cx="50" cy="50" r="46" fill="${BLU}" stroke="${WH}" stroke-width="2.5"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="${WH}">50</text><line x1="20" y1="80" x2="80" y2="20" stroke="${RED}" stroke-width="7"/>`,
+ '5.12': () => sqB(`<rect x="22" y="26" width="56" height="44" rx="8" fill="${WH}"/><rect x="28" y="32" width="44" height="18" rx="3" fill="${BLU}"/><circle cx="34" cy="72" r="6" fill="${WH}"/><circle cx="66" cy="72" r="6" fill="${WH}"/>`),
+ '5.14': () => sqB(`<rect x="16" y="56" width="68" height="18" rx="4" fill="${YEL}"/><text x="50" y="71" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${BLK}">TAXI</text>${car(50,38,WH)}`),
+ '5.16.1': () => sqB(`<polygon points="50,14 88,84 12,84" fill="${WH}"/>${man(50,62,1.05)}<g fill="${BLK}"><rect x="30" y="78" width="7" height="4"/><rect x="42" y="78" width="7" height="4"/><rect x="54" y="78" width="7" height="4"/><rect x="66" y="78" width="7" height="4"/></g>`),
+ '5.24': () => `<rect x="3" y="24" width="94" height="52" rx="5" fill="${BLU}" stroke="${WH}" stroke-width="3"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${WH}">CHIRCHIQ</text>`,
+ '5.33': () => sqB(`<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${WH}">STOP</text><rect x="16" y="58" width="68" height="9" fill="${WH}"/><g fill="${WH}"><rect x="47" y="72" width="6" height="12"/></g>`)
 };
 function tl(code){
   const on = {r:code.includes('r'),y:code.includes('y'),g:code.includes('g')};
@@ -173,7 +205,7 @@ function pic(img){
 const isImgOpt = s => typeof s==='string' && s.startsWith('sign:');
 
 /* ───────── данные ───────── */
-const DATA_V = '9a6b83b944'; // версия базы: проставляет tools/avtotest-src/build.py (sw.js кэширует json навсегда по полному URL)
+const DATA_V = '86874949e8'; // версия базы: проставляет tools/avtotest-src/build.py (sw.js кэширует json навсегда по полному URL)
 let IDX = null; const CACHE = {};
 async function loadIndex(){ if (!IDX) IDX = await (await fetch('q/index.json?v='+DATA_V)).json(); return IDX; }
 async function loadTopic(id){ if (!CACHE[id]) CACHE[id] = await (await fetch('q/'+id+'.json?v='+DATA_V)).json(); return CACHE[id]; }
