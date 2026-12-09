@@ -42,7 +42,7 @@
     + '.season-banner svg{width:24px;height:22px;flex:none;filter:drop-shadow(0 0 6px rgba(251,146,60,.8))}'
     + '.season-banner button{background:none;border:none;color:#fed7aa;font-size:1.1rem;cursor:pointer;flex:none}'
     + 'body[data-season] h1{background:linear-gradient(180deg,#fef3c7,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}'
-    + 'body[data-season] .page-banner{background:rgba(13,10,26,.28)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}body[data-season] .page-banner::before{display:none}body[data-season] .hero-section h1{filter:drop-shadow(0 2px 8px rgba(0,0,0,.95))}body[data-season] .hero-section p{text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)}'
+    + 'body[data-season] .page-banner{background:rgba(13,10,26,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}body[data-season] .page-banner::before{display:none}body[data-season] .hero-section h1{filter:drop-shadow(0 2px 8px rgba(0,0,0,.95))}body[data-season] .hero-section p{text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)}'
     + 'body[data-season] .card,body[data-season] .pcard{border-color:rgba(249,115,22,.35)}'
     + 'body[data-season] .logo::after{content:"";display:inline-block;width:26px;height:24px;margin-left:8px;vertical-align:middle;background:' + enc(SVG.pumpkin) + ' center/contain no-repeat;filter:drop-shadow(0 0 5px rgba(251,146,60,.7))}'
     + '.season-layer{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}'
