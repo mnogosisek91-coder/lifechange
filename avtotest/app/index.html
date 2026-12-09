@@ -266,6 +266,13 @@ const SIGN = {
  'oz.doctor': () => `<rect x="10" y="10" width="80" height="80" fill="${BLU}"/><circle cx="50" cy="50" r="36" fill="${WH}"/><rect x="43" y="26" width="14" height="48" fill="${RED}"/><rect x="26" y="43" width="48" height="14" fill="${RED}"/>`,
  'oz.disabled': () => `<rect x="10" y="10" width="80" height="80" fill="${YEL}"/>${chair(50,52,1.15)}`,
  'oz.danger': () => `<rect x="4" y="30" width="92" height="40" fill="${WH}" stroke="${BLK}" stroke-width="3"/><rect x="40" y="30" width="56" height="40" fill="#f28c00" stroke="${BLK}" stroke-width="3"/><text x="68" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${BLK}">1203</text>`,
+ '7.2.2': () => tab(`<line x1="24" y1="68" x2="24" y2="36" stroke="${BLK}" stroke-width="3"/>${head(24,33,0,BLK,.55)}<text x="60" y="58" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${BLK}">15 m</text>`),
+ '7.2.3': () => tab(`<line x1="24" y1="32" x2="24" y2="64" stroke="${BLK}" stroke-width="3"/>${head(24,67,180,BLK,.55)}<text x="60" y="58" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${BLK}">15 m</text>`),
+ '7.2.4': () => tab(`<line x1="50" y1="36" x2="50" y2="64" stroke="${BLK}" stroke-width="3"/>${head(50,33,0,BLK,.55)}${head(50,67,180,BLK,.55)}`),
+ '7.3.2': () => tab(`<line x1="24" y1="50" x2="74" y2="50" stroke="${BLK}" stroke-width="6"/>${head(80,50,90,BLK,.9)}`),
+ '7.3.3': () => tab(`<line x1="26" y1="50" x2="76" y2="50" stroke="${BLK}" stroke-width="6"/>${head(20,50,-90,BLK,.9)}`),
+ '7.4.9': () => tab(`<g fill="${BLK}"><path d="M16 56 L22 44 L36 40 L54 40 L64 48 L70 50 L70 58 L16 58 Z"/><circle cx="26" cy="60" r="5.5"/><circle cx="60" cy="60" r="5.5"/><rect x="78" y="38" width="10" height="14" rx="2"/><rect x="79" y="32" width="2.5" height="6"/><rect x="84.5" y="32" width="2.5" height="6"/><path d="M83 52 Q83 62 72 58" fill="none" stroke="${BLK}" stroke-width="2.5"/></g>`),
+ '7.4.10': () => tab(`<rect x="22" y="36" width="56" height="28" rx="4" fill="${YEL}" stroke="${BLK}" stroke-width="2.5"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="${BLK}">TAXI</text>`),
 };
 function tl(code){
   const on = {r:code.includes('r'),y:code.includes('y'),g:code.includes('g')};
@@ -307,7 +314,7 @@ function pic(img){
 const isImgOpt = s => typeof s==='string' && s.startsWith('sign:');
 
 /* ───────── данные ───────── */
-const DATA_V = '7e35c380a3'; // версия базы: проставляет tools/avtotest-src/build.py (sw.js кэширует json навсегда по полному URL)
+const DATA_V = '8353ef5c10'; // версия базы: проставляет tools/avtotest-src/build.py (sw.js кэширует json навсегда по полному URL)
 let IDX = null; const CACHE = {};
 async function loadIndex(){ if (!IDX) IDX = await (await fetch('q/index.json?v='+DATA_V)).json(); return IDX; }
 async function loadTopic(id){ if (!CACHE[id]) CACHE[id] = await (await fetch('q/'+id+'.json?v='+DATA_V)).json(); return CACHE[id]; }

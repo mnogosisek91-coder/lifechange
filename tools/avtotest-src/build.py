@@ -3,7 +3,7 @@
 import json, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from signs import S, GROUP
-import q1, q2, q3, q4, q5, q6
+import q1, q2, q3, q4, q5, q6, q7, q8
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'avtotest', 'app', 'q')
 TOPICS = [
@@ -26,7 +26,7 @@ def add(topic, ru, uz, a, c, er, eu, img=None, ref=None):
     assert 0 <= c < len(a) and len(a) >= 2, ru
     data[topic].append({'q': [ru, uz], 'a': [[x[0], x[1]] for x in a], 'c': c, 'e': [er, eu], 'img': img, 'ref': ref})
 
-for mod in (q1, q2, q3, q4, q5, q6):
+for mod in (q1, q2, q3, q4, q5, q6, q7, q8):
     for t, ru, uz, a, c, er, eu, img, ref in mod.Q:
         add(t, ru, uz, a, c, er, eu, img, ref)
 
@@ -47,6 +47,12 @@ for sid, (g, nru, nuz) in S.items():
     gs = list(GROUP); gs.remove(g); rnd.shuffle(gs); og = [g] + gs[:2]; rnd.shuffle(og)
     add('signs', 'К какой группе относится этот знак?', 'Bu belgi qaysi guruhga kiradi?', [GROUP[x] for x in og], og.index(g),
         f'Знак {sid} «{nru}» — {GROUP[g][0].lower()}.', f"{sid} «{nuz}» belgisi — {GROUP[g][1].lower()}.", f'sign:{sid}', 'Прил. 1')
+    # 4) какой из знаков относится к группе
+    pool = [x for x in S if S[x][0] != g]; rnd.shuffle(pool)
+    d1 = pool[0]; d2 = next(x for x in pool[1:] if S[x][0] != S[d1][0])
+    opts = [sid, d1, d2]; rnd.shuffle(opts)
+    add('signs', f'Какой из этих знаков относится к группе «{GROUP[g][0]}»?', f"Bu belgilardan qaysi biri «{GROUP[g][1]}» guruhiga kiradi?", [(f'sign:{x}', f'sign:{x}') for x in opts], opts.index(sid),
+        f'Знак {sid} «{nru}» — {GROUP[g][0].lower()}.', f"{sid} «{nuz}» belgisi — {GROUP[g][1].lower()}.", None, 'Прил. 1')
 
 os.makedirs(OUT, exist_ok=True)
 idx = {'v': 1, 'topics': []}

@@ -185,3 +185,14 @@ S.update({
  '7.19':  ('tab', 'Фото- и видеофиксация нарушений', 'Qoidabuzarliklarni foto va video qayd etish'),
  '7.21':  ('tab', 'Работает эвакуатор', 'Evakuator ishlaydi'),
 })
+
+# ── порция 5 ──
+S.update({
+ '7.2.2': ('tab', 'Начало зоны действия', 'Amal qilish hududining boshlanishi'),
+ '7.2.3': ('tab', 'Конец зоны действия', 'Amal qilish hududining oxiri'),
+ '7.2.4': ('tab', 'Вы находитесь в зоне действия', 'Siz amal qilish hududidasiz'),
+ '7.3.2': ('tab', 'Направление действия (направо)', "Amal qilish yo'nalishi (o'ngga)"),
+ '7.3.3': ('tab', 'Направление действия (налево)', "Amal qilish yo'nalishi (chapga)"),
+ '7.4.9': ('tab', 'Вид транспортного средства: электромобили', 'Transport vositasining turi: elektromobillar'),
+ '7.4.10': ('tab', 'Вид транспортного средства: такси', 'Transport vositasining turi: taksi'),
+})
