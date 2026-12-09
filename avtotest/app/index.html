@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Автотест — тренажёр ПДД | LifeChange</title>
+<meta name="description" content="Бесплатный тренажёр ПДД Узбекистана: экзамен 20 вопросов за 25 минут, билеты, темы, марафон и работа над ошибками. С пояснениями и пунктами правил.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/icon-192.png">
+<style>
+:root{--bg:#0b1020;--card:rgba(17,24,45,.92);--card2:#151d36;--line:rgba(148,163,184,.18);--text:#eef2ff;--muted:#9aa6c4;--acc:#6366f1;--acc2:#818cf8;--gold:#f5c84c;--ok:#22c55e;--okbg:rgba(34,197,94,.14);--bad:#ef4444;--badbg:rgba(239,68,68,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(circle at 10% -10%,rgba(99,102,241,.22),transparent 45%),radial-gradient(circle at 100% 0%,rgba(245,200,76,.10),transparent 40%),var(--bg);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.back{color:var(--muted);text-decoration:none;font-size:14px;display:flex;align-items:center;gap:6px}
+.brand{font-weight:800;font-size:15px}.brand b{color:var(--gold)}
+.lang{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:14px;line-height:1.45;margin:0}
+.bar{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:99px;transition:width .4s}
+.small{font-size:12.5px;color:var(--muted)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:transform .12s,border-color .2s}
+.mode:active{transform:scale(.98)}.mode:hover{border-color:var(--acc2)}
+.mode .ic{font-size:24px}.mode b{display:block;font-size:15px;margin:6px 0 3px}.mode span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.mode.main{grid-column:1/-1;background:linear-gradient(135deg,rgba(99,102,241,.35),rgba(245,200,76,.12));border-color:rgba(129,140,248,.5)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--text);font:inherit;text-align:left;width:100%}
+.row .t{flex:1;font-size:14.5px;font-weight:600}.row .n{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.tk{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;color:var(--text);font:inherit}
+.tk b{display:block;font-size:16px}.tk span{font-size:11px;color:var(--muted)}.tk.ok{border-color:rgba(34,197,94,.6)}.tk.ok span{color:var(--ok)}.tk.bad{border-color:rgba(239,68,68,.5)}.tk.bad span{color:var(--bad)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.timer{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}.dots i{width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}.dots i.c{background:var(--acc2)}.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}
+.pic{display:flex;justify-content:center;margin:4px 0 12px}.pic svg{width:170px;height:170px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}.pic svg.wide{width:100%;max-width:420px;height:auto}
+.qt{font-size:17px;font-weight:650;line-height:1.4;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}.opts.img{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.op{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;color:var(--text);font:inherit;font-size:15px;line-height:1.35;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.op .k{flex:0 0 26px;height:26px;border-radius:8px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--acc2)}
+.opts.img .op{flex-direction:column;align-items:center;padding:10px;width:120px}.opts.img .op svg{width:88px;height:88px}
+.op:disabled{cursor:default}.op.ok{border-color:var(--ok);background:var(--okbg)}.op.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}.exp.ok{background:var(--okbg);border:1px solid rgba(34,197,94,.4)}.exp.bad{background:var(--badbg);border:1px solid rgba(239,68,68,.4)}
+.exp b{display:block;margin-bottom:4px}.ref{display:inline-block;margin-top:6px;font-size:12px;color:var(--gold)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(135deg,var(--acc),#7c3aed);color:#fff;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;margin-top:12px;box-shadow:0 8px 22px rgba(99,102,241,.35)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.res{text-align:center}.res .big{font-size:54px;margin:4px 0}.res .score{font-size:28px;font-weight:800}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.45}
+@keyframes blink{50%{opacity:.15}}.blink{animation:blink 1s steps(1) infinite}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="/" id="backLink">← LifeChange</a>
+    <div class="brand">🚗 <b id="brandT">Автотест</b></div>
+    <button class="lang" id="langBtn" onclick="toggleLang()">UZ</button>
+  </div>
+  <div id="view"></div>
+  <p class="note" id="foot"></p>
+</div>
+<script>
+'use strict';
+/* ───────── язык ───────── */
+const LS = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let L = (new URLSearchParams(location.search).get('lang')) || (()=>{try{return localStorage.getItem('lc_lang')}catch(e){return null}})() || 'ru';
+if (L !== 'uz') L = 'ru';
+const LI = () => L === 'uz' ? 1 : 0;
+const T = {
+ ru:{brand:'Автотест',title:'Тренажёр ПДД Узбекистана',sub:'Вопросы по Правилам дорожного движения с пояснениями и пунктами правил. Бесплатно.',ready:'Готовность: освоено вопросов',exam:'Экзамен',examD:'20 вопросов · 25 минут · не больше 2 ошибок',tickets:'Билеты',ticketsD:'По 20 вопросов, без таймера',topics:'По темам',topicsD:'Знаки, перекрёстки, скорость и др.',marathon:'Марафон',marathonD:'Все вопросы подряд вперемешку',errors:'Мои ошибки',errorsD:'Повтор вопросов, где ошибся',back:'← Назад',ticket:'Билет',q:'Вопрос',of:'из',next:'Далее',finish:'Завершить',ok:'Верно!',bad:'Неверно',passed:'Экзамен сдан!',failed:'Экзамен не сдан',score:'Правильных ответов',time:'Время вышло',again:'Ещё раз',home:'В меню',review:'Разбор ошибок',noErr:'Ошибок для повтора нет. Так держать!',chooseT:'Выберите билет',chooseTopic:'Выберите тему',qs:'вопр.',best:'лучший',foot:'Вопросы составлены LifeChange по тексту ПДД РУз (постановление КМ №172). Это не официальные экзаменационные билеты. Правила могут меняться, проверяйте на lex.uz.',errCnt:'Ошибок',stop:'Выйти',resultTopic:'Результат',sparks:'Сдай экзамен 3 раза подряд — и ты готов к настоящему.',streakOk:'Сдано подряд'},
+ uz:{brand:'Avtotest',title:"O'zbekiston YHQ trenajyori",sub:"Yo'l harakati qoidalari bo'yicha savollar, izohlar va qoida bandlari bilan. Bepul.",ready:"Tayyorgarlik: o'zlashtirilgan savollar",exam:'Imtihon',examD:"20 savol · 25 daqiqa · ko'pi bilan 2 xato",tickets:'Biletlar',ticketsD:"20 tadan savol, taymersiz",topics:"Mavzular bo'yicha",topicsD:'Belgilar, chorrahalar, tezlik va b.',marathon:'Marafon',marathonD:'Barcha savollar aralash ketma-ket',errors:'Xatolarim',errorsD:'Xato qilgan savollarni takrorlash',back:'← Orqaga',ticket:'Bilet',q:'Savol',of:'/',next:'Keyingi',finish:'Yakunlash',ok:"To'g'ri!",bad:"Noto'g'ri",passed:"Imtihondan o'tdingiz!",failed:"Imtihondan o'tmadingiz",score:"To'g'ri javoblar",time:'Vaqt tugadi',again:'Yana bir bor',home:'Menyuga',review:'Xatolar tahlili',noErr:"Takrorlash uchun xatolar yo'q. Shunday davom eting!",chooseT:'Biletni tanlang',chooseTopic:'Mavzuni tanlang',qs:'savol',best:'eng yaxshi',foot:"Savollar LifeChange tomonidan O'zR YHQ matni (VM 172-son qarori) asosida tuzilgan. Bu rasmiy imtihon biletlari emas. Qoidalar o'zgarishi mumkin, lex.uz da tekshiring.",errCnt:'Xatolar',stop:'Chiqish',resultTopic:'Natija',sparks:"Imtihondan ketma-ket 3 marta o'ting — haqiqiysiga tayyorsiz.",streakOk:"Ketma-ket o'tildi"}
+};
+const t = k => T[L][k];
+function toggleLang(){ L = L==='ru'?'uz':'ru'; try{localStorage.setItem('lc_lang',L)}catch(e){} paintChrome(); route(cur.name, cur.arg, true); }
+function paintChrome(){ document.documentElement.lang=L; document.getElementById('langBtn').textContent = L==='ru'?'UZ':'RU'; document.getElementById('brandT').textContent=t('brand'); document.getElementById('foot').textContent=t('foot'); }
+
+/* ───────── знаки и картинки (SVG, рисуются в браузере) ───────── */
+const RED='#d92f2f', BLU='#1f5fbf', YEL='#f6c400', BLK='#1a1a1a', WH='#ffffff';
+const sv = (inner, vb='0 0 100 100', cls='') => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" class="${cls}">${inner}</svg>`;
+const tri = i => `<polygon points="50,7 95,87 5,87" fill="${WH}" stroke="${RED}" stroke-width="8" stroke-linejoin="round"/>${i}`;
+const circR = i => `<circle cx="50" cy="50" r="43" fill="${WH}" stroke="${RED}" stroke-width="9"/>${i}`;
+const circB = i => `<circle cx="50" cy="50" r="46" fill="${BLU}" stroke="${WH}" stroke-width="2.5"/>${i}`;
+const sqB = i => `<rect x="5" y="5" width="90" height="90" rx="8" fill="${BLU}" stroke="${WH}" stroke-width="3"/>${i}`;
+const arrow = (d, w=9) => `<path d="${d}" fill="none" stroke="${WH}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const head = (x,y,ang,c=WH,s=1) => `<polygon points="0,-11 10,5 -10,5" fill="${c}" transform="translate(${x},${y}) rotate(${ang}) scale(${s})"/>`;
+const slash = `<line x1="22" y1="22" x2="78" y2="78" stroke="${RED}" stroke-width="8"/>`;
+const car = (x,y,c) => `<g transform="translate(${x},${y})"><rect x="-9" y="-6" width="18" height="16" rx="4" fill="${c}"/><rect x="-6" y="-12" width="12" height="8" rx="3" fill="${c}"/><rect x="-11" y="8" width="5" height="6" rx="1.5" fill="${c}"/><rect x="6" y="8" width="5" height="6" rx="1.5" fill="${c}"/></g>`;
+const SIGN = {
+ '1.1': () => tri(`<g stroke="${BLK}" stroke-width="4"><line x1="30" y1="72" x2="30" y2="44"/><line x1="50" y1="72" x2="50" y2="44"/><line x1="70" y1="72" x2="70" y2="44"/></g><rect x="24" y="48" width="52" height="7" fill="${BLK}"/><rect x="24" y="61" width="52" height="7" fill="${BLK}"/>`),
+ '1.6': () => tri(`<rect x="45" y="34" width="10" height="44" fill="${BLK}"/><rect x="26" y="52" width="48" height="10" fill="${BLK}"/>`),
+ '1.7': () => tri(`<circle cx="50" cy="60" r="14" fill="none" stroke="${BLK}" stroke-width="5"/>${head(64,52,150,BLK,.7)}${head(40,50,30,BLK,.7)}${head(50,74,-90,BLK,.7)}`),
+ '1.8': () => tri(`<rect x="40" y="33" width="20" height="45" rx="5" fill="${BLK}"/><circle cx="50" cy="42" r="5.5" fill="${RED}"/><circle cx="50" cy="55" r="5.5" fill="${YEL}"/><circle cx="50" cy="68" r="5.5" fill="#20b34a"/>`),
+ '1.11.1': () => tri(`<path d="M42 78 L42 58 Q42 46 54 46 L60 46" fill="none" stroke="${BLK}" stroke-width="7" stroke-linecap="round"/>${head(64,46,90,BLK,.9)}`),
+ '1.11.2': () => tri(`<path d="M58 78 L58 58 Q58 46 46 46 L40 46" fill="none" stroke="${BLK}" stroke-width="7" stroke-linecap="round"/>${head(36,46,-90,BLK,.9)}`),
+ '1.18.1': () => tri(`<path d="M34 78 L34 62 L42 50 L42 38" fill="none" stroke="${BLK}" stroke-width="6"/><path d="M66 78 L66 62 L58 50 L58 38" fill="none" stroke="${BLK}" stroke-width="6"/>`),
+ '1.19': () => tri(`<line x1="41" y1="78" x2="41" y2="44" stroke="${BLK}" stroke-width="6"/>${head(41,40,0,BLK,.8)}<line x1="59" y1="40" x2="59" y2="74" stroke="${BLK}" stroke-width="6"/>${head(59,78,180,BLK,.8)}`),
+ '1.30': () => tri(`<rect x="45" y="36" width="10" height="28" rx="3" fill="${BLK}"/><circle cx="50" cy="73" r="5.5" fill="${BLK}"/>`),
+ '1.31': () => tri(`<path d="M22 76 L36 76 Q50 54 64 76 L78 76" fill="${BLK}" stroke="${BLK}" stroke-width="4" stroke-linejoin="round"/>`),
+ '2.1': () => `<polygon points="50,4 96,50 50,96 4,50" fill="${WH}" stroke="#333" stroke-width="2"/><polygon points="50,18 82,50 50,82 18,50" fill="${YEL}"/>`,
+ '2.2': () => `<polygon points="50,4 96,50 50,96 4,50" fill="${WH}" stroke="#333" stroke-width="2"/><polygon points="50,18 82,50 50,82 18,50" fill="${YEL}"/><g stroke="${BLK}" stroke-width="3.5"><line x1="22" y1="40" x2="60" y2="78"/><line x1="30" y1="32" x2="68" y2="70"/><line x1="38" y1="24" x2="76" y2="62"/></g>`,
+ '2.3.1': () => tri(`<rect x="45" y="32" width="10" height="46" fill="${BLK}"/><rect x="26" y="54" width="48" height="5" fill="${BLK}"/>`),
+ '2.4': () => `<polygon points="5,12 95,12 50,92" fill="${WH}" stroke="${RED}" stroke-width="8" stroke-linejoin="round"/>`,
+ '2.5': () => `<polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="${RED}" stroke="${WH}" stroke-width="3"/><text x="50" y="60" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="25" fill="${WH}">STOP</text>`,
+ '3.1': () => `<circle cx="50" cy="50" r="46" fill="${RED}" stroke="${WH}" stroke-width="2"/><rect x="18" y="42" width="64" height="16" fill="${WH}"/>`,
+ '3.2': () => circR(''),
+ '3.11': () => circR(`<text x="50" y="60" text-anchor="middle" font-family="Arial" font-weight="800" font-size="26" fill="${BLK}">5t</text>`),
+ '3.13': () => circR(`<text x="50" y="58" text-anchor="middle" font-family="Arial" font-weight="800" font-size="22" fill="${BLK}">3.5</text>${head(50,26,180,BLK,.6)}${head(50,74,0,BLK,.6)}`),
+ '3.18.1': () => circR(`<path d="M40 76 L40 48 Q40 38 50 38 L58 38" fill="none" stroke="${BLK}" stroke-width="8"/>${head(63,38,90,BLK,.8)}${slash}`),
+ '3.18.2': () => circR(`<path d="M60 76 L60 48 Q60 38 50 38 L42 38" fill="none" stroke="${BLK}" stroke-width="8"/>${head(37,38,-90,BLK,.8)}${slash}`),
+ '3.19': () => circR(`<path d="M60 76 L60 46 Q60 32 48 32 Q36 32 36 46 L36 56" fill="none" stroke="${BLK}" stroke-width="8"/>${head(36,61,180,BLK,.8)}${slash}`),
+ '3.20': () => circR(car(36,48,RED)+car(64,48,BLK)),
+ '3.21': () => `<circle cx="50" cy="50" r="43" fill="${WH}" stroke="#9aa" stroke-width="5"/>${car(36,48,'#aaa')}${car(64,48,'#aaa')}<g stroke="${BLK}" stroke-width="2.5"><line x1="24" y1="70" x2="70" y2="24"/><line x1="30" y1="76" x2="76" y2="30"/></g>`,
+ '3.24': (v='40') => circR(`<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="${BLK}">${v}</text>`),
+ '3.25': () => `<circle cx="50" cy="50" r="43" fill="${WH}" stroke="#9aa" stroke-width="5"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="#9aa">40</text><g stroke="${BLK}" stroke-width="2.5"><line x1="24" y1="70" x2="70" y2="24"/><line x1="30" y1="76" x2="76" y2="30"/></g>`,
+ '3.27': () => `<circle cx="50" cy="50" r="43" fill="${BLU}" stroke="${RED}" stroke-width="9"/><line x1="23" y1="23" x2="77" y2="77" stroke="${RED}" stroke-width="8"/><line x1="77" y1="23" x2="23" y2="77" stroke="${RED}" stroke-width="8"/>`,
+ '3.28': () => `<circle cx="50" cy="50" r="43" fill="${BLU}" stroke="${RED}" stroke-width="9"/><line x1="23" y1="23" x2="77" y2="77" stroke="${RED}" stroke-width="8"/>`,
+ '3.31': () => `<circle cx="50" cy="50" r="44" fill="${WH}" stroke="#333" stroke-width="2"/><g stroke="${BLK}" stroke-width="3"><line x1="22" y1="66" x2="66" y2="22"/><line x1="28" y1="72" x2="72" y2="28"/><line x1="34" y1="78" x2="78" y2="34"/></g>`,
+ '4.1.1': () => circB(arrow('M50 80 L50 32')+head(50,26,0)),
+ '4.1.2': () => circB(arrow('M42 80 L42 52 Q42 40 54 40 L62 40')+head(68,40,90)),
+ '4.1.3': () => circB(arrow('M58 80 L58 52 Q58 40 46 40 L38 40')+head(32,40,-90)),
+ '4.1.4': () => circB(arrow('M44 80 L44 30')+head(44,24,0)+arrow('M44 62 Q44 52 56 52 L64 52',7)+head(70,52,90,WH,.8)),
+ '4.1.5': () => circB(arrow('M56 80 L56 30')+head(56,24,0)+arrow('M56 62 Q56 52 44 52 L36 52',7)+head(30,52,-90,WH,.8)),
+ '4.1.6': () => circB(arrow('M50 80 L50 54')+arrow('M50 56 Q50 44 38 44 L32 44',8)+head(26,44,-90,WH,.9)+arrow('M50 56 Q50 44 62 44 L68 44',8)+head(74,44,90,WH,.9)),
+ '4.2.1': () => circB(arrow('M64 34 L40 62')+head(36,67,-140)),
+ '4.2.2': () => circB(arrow('M36 34 L60 62')+head(64,67,140)),
+ '4.3': () => circB(`<g fill="none" stroke="${WH}" stroke-width="7" stroke-linecap="round"><path d="M50 24 A26 26 0 0 1 74 44"/><path d="M70 66 A26 26 0 0 1 36 72"/><path d="M27 60 A26 26 0 0 1 36 30"/></g>${head(75,51,165,WH,.75)}${head(30,70,-70,WH,.75)}${head(42,26,50,WH,.75)}`),
+ '4.7': (v='50') => circB(`<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="${WH}">${v}</text>`),
+ '5.5': () => sqB(arrow('M50 82 L50 30',12)+head(50,22,0,WH,1.3)),
+ '5.6': () => sqB(arrow('M50 82 L50 30',12)+head(50,22,0,WH,1.3)+`<line x1="20" y1="80" x2="80" y2="20" stroke="${RED}" stroke-width="8"/>`),
+ '5.11.1': () => sqB(arrow('M62 82 L62 44 Q62 26 46 26 Q32 26 32 44 L32 58',9)+head(32,64,180)),
+ '5.15': () => sqB(`<text x="50" y="74" text-anchor="middle" font-family="Arial" font-weight="900" font-size="66" fill="${WH}">P</text>`),
+ '5.18': (v='60') => sqB(`<text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="40" fill="${WH}">${v}</text>`),
+ '5.19.1': () => sqB(`<rect x="44" y="34" width="12" height="52" fill="${WH}"/><rect x="24" y="22" width="52" height="12" fill="${RED}"/>`),
+ '5.22': () => `<rect x="3" y="24" width="94" height="52" rx="5" fill="${WH}" stroke="${BLK}" stroke-width="3"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${BLK}">TOSHKENT</text>`,
+ '5.23': () => `<rect x="3" y="24" width="94" height="52" rx="5" fill="${WH}" stroke="${BLK}" stroke-width="3"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${BLK}">TOSHKENT</text><line x1="10" y1="72" x2="90" y2="28" stroke="${RED}" stroke-width="6"/>`,
+};
+function tl(code){
+  const on = {r:code.includes('r'),y:code.includes('y'),g:code.includes('g')};
+  const bl = code.endsWith('f') ? ' class="blink"' : '';
+  const lamp = (cy,c,lit) => `<circle cx="40" cy="${cy}" r="12" fill="${lit?c:'#2a2f3a'}"${lit&&bl?bl:''}/>${lit?`<circle cx="40" cy="${cy}" r="18" fill="${c}" opacity=".18"${bl}/>`:''}`;
+  let s = `<rect x="22" y="6" width="36" height="92" rx="10" fill="#111"/>`+lamp(24,RED,on.r)+lamp(52,YEL,on.y)+lamp(80,'#20c25a',on.g);
+  if (code.endsWith('R')) s += `<rect x="60" y="66" width="30" height="30" rx="8" fill="#111"/><circle cx="75" cy="81" r="11" fill="#20c25a" opacity=".2"/><path d="M68 81 L82 81" stroke="#20c25a" stroke-width="5" stroke-linecap="round"/>${head(84,81,90,'#20c25a',.55)}`;
+  return sv(s, '0 0 100 104');
+}
+function mk(code){
+  let s = `<rect x="0" y="0" width="240" height="160" fill="#3b4250"/><rect x="0" y="0" width="12" height="160" fill="#5d6b4f"/><rect x="228" y="0" width="12" height="160" fill="#5d6b4f"/>`;
+  const solid = x => `<rect x="${x-2}" y="0" width="4" height="160" fill="#f5f5f5"/>`;
+  const broken = x => [0,40,80,120].map(y=>`<rect x="${x-2}" y="${y+6}" width="4" height="22" fill="#f5f5f5"/>`).join('');
+  const me = car(170,120,'#6366f1').replace('translate(170,120)','translate(170,120) scale(1.3)');
+  if (code==='solid') s += solid(120);
+  if (code==='broken') s += broken(120);
+  if (code==='double') s += solid(115)+solid(125);
+  if (code==='combo_broken') s += solid(115)+broken(125);
+  if (code==='combo_solid') s += broken(115)+solid(125);
+  if (code==='zebra') { s += broken(120); for (let x=24;x<220;x+=24) s += `<rect x="${x}" y="58" width="14" height="44" fill="#f5f5f5"/>`; }
+  if (code==='stop') { s += solid(120)+`<rect x="122" y="40" width="106" height="7" fill="#f5f5f5"/>`; }
+  return sv(s + me, '0 0 240 160', 'wide');
+}
+function pic(img){
+  if (!img) return '';
+  const [k,v] = img.split(':');
+  if (k==='sign' && SIGN[v]) return sv(SIGN[v]());
+  if (k==='tl') return tl(v);
+  if (k==='mk') return mk(v);
+  return '';
+}
+const isImgOpt = s => typeof s==='string' && s.startsWith('sign:');
+
+/* ───────── данные ───────── */
+const DATA_V = '9a6b83b944'; // версия базы: проставляет tools/avtotest-src/build.py (sw.js кэширует json навсегда по полному URL)
+let IDX = null; const CACHE = {};
+async function loadIndex(){ if (!IDX) IDX = await (await fetch('q/index.json?v='+DATA_V)).json(); return IDX; }
+async function loadTopic(id){ if (!CACHE[id]) CACHE[id] = await (await fetch('q/'+id+'.json?v='+DATA_V)).json(); return CACHE[id]; }
+async function loadAll(){ await loadIndex(); const arr = await Promise.all(IDX.topics.map(x=>loadTopic(x.id))); return arr.flat(); }
+function seeded(seed){ let s = seed>>>0; return () => (s = (s*1664525 + 1013904223)>>>0) / 4294967296; }
+function shuffle(a, r=Math.random){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+async function ticketsAll(){ const all = await loadAll(); const sh = shuffle(all, seeded(2026)); const out=[]; for (let i=0;i+20<=sh.length;i+=20) out.push(sh.slice(i,i+20)); return out; }
+const ST = () => LS.get('lc_at', {seen:{},wrong:{},tk:{},streak:0,exams:0});
+const saveST = s => LS.set('lc_at', s);
+
+/* ───────── экраны ───────── */
+const V = document.getElementById('view');
+let cur = {name:'home'}; let timerId = null;
+function route(name, arg, keep){ clearInterval(timerId); cur = {name, arg}; if (!keep) window.scrollTo(0,0); SCREENS[name](arg); }
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const SCREENS = {
+ async home(){
+  await loadIndex(); const s = ST(); const seen = Object.keys(s.seen).length, tot = IDX.total;
+  const pct = Math.round(seen/tot*100);
+  V.innerHTML = `<div class="card"><h1>${t('title')}</h1><p class="sub">${t('sub')}</p>
+   <div class="bar"><i style="width:${pct}%"></i></div><div class="small">${t('ready')}: <b>${seen}</b> / ${tot} · ${t('streakOk')}: <b>${s.streak||0}</b></div></div>
+   <div class="modes">
+    <button class="mode main" onclick="route('quiz',{mode:'exam'})"><div class="ic">🏁</div><b>${t('exam')}</b><span>${t('examD')}</span></button>
+    <button class="mode" onclick="route('tickets')"><div class="ic">🎫</div><b>${t('tickets')}</b><span>${t('ticketsD')}</span></button>
+    <button class="mode" onclick="route('topics')"><div class="ic">📚</div><b>${t('topics')}</b><span>${t('topicsD')}</span></button>
+    <button class="mode" onclick="route('quiz',{mode:'marathon'})"><div class="ic">🏃</div><b>${t('marathon')}</b><span>${t('marathonD')} · ${tot}</span></button>
+    <button class="mode" onclick="route('quiz',{mode:'errors'})"><div class="ic">📒</div><b>${t('errors')}</b><span>${t('errorsD')} · ${Object.keys(s.wrong).length}</span></button>
+   </div>
+   <div class="card" style="margin-top:12px"><p class="sub">💡 ${t('sparks')}</p></div>`;
+ },
+ async topics(){
+  await loadIndex();
+  V.innerHTML = `<button class="lang" onclick="route('home')" style="margin-bottom:10px">${t('back')}</button><div class="card"><h2>${t('chooseTopic')}</h2><div class="list">`+
+   IDX.topics.map(x=>`<button class="row" onclick="route('quiz',{mode:'topic',id:'${x.id}'})"><span class="t">${esc(x.name[LI()])}</span><span class="n">${x.n} ${t('qs')}</span></button>`).join('')+`</div></div>`;
+ },
+ async tickets(){
+  const tks = await ticketsAll(); const s = ST();
+  V.innerHTML = `<button class="lang" onclick="route('home')" style="margin-bottom:10px">${t('back')}</button><div class="card"><h2>${t('chooseT')}</h2><div class="tickets">`+
+   tks.map((_,i)=>{ const b = s.tk[i+1]; const cls = b==null?'':(b>=18?'ok':'bad'); return `<button class="tk ${cls}" onclick="route('quiz',{mode:'ticket',n:${i+1}})"><b>${i+1}</b><span>${b==null?'—':b+'/20'}</span></button>`; }).join('')+`</div></div>`;
+ },
+ async quiz(o){
+  let qs = [];
+  if (o.mode==='topic') qs = await loadTopic(o.id);
+  else if (o.mode==='ticket') qs = (await ticketsAll())[o.n-1];
+  else { const all = await loadAll();
+    if (o.mode==='exam') qs = shuffle(all).slice(0,20);
+    else if (o.mode==='marathon') qs = shuffle(all);
+    else if (o.mode==='errors') { const w = ST().wrong; qs = shuffle(all.filter(x=>w[x.id])); } }
+  if (o.mode==='errors' && !qs.length) { V.innerHTML = `<div class="card res"><div class="big">🎉</div><p class="sub">${t('noErr')}</p><button class="btn" onclick="route('home')">${t('home')}</button></div>`; return; }
+  const run = {o, qs, i:0, ans:[], start:Date.now(), order: qs.map(q=>shuffle(q.a.map((_,k)=>k)))};
+  if (o.mode==='exam') { run.deadline = Date.now()+25*60*1000; timerId = setInterval(()=>{ const left = run.deadline-Date.now(); const el = document.getElementById('tmr'); if (left<=0){ clearInterval(timerId); finish(run,true); } else if (el) el.textContent = fmt(left); }, 500); }
+  cur.run = run; drawQ(run);
+ }
+};
+const fmt = ms => { const s = Math.ceil(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+function title(o){ return o.mode==='exam'?t('exam'):o.mode==='ticket'?t('ticket')+' №'+o.n:o.mode==='topic'?(IDX.topics.find(x=>x.id===o.id)||{name:['','']}).name[LI()]:o.mode==='marathon'?t('marathon'):t('errors'); }
+function drawQ(run){
+  const q = run.qs[run.i], li = LI(), ord = run.order[run.i];
+  const imgOpts = q.a.every(a=>isImgOpt(a[0]));
+  const dots = run.qs.length<=40 ? `<div class="dots">${run.qs.map((_,k)=>{ const a = run.ans[k]; return `<i class="${k===run.i?'c':a==null?'':(a.ok?'ok':'bad')}"></i>`; }).join('')}</div>` : '';
+  const errs = run.ans.filter(a=>a&&!a.ok).length;
+  V.innerHTML = `<div class="card">
+   <div class="qhead"><span>${esc(title(run.o))} · ${t('q')} ${run.i+1} ${t('of')} ${run.qs.length}</span>${run.o.mode==='exam'?`<span class="timer" id="tmr">${fmt(run.deadline-Date.now())}</span>`:`<span>${t('errCnt')}: ${errs}</span>`}</div>
+   ${dots}
+   ${q.img?`<div class="pic">${pic(q.img)}</div>`:''}
+   <p class="qt">${esc(q.q[li])}</p>
+   <div class="opts ${imgOpts?'img':''}">${ord.map((k,n)=>{ const a=q.a[k]; return `<button class="op" data-k="${k}" onclick="pick(${k})">${imgOpts?pic(a[0]):`<span class="k">${n+1}</span><span>${esc(a[li])}</span>`}</button>`; }).join('')}</div>
+   <div id="after"></div>
+   <button class="btn ghost" style="margin-top:14px" onclick="route('home')">${t('stop')}</button></div>`;
+}
+function pick(k){
+  const run = cur.run; if (!run || run.ans[run.i]) return;
+  const q = run.qs[run.i], ok = k===q.c; run.ans[run.i] = {k, ok};
+  const s = ST(); s.seen[q.id]=1; if (ok) delete s.wrong[q.id]; else s.wrong[q.id]=1; saveST(s);
+  document.querySelectorAll('.op').forEach(b=>{ b.disabled = true; const bk=+b.dataset.k; if (bk===q.c) b.classList.add('ok'); else if (bk===k) b.classList.add('bad'); });
+  const last = run.i===run.qs.length-1;
+  if (run.o.mode==='exam') {
+    const errs = run.ans.filter(a=>a&&!a.ok).length;
+    if (errs>2 || last) { setTimeout(()=>finish(run,false), 700); return; }
+    setTimeout(()=>{ run.i++; drawQ(run); window.scrollTo(0,0); }, 650); return;
+  }
+  document.getElementById('after').innerHTML = `<div class="exp ${ok?'ok':'bad'}"><b>${ok?'✅ '+t('ok'):'❌ '+t('bad')}</b>${esc(q.e[LI()])}${q.ref?`<br><span class="ref">${L==="uz"?"YHQ":"ПДД"}: ${esc(q.ref)}</span>`:''}</div>
+   <button class="btn" onclick="${last?'finish(cur.run,false)':'nextQ()'}">${last?t('finish'):t('next')}</button>`;
+}
+function nextQ(){ const run = cur.run; run.i++; drawQ(run); window.scrollTo(0,0); }
+function finish(run, timeUp){
+  clearInterval(timerId);
+  const done = run.ans.filter(Boolean), okN = done.filter(a=>a.ok).length, errN = done.length-okN;
+  const s = ST(); let head='', cls='';
+  if (run.o.mode==='exam') {
+    const passed = !timeUp && errN<=2 && done.length===run.qs.length;
+    s.exams=(s.exams||0)+1; s.streak = passed ? (s.streak||0)+1 : 0; saveST(s);
+    head = `<div class="big">${passed?'🏆':'🚧'}</div><div class="${passed?'pass':'fail'}" style="font-size:22px;font-weight:800">${passed?t('passed'):t('failed')}</div>${timeUp?`<p class="sub">${t('time')}</p>`:''}`;
+  } else if (run.o.mode==='ticket') { const prev = s.tk[run.o.n]; if (prev==null || okN>prev) { s.tk[run.o.n]=okN; saveST(s); } head = `<div class="big">${okN>=18?'✅':'📒'}</div>`; }
+  else head = `<div class="big">📊</div>`;
+  const wrongQs = run.qs.filter((_,k)=>run.ans[k] && !run.ans[k].ok);
+  V.innerHTML = `<div class="card res">${head}<div class="score">${okN} / ${run.qs.length}</div><p class="sub">${t('score')}</p>
+   <button class="btn" onclick="route('quiz',${esc(JSON.stringify(run.o))})">${t('again')}</button><button class="btn ghost" onclick="route('home')">${t('home')}</button></div>`+
+   (wrongQs.length?`<div class="card"><h2>${t('review')}</h2>`+wrongQs.map(q=>`<div style="border-top:1px solid var(--line);padding:12px 0">${q.img?`<div class="pic">${pic(q.img)}</div>`:''}<p class="qt" style="font-size:15px">${esc(q.q[LI()])}</p><div class="exp ok"><b>${isImgOpt(q.a[q.c][0])?'':'✅ '+esc(q.a[q.c][LI()])}</b>${isImgOpt(q.a[q.c][0])?`<div class="pic">${pic(q.a[q.c][0])}</div>`:''}${esc(q.e[LI()])}${q.ref?`<br><span class="ref">${L==="uz"?"YHQ":"ПДД"}: ${esc(q.ref)}</span>`:''}</div></div>`).join('')+`</div>`:'');
+  window.scrollTo(0,0);
+}
+document.getElementById('backLink').href = '/?from=avtotest';
+paintChrome(); route('home');
+</script>
+</body>
+</html>
