@@ -62,6 +62,7 @@ GROUP = {
  'mand': ('Предписывающие знаки', 'Buyuruvchi belgilar'),
  'info': ('Информационно-указательные знаки', 'Axborot-ishora belgilari'),
  'serv': ('Знаки сервиса', 'Servis belgilari'),
+ 'tab': ('Знаки дополнительной информации (таблички)', "Qo'shimcha axborot belgilari (lavhalar)"),
 }
 
 # ── порция 2 ──
@@ -149,4 +150,38 @@ S.update({
  '6.7':   ('serv', 'Пункт питания', 'Ovqatlanish joyi'),
  '6.9':   ('serv', 'Гостиница или мотель', 'Mehmonxona yoki motel'),
  '6.14':  ('serv', 'Туалет', 'Hojatxona'),
+})
+
+# ── порция 4 ──
+S.update({
+ '4.6.2': ('mand', 'Конец совместной дорожки для пешеходов и велосипедистов', "Piyodalar va velosipedchilar umumiy yo'lkasining oxiri"),
+ '5.7.1': ('info', 'Выезд на дорогу с односторонним движением (направо)', "Bir tomonlama harakatli yo'lga chiqish (o'ngga)"),
+ '5.7.2': ('info', 'Выезд на дорогу с односторонним движением (налево)', "Bir tomonlama harakatli yo'lga chiqish (chapga)"),
+ '5.9':   ('info', 'Полоса для маршрутных транспортных средств', "Yo'nalishli transport vositalari uchun bo'lak"),
+ '5.15.4':('info', 'Парковка с электрозарядкой', "Elektr quvvatlash joyi bor to'xtash joyi"),
+ '5.27':  ('info', 'Указатель расстояний', "Masofalar ko'rsatkichi"),
+ '5.28':  ('info', 'Километровый знак', 'Kilometr belgisi'),
+ '5.35':  ('info', 'Реверсивное движение', 'Reversiv harakat'),
+ '5.36':  ('info', 'Конец реверсивного движения', 'Reversiv harakatning oxiri'),
+ '6.3.3': ('serv', 'Зарядка электромобилей', 'Elektromobillarni quvvatlash'),
+ '6.8':   ('serv', 'Питьевая вода', 'Ichimlik suvi'),
+ '6.10':  ('serv', 'Кемпинг', 'Kemping'),
+ '6.11':  ('serv', 'Место отдыха', 'Dam olish joyi'),
+ '6.16':  ('serv', 'Бассейн', 'Basseyn'),
+ '6.22':  ('serv', 'Железнодорожный вокзал', "Temir yo'l vokzali"),
+ '6.23':  ('serv', 'Аэропорт', 'Aeroport'),
+ '7.1.1': ('tab', 'Расстояние до объекта', 'Obyektgacha masofa'),
+ '7.2.1': ('tab', 'Зона действия', 'Amal qilish hududi'),
+ '7.3.1': ('tab', 'Направления действия', "Amal qilish yo'nalishlari"),
+ '7.4.1': ('tab', 'Вид транспортного средства: грузовые более 3,5 т', 'Transport vositasining turi: 3,5 t dan ortiq yuk avtomobillari'),
+ '7.4.3': ('tab', 'Вид транспортного средства: легковые автомобили', 'Transport vositasining turi: yengil avtomobillar'),
+ '7.5.4': ('tab', 'Время действия', 'Amal qilish vaqti'),
+ '7.9':   ('tab', 'Ограничение продолжительности стоянки', "To'xtab turish davomiyligini cheklash"),
+ '7.11':  ('tab', 'Ограничение разрешённой максимальной массы', "Ruxsat etilgan eng katta massani cheklash"),
+ '7.13':  ('tab', 'Направление главной дороги', "Asosiy yo'lning yo'nalishi"),
+ '7.14':  ('tab', 'Полоса движения', "Harakat bo'lagi"),
+ '7.15':  ('tab', 'Слепые пешеходы', "Ko'zi ojiz piyodalar"),
+ '7.17':  ('tab', 'Инвалиды', 'Nogironlar'),
+ '7.19':  ('tab', 'Фото- и видеофиксация нарушений', 'Qoidabuzarliklarni foto va video qayd etish'),
+ '7.21':  ('tab', 'Работает эвакуатор', 'Evakuator ishlaydi'),
 })
