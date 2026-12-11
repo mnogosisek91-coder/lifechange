@@ -779,7 +779,7 @@ function paintLb() {
             const userName = document.getElementById('regName').value.trim();
             if(!userName) return alert('Введите имя или никнейм.');
             const selectedGoal = document.querySelector('input[name="goal"]:checked')?.value || "Вырабатывать дисциплину";
-            const selectedSupport = document.getElementById('surveySupport').value;
+            const selectedSupport = (document.getElementById('surveySupport') || {}).value || '';
             user = { name: userName, goal: selectedGoal, support: selectedSupport, code: Math.random().toString(36).slice(2, 8) };
             saveState(); syncUI(); playSound('win'); track('register');
             document.getElementById('authNotice').style.display = 'none';

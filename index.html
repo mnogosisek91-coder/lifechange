@@ -921,6 +921,13 @@
 #authModal #authSubmit:hover{background:linear-gradient(135deg,#4a3590,#34257a);border-color:#ffd16a}
 #authModal .link{color:#fcd98a}
 #authModal #tgLoginWrap{border-top:1px solid rgba(129,132,245,.3)!important}
+#onbModal .modal-content{max-width:460px;background:radial-gradient(420px 260px at 90% 0%,rgba(139,92,246,.32),transparent 70%),#151a4a;border:1px solid rgba(165,180,252,.35);border-radius:20px}
+#onbModal h3{text-align:center;color:#fcd98a}#onbModal>div>p{text-align:center}
+#onbModal .survey-box{background:rgba(24,28,84,.55);border:1px solid rgba(129,132,245,.35);border-radius:14px}#onbModal .survey-title{color:#fcd98a}#onbModal .survey-option{color:#dbe0ff}
+#onbModal input[type=radio]{accent-color:#f5b82e}#onbModal select{background:rgba(12,15,52,.85)!important;border:1.5px solid #3b3f9a!important;border-radius:12px!important;color:#fff!important;padding:10px!important}
+#onbModal .link{color:#a5b4fc}
+.lc-google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:260px;margin:12px auto 0;padding:10px 14px;border-radius:10px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font-weight:600;font-size:.95rem;cursor:pointer;font-family:inherit}
+.lc-google-btn:hover{background:#f6f8fc}
 </style>
 <style id="lcMineCss">#chalMine{background-color:rgba(20,24,44,.6)!important;background-color:color-mix(in srgb,var(--card-bg) 68%,transparent)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.14)!important}
 #chalMine details.mine-more{margin-top:2px}
@@ -2365,18 +2372,13 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ И АНКЕТЫ -->
-    <div class="modal" id="authModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('authModal')">&times;</span>
-            <h3 style="margin-bottom: 1rem;" data-i18n="auth_title">Вход / Регистрация</h3>
-            <p id="authNotice" style="display:none; color:#f6dc9a; font-size:0.85rem; margin-bottom:10px;">Чтобы продолжить, создайте профиль: это займёт полминуты.</p>
-            <div class="auth-reg"><input type="text" id="regName" placeholder="Ваше Имя / Никнейм" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;"></div>
-            <input type="email" id="authEmail" placeholder="Email" autocomplete="email" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;">
-            <input type="password" id="authPass" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;">
-            <div class="auth-reg">
-            <!-- АНКЕТА ДЛЯ НОВЫХ УЧАСТНИКОВ -->
+    <div class="modal" id="onbModal">
+        <div class="modal-content" style="max-width:480px; max-height:88vh; overflow-y:auto;">
+            <h3 style="margin-bottom:6px;">👋 Добро пожаловать!</h3>
+            <p style="color: var(--text-secondary); font-size:0.88rem; line-height:1.5; margin-bottom:12px;">Ответь на два вопроса: так мы подскажем, с каких челленджей начать.</p>
+            <!-- АНКЕТА ПОСЛЕ РЕГИСТРАЦИИ -->
             <div class="survey-box">
-                <div class="survey-title">📋 Небольшая анкета намеренностей</div>
+                <div class="survey-title">📋 Небольшая анкета</div>
                 <div class="survey-group">
                     <label class="survey-label">С какой главной целью вы пришли к нам?</label>
                     <div class="survey-options">
@@ -2398,6 +2400,20 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
                 </div>
             </div>
 
+            <button class="btn btn-gold" id="onbSave" onclick="lcOnbSave()" style="margin-top:14px">Сохранить и продолжить</button>
+            <p class="link" style="text-align:center; margin-top:10px; font-size:0.82rem;" onclick="lcOnbSkip()">Пропустить</p>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('authModal')">&times;</span>
+            <h3 style="margin-bottom: 1rem;" data-i18n="auth_title">Вход / Регистрация</h3>
+            <p id="authNotice" style="display:none; color:#f6dc9a; font-size:0.85rem; margin-bottom:10px;">Чтобы продолжить, создайте профиль: это займёт полминуты.</p>
+            <div class="auth-reg"><input type="text" id="regName" placeholder="Ваше Имя / Никнейм" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;"></div>
+            <input type="email" id="authEmail" placeholder="Email" autocomplete="email" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;">
+            <input type="password" id="authPass" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;">
+            <div class="auth-reg">
             <label class="survey-option" style="margin-bottom:12px; align-items:flex-start;"><input type="checkbox" id="agreeTerms" style="margin-top:3px"> <span>Мне исполнилось 18 лет. Я принимаю <span class="link" onclick="closeModal('authModal'); showLegal('offer')">оферту</span> и <span class="link" onclick="closeModal('authModal'); showLegal('privacy')">политику конфиденциальности</span>.</span></label>
             </div>
             <button id="authSubmit" class="btn btn-gold" onclick="processRegistration()">Создать профиль</button>
@@ -2406,7 +2422,8 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
             <div id="tgLoginWrap" style="display:none; text-align:center; margin-top:16px; border-top:1px solid var(--border-color); padding-top:14px;">
                 <p class="note" style="margin:0 0 10px;">или</p>
                 <div id="tgLoginBox" style="display:flex; justify-content:center; min-height:40px;"></div>
-                <p class="note" style="font-size:0.72rem; margin-top:10px;">Продолжая через Telegram, вы подтверждаете, что вам 18+, и принимаете <span class="link" onclick="closeModal('authModal'); showLegal('offer')">оферту</span> и <span class="link" onclick="closeModal('authModal'); showLegal('privacy')">политику конфиденциальности</span>.</p>
+                <button type="button" id="googleLoginBtn" class="lc-google-btn" style="display:none" onclick="lcGoogleLogin()"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Войти через Google</span></button>
+                <p class="note" style="font-size:0.72rem; margin-top:10px;">Продолжая через Telegram или Google, вы подтверждаете, что вам 18+, и принимаете <span class="link" onclick="closeModal('authModal'); showLegal('offer')">оферту</span> и <span class="link" onclick="closeModal('authModal'); showLegal('privacy')">политику конфиденциальности</span>.</p>
             </div>
         </div>
     </div>
@@ -2419,9 +2436,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="legal-note">Персональные данные пользователей (в том числе цели, привычки и обращения к специалисту) хранятся только в системе LifeChange и не публикуются и не раскрываются публично.</div>
     </footer>
 
-    <script src="js/main0.js?v=0adb8905"></script>
+    <script src="js/main0.js?v=f57e625e"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="js/main1.js?v=263f35ee"></script>
+<script src="js/main1.js?v=46737b7e"></script>
 
 <script src="js/main2.js?v=72ce4f30"></script>
 <script>
@@ -2594,6 +2611,74 @@ async function onTelegramAuth(u) {
   }
 }
 { const _om = openModal; openModal = function(id) { _om(id); if(id === 'authModal') mountTelegramLogin(); }; }
+</script>
+<script id="lcOnb">
+// ===================== Анкета сразу после регистрации → потом обучалка; вход через Google =====================
+Object.assign(UZ_EXACT, {"👋 Добро пожаловать!": "👋 Xush kelibsiz!", "Ответь на два вопроса: так мы подскажем, с каких челленджей начать.": "Ikki savolga javob bering: shunda qaysi chellenjlardan boshlashni maslahat beramiz.", "📋 Небольшая анкета": "📋 Kichik so'rovnoma", "Сохранить и продолжить": "Saqlash va davom etish", "Пропустить": "O'tkazib yuborish", "Войти через Google": "Google orqali kirish", "Продолжая через Telegram или Google, вы подтверждаете, что вам 18+, и принимаете": "Telegram yoki Google orqali davom etib, siz 18 yoshdan oshganingizni tasdiqlaysiz va quyidagilarni qabul qilasiz:", "Не удалось войти через Google. Попробуйте ещё раз.": "Google orqali kirib bo'lmadi. Qayta urinib ko'ring.", "Цель сохранена": "Maqsad saqlandi"});
+try { if(window.EN_EXACT) Object.assign(window.EN_EXACT, {"👋 Добро пожаловать!": "👋 Welcome!", "Ответь на два вопроса: так мы подскажем, с каких челленджей начать.": "Answer two questions so we can suggest which challenges to start with.", "📋 Небольшая анкета": "📋 Quick survey", "Сохранить и продолжить": "Save and continue", "Пропустить": "Skip", "Войти через Google": "Sign in with Google", "Продолжая через Telegram или Google, вы подтверждаете, что вам 18+, и принимаете": "By continuing with Telegram or Google, you confirm you are 18+ and accept the", "Не удалось войти через Google. Попробуйте ещё раз.": "Could not sign in with Google. Please try again.", "Цель сохранена": "Goal saved"}); } catch(e) {}
+(function(){
+  const K = () => 'lc_onb_' + (typeof sbUid !== 'undefined' && sbUid ? sbUid : 'x');
+  const done = () => { try { return localStorage.getItem(K()) === '1'; } catch(e) { return false; } };
+  const mark = () => { try { localStorage.setItem(K(), '1'); } catch(e) {} };
+  const isOpen = id => { const m = document.getElementById(id); return m && getComputedStyle(m).display !== 'none'; };
+  let showing = false;
+  // показать анкету, если человек вошёл, а цели ещё нет (новая регистрация по почте, Telegram или Google)
+  window.lcOnbCheck = function(fresh){
+    if(typeof user === 'undefined' || !user) return;
+    if(user.goal || done()) { if(!showing) try { window.lcTourMaybe && window.lcTourMaybe(); } catch(e) {} return; }
+    if(showing) return;
+    let n = 0; (function go(){
+      const busy = [...document.querySelectorAll('.modal')].some(m => m.id !== 'onbModal' && getComputedStyle(m).display !== 'none');
+      if(busy && n++ < 30) return setTimeout(go, 700);
+      showing = true; openModal('onbModal');
+    })();
+  };
+  function finish(){
+    showing = false; mark();
+    try { closeModal('onbModal'); } catch(e) { document.getElementById('onbModal').style.display = 'none'; }
+    setTimeout(() => { try { window.lcTourMaybe && window.lcTourMaybe(true); } catch(e) {} }, 350);
+  }
+  window.lcOnbSave = async function(){
+    const b = document.getElementById('onbSave'); if(b.disabled) return;
+    const goal = (document.querySelector('#onbModal input[name="goal"]:checked') || {}).value || '';
+    const support = (document.getElementById('surveySupport') || {}).value || '';
+    b.disabled = true;
+    try {
+      if(goal) { await rpc('set_goal', { p_goal: goal }); user.goal = goal; }
+      if(support) { user.support = support; try { sb && sb.auth.updateUser({ data: { support } }).catch(() => {}); } catch(e) {} }
+      try { syncUI(); } catch(e) {}
+      try { track('onboarding_survey'); } catch(e) {}
+    } catch(e) { console.warn('onb', e); }
+    b.disabled = false; finish();
+  };
+  window.lcOnbSkip = function(){ finish(); };
+  // крестик/«назад» закрыли окно — считаем, что пропустил
+  { const _cm = closeModal; closeModal = function(id){ const r = _cm.apply(this, arguments); if(id === 'onbModal' && showing) { showing = false; mark(); setTimeout(() => { try { window.lcTourMaybe && window.lcTourMaybe(true); } catch(e) {} }, 350); } return r; }; }
+  // после каждой загрузки состояния аккаунта (вход, перезагрузка страницы)
+  { const _h = hydrate; hydrate = async function(){ const r = await _h.apply(this, arguments); setTimeout(() => { try { window.lcOnbCheck(); } catch(e) {} }, 400); return r; }; }
+
+  // ---------- Google ----------
+  window.lcGoogleLogin = async function(){
+    if(!sb) return alert('Нет связи с сервером. Проверьте интернет и повторите.');
+    try { localStorage.setItem('lc_oauth_pending', 'google'); } catch(e) {}
+    const back = location.origin + location.pathname;
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back, queryParams: { prompt: 'select_account' } } });
+    if(error) { console.warn(error); try { localStorage.removeItem('lc_oauth_pending'); } catch(e) {} { const m = 'Не удалось войти через Google. Попробуйте ещё раз.'; alert(typeof trAny === 'function' ? trAny(m) : m); } }
+  };
+  // кнопку показываем, только если вход через Google включён в Supabase (иначе нажатие дало бы ошибку)
+  let gChecked = false;
+  function checkGoogle(){
+    if(gChecked) return; gChecked = true;
+    try {
+      fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KEY } }).then(r => r.ok ? r.json() : null).then(j => {
+        if(j && j.external && j.external.google) { const b = document.getElementById('googleLoginBtn'); if(b) b.style.display = ''; const w = document.getElementById('tgLoginWrap'); if(w) w.style.display = ''; }
+      }).catch(() => {});
+    } catch(e) {}
+  }
+  { const _om = openModal; openModal = function(id){ _om.apply(this, arguments); if(id === 'authModal') checkGoogle(); }; }
+  // вернулись с Google: отмечаем вход для статистики
+  try { if(localStorage.getItem('lc_oauth_pending') && sb) sb.auth.onAuthStateChange((ev, session) => { if(session && localStorage.getItem('lc_oauth_pending')) { localStorage.removeItem('lc_oauth_pending'); try { track('login_google'); } catch(e) {} try { closeModal('authModal'); } catch(e) {} } }); } catch(e) {}
+})();
 </script>
 <script>
 // ===================== Личные уведомления, статус тарифа, музыка, наставник =====================
@@ -3044,7 +3129,7 @@ function badgeHtml2(b, cur) {
   return `<div class="badge ${on ? 'on' : ''}"><div class="b-ico">${b.ico}</div><b>${b.t}</b><p>${b.d}</p><div class="b-bar"><i style="width:${pct}%"></i></div><small>${Math.min(cur, b.n)} / ${b.n}</small>${rew ? `<span class="b-rew">${on ? '✅ Получено' : '+' + String(rew).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ⚡'}</span>` : ''}</div>`;
 }
 renderBadges = function() {
-  const fin = Object.keys(CHALLENGES).filter(k => CHALLENGES[k].days).map(k => ({ id: 'ch_' + k, ico: '🎖️', t: `«${CHALLENGES[k].title}» пройден`, d: `${CHALLENGES[k].days} дней в челлендже`, m: 'ch:' + k, n: CHALLENGES[k].days, r: CHALLENGES[k].days }));
+  const fin = Object.keys(CHALLENGES).filter(k => CHALLENGES[k].days).map(k => ({ id: 'ch_' + k, ico: '🎖️', t: `«${CHALLENGES[k].title}» пройден`, d: `${CHALLENGES[k].days} дней в челлендже`, m: 'ch:' + k, n: CHALLENGES[k].days, r: CHALLENGES[k].days * 10 }));
   document.getElementById('badgesGrid').innerHTML = BADGES.map(b => badgeHtml2(b, metric(b.m))).join('');
   document.getElementById('badgesChall').innerHTML = fin.map(b => badgeHtml2(b, metric(b.m))).join('');
   const all = [...BADGES, ...fin];
@@ -3055,7 +3140,8 @@ renderBadges = function() {
     _as(st);
     spinsN = st.spins_n || 0; boxesN = st.boxes_n || 0; claimedSet = new Set(st.claimed || []);
     renderRank(); renderBadges();
-    claimProgress(false);
+    /* названия этапов 2–3 грузятся отдельным файлом: ждём их (до 6 с), чтобы плашка показала «… пройден», а не «Достижение» */
+    { let w = 0; (function go(){ if(w++ < 12 && typeof window.lcStagesReady === 'function' && !window.lcStagesReady()) return setTimeout(go, 500); claimProgress(false); })(); }
   }; }
 async function claimProgress(force) {
   if(!sbUid || _claimBusy) return; _claimBusy = true;
@@ -3468,12 +3554,18 @@ function tourClose() {
   try { localStorage.setItem('lc_tour_seen', '1'); } catch(e) {}
 }
 function tourNext() { if(tourI < TOUR.length - 1) { tourI++; tourRender(); } else { tourClose(); } }
-setTimeout(() => {
+/* обучалка идёт ПОСЛЕ регистрации и мини-анкеты: гостю её не показываем, а вошедшему без цели сначала покажется анкета (lcOnb) */
+window.lcTourMaybe = function(force) {
   let seen = false; try { seen = localStorage.getItem('lc_tour_seen') === '1'; } catch(e) {}
-  const busy = [...document.querySelectorAll('.modal')].some(m => m.id !== 'tourModal' && getComputedStyle(m).display !== 'none');
-  const exp = user && (histDays.size > 0 || activeChallenges.size > 0);
-  if(!seen && !busy && !exp) tourOpen(); else window.__tourPending = false;
-}, 1500);
+  if(!user) return;
+  if(!user.goal && !force) return;
+  const exp = histDays.size > 0 || activeChallenges.size > 0;
+  if(seen || (exp && !force)) { window.__tourPending = false; return; }
+  let n = 0; (function go(){ const busy = [...document.querySelectorAll('.modal')].some(m => m.id !== 'tourModal' && getComputedStyle(m).display !== 'none');
+    if(busy && n++ < 40) return setTimeout(go, 800);
+    try { switchTab('home'); } catch(e) {} tourOpen(); })();
+};
+{ const _tc = tourClose; tourClose = function(){ _tc.apply(this, arguments); setTimeout(() => { try { window.lcTourStart && window.lcTourStart('home'); } catch(e) {} }, 500); }; }
 </script>
 <script>
 // ===================== Системная кнопка «Назад»: вкладки и окна =====================
@@ -5968,9 +6060,55 @@ async function dropChallenge(k) {
   setInterval(() => { try { Object.keys(ST).forEach(mark); inject(); } catch(e) {} }, 3000);
   // ---------- загрузка данных этапов отдельными файлами (главная страница не тяжелеет) ----------
   let loaded = 0;
-  function load(){ FILES.forEach(f => fetch(f).then(r => r.ok ? r.json() : []).then(list => { register(list); loaded++; inject(); }).catch(() => {})); }
+  function load(){ FILES.forEach(f => fetch(f).then(r => r.ok ? r.json() : []).then(list => { register(list); loaded++; inject(); try { renderBadges(); } catch(e) {} }).catch(() => {})); }
   window.lcStagesReady = () => loaded === FILES.length;
   if(document.readyState === 'complete') setTimeout(load, 300); else window.addEventListener('load', () => setTimeout(load, 300));
+})();
+</script>
+<script id="lcDaily">
+// ===================== Задания по дням: у челленджа свои 3 задания на каждый день (а не одни и те же 14 дней) =====================
+(function(){
+  const FILE = 'assets/daily/daily.437a0af6.json';
+  let D = {}, view = null;
+  const lm = () => { try { return langMode(); } catch(e) { return 'ru'; } };
+  const li = () => ({ ru: 0, uz: 1, en: 2 })[lm()] || 0;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const T = [{ day: (a, b) => 'День ' + a + ' из ' + b, today: 'сегодня', how: 'Как это делать' },
+             { day: (a, b) => a + '-kun / ' + b, today: 'bugun', how: 'Qanday bajariladi' },
+             { day: (a, b) => 'Day ' + a + ' of ' + b, today: 'today', how: 'How to do it' }];
+  function rep(k){ let n = 0; try { n = (stats && stats.rep_by && stats.rep_by[k]) || 0; } catch(e) {} try { const a = JSON.parse(localStorage.getItem('lc_st_days_' + k) || '[]'); n = Math.max(n, a.length); } catch(e) {} return n; }
+  function cur(k){ const N = D[k].length; let n = rep(k); try { if(!reportedToday.has(k)) n += 1; } catch(e) { n += 1; } return Math.min(N, Math.max(1, n)); }
+  window.lcDayStep = function(dl){ const k = currentChallenge; if(!D[k]) return; const c = cur(k); view = Math.max(1, Math.min(c, (view || c) + dl)); render(); };
+  function render(){
+    const k = currentChallenge, tl = document.getElementById('taskList'); if(!tl) return;
+    let hd = document.getElementById('dlDay');
+    if(!k || !D[k]) { if(hd) hd.style.display = 'none'; return; }
+    const i = li(), t = T[i], N = D[k].length, c = cur(k); if(view === null || view > c) view = c;
+    if(!hd) { hd = document.createElement('div'); hd.id = 'dlDay'; hd.setAttribute('data-notr', ''); tl.parentNode.insertBefore(hd, tl); }
+    hd.style.display = '';
+    hd.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px"><b style="color:var(--gold-color)">📅 ' + t.day(view, N) + (view === c ? ' · ' + t.today : '') + '</b>'
+      + '<span style="display:flex;gap:6px;flex-shrink:0"><button type="button" class="btn btn-outline" style="width:auto;padding:2px 10px" onclick="lcDayStep(-1)" ' + (view <= 1 ? 'disabled' : '') + '>‹</button> <button type="button" class="btn btn-outline" style="width:auto;padding:2px 10px" onclick="lcDayStep(1)" ' + (view >= c ? 'disabled' : '') + '>›</button></span></div>';
+    tl.setAttribute('data-notr', '');
+    tl.innerHTML = D[k][view - 1].map(x => '<label class="task-item"><input type="checkbox" class="task-check"><span><b>' + esc(x[0][i] || x[0][0]) + '</b>' + (x[1] && x[1][0] ? '<details><summary>' + t.how + '</summary>' + esc(x[1][i] || x[1][0]) + '</details>' : '') + '</span></label>').join('');
+  }
+  // предупреждение про питание и нагрузки показываем только у челленджей про здоровье и спорт
+  function notice(k){
+    const n = document.querySelector('#challengeModal .notice'); if(!n || !/^[cr]\d+(s[23])?_title$/.test(k || '')) return;
+    if(n.dataset.grOrig !== undefined) return; /* у групп свой текст */
+    const base = k.replace(/s[23]_title$/, '_title');
+    let health = false;
+    try { document.querySelectorAll('#tab-challenges .card').forEach(cd => { const b = cd.querySelector('[onclick*="openChallengeModal(\'' + base + '\')"],[data-stk="' + base + '"]'); if(b && cd.querySelector('.tag-health')) health = true; }); } catch(e) {}
+    n.style.display = health ? '' : 'none';
+  }
+  { const _o = openChallengeModal; openChallengeModal = function(k){
+      view = null; const r = _o.apply(this, arguments);
+      try { const n = document.querySelector('#challengeModal .notice'); if(n) n.style.display = ''; } catch(e) {}
+      setTimeout(() => { if(currentChallenge === k) { render(); notice(k); } }, 140);
+      return r; }; }
+  { const _tg = toggleLanguage; toggleLanguage = function(){ _tg.apply(this, arguments); setTimeout(render, 160); }; }
+  { const _sl = window.setLang; if(typeof _sl === 'function') window.setLang = function(){ const r = _sl.apply(this, arguments); setTimeout(render, 180); return r; }; }
+  function load(){ fetch(FILE).then(r => r.ok ? r.json() : {}).then(j => { D = j || {}; window.lcDaily = D; }).catch(() => {}); }
+  if(document.readyState === 'complete') setTimeout(load, 200); else window.addEventListener('load', () => setTimeout(load, 200));
 })();
 </script>
 

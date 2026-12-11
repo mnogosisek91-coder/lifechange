@@ -111,14 +111,14 @@ async function processRegistration() {
       if(!document.getElementById('agreeTerms').checked) return alert('Подтвердите возраст 18+ и согласие с офертой и политикой конфиденциальности.');
       const name = document.getElementById('regName').value.trim();
       if(!name) return alert('Введите имя или никнейм.');
-      const goal = document.querySelector('input[name="goal"]:checked')?.value || 'Вырабатывать дисциплину';
-      const support = document.getElementById('surveySupport').value;
-      const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name, goal, support, src: (function(){ try { return localStorage.getItem('lc_src') || ''; } catch(e) { return ''; } })() } } });
+      /* анкета (цель и формат поддержки) теперь показывается сразу после регистрации, отдельным окном */
+      const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name, src: (function(){ try { return localStorage.getItem('lc_src') || ''; } catch(e) { return ''; } })() } } });
       if(error) return alert(errMsg(error));
       if(!data.session) { alert('Мы отправили письмо для подтверждения. Подтвердите email и войдите.'); setAuthMode('login'); return; }
       sbUid = data.session.user.id; await hydrate(); track('register');
       closeModal('authModal'); document.getElementById('authNotice').style.display = 'none'; playSound('win');
-      alert(`🎉 Добро пожаловать, ${name}!\n\nВаши цели записаны:\n• Цель: ${goal}\n• Поддержка: ${support}\n\nМы подберем для вас оптимальную программу!`);
+      try { toast('🎉 Добро пожаловать, ' + name + '!'); } catch(e) {}
+      try { window.lcOnbCheck && window.lcOnbCheck(true); } catch(e) {}
     } else {
       const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
       if(error) return alert(errMsg(error));
