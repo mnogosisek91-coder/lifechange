@@ -2390,14 +2390,6 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
                     </div>
                 </div>
 
-                <div class="survey-group" style="margin-bottom: 0;">
-                    <label class="survey-label">Какой формат поддержки вам ближе?</label>
-                    <select id="surveySupport" style="width:100%; padding: 8px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:6px; color:#fff; font-size:0.85rem;">
-                        <option value="ИИ-Наставник и Челленджи">🤖 ИИ-Наставник и выполнение челленджей</option>
-                        <option value="Консультации Психолога">🧠 Личные консультации с психологом</option>
-                        <option value="Самостоятельно с трекером">📊 Самостоятельный трекинг привычек</option>
-                    </select>
-                </div>
             </div>
 
             <button class="btn btn-gold" id="onbSave" onclick="lcOnbSave()" style="margin-top:14px">Сохранить и продолжить</button>
@@ -5578,6 +5570,7 @@ try{Object.assign(UZ_EXACT,{"Первый полив": "Birinchi sug'orish", "П
 <script>try{Object.assign(UZ_EXACT,{"🌳 Дерево выросло!": "🌳 Daraxt o'sdi!", "Твоё дерево выросло до нового этапа!": "Daraxting yangi bosqichga o'sdi!"});Object.assign(EN_EXACT,{"🌳 Дерево выросло!": "🌳 Your tree has grown!", "Твоё дерево выросло до нового этапа!": "Your tree has reached a new stage!"});if(typeof refreshLang==='function')refreshLang();}catch(e){}</script>
 <script id="lcM3I18n">try{Object.assign(UZ_EXACT,{"Собери искры": "Uchqunlarni yig'", "Ходов:": "Yurishlar:", "Ещё раз": "Yana bir marta", "К дереву": "Daraxtga", "Капли для дерева:": "Daraxt uchun tomchilar:", "Победа!": "G'alaba!", "Ходы закончились": "Yurishlar tugadi", "Собери нужное число искр за отведённые ходы. Четыре в ряд дают золотую искру, пять в ряд дают вспышку, угол из пяти даёт бомбу.": "Belgilangan yurishlarda kerakli miqdordagi uchqunni yig'. To'rttasi qatorda oltin uchqun, beshtasi qatorda chaqnash, burchakda beshtasi bomba beradi.", "/ 12": "/ 12"});Object.assign(EN_EXACT,{"Собери искры": "Collect Sparks", "Ходов:": "Moves:", "Ещё раз": "Play again", "К дереву": "To the tree", "Капли для дерева:": "Drops for the tree:", "Победа!": "Victory!", "Ходы закончились": "Out of moves", "Собери нужное число искр за отведённые ходы. Четыре в ряд дают золотую искру, пять в ряд дают вспышку, угол из пяти даёт бомбу.": "Collect the required number of sparks within the move limit. Four in a row make a golden spark, five in a row make a flash, an L or T of five makes a bomb.", "/ 12": "/ 12"});if(typeof refreshLang==="function")refreshLang();}catch(e){}</script>
 <script id="lcNew11" src="js/lcNew11.js?v=63c4e59f"></script>
+<script id="lcNew45" src="js/lcNew45.js?v=c1b37104"></script>
 <script id="lcChat" src="js/lcChat.js?v=5e74ea2b"></script>
 
 <script>
@@ -6068,7 +6061,7 @@ async function dropChallenge(k) {
 <script id="lcDaily">
 // ===================== Задания по дням: у челленджа свои 3 задания на каждый день (а не одни и те же 14 дней) =====================
 (function(){
-  const FILE = 'assets/daily/daily.a7cd9413.json';
+  const FILE = 'assets/daily/daily.f42c93d8.json';
   let D = {}, view = null;
   const lm = () => { try { return langMode(); } catch(e) { return 'ru'; } };
   const li = () => ({ ru: 0, uz: 1, en: 2 })[lm()] || 0;
