@@ -305,7 +305,7 @@ async function submitChallengeReport() {
     if(userPlan === 'free') activeChallenges.add(key);
     syncUI(); initHabitGrid(); tickTimer(); playSound('success'); track('report_accepted');
     closeModal('challengeModal'); hydrate();
-    alert('Отчёт принят! Вам начислено ' + r.gain + ' искр. 🔥' + (r.ref_bonus ? '\n🎁 Плюс ' + r.ref_bonus + ' искр бонус по приглашению: 3 дня с нами!' : ''));
+    if(!r.gain && !r.ref_bonus) alert('Отчёт принят! ✅ Прогресс засчитан. На бесплатном тарифе искры начисляются за 5 отчётов в день, сегодняшний лимит уже набран. В PRO лимита нет и искры x2.'); else alert('Отчёт принят! Вам начислено ' + r.gain + ' искр. 🔥' + (r.ref_bonus ? '\n🎁 Плюс ' + r.ref_bonus + ' искр бонус по приглашению: 3 дня с нами!' : ''));
   } catch(e) { alert(errMsg(e)); }
   finally { busy = false; if(btn) btn.disabled = false; }
 }

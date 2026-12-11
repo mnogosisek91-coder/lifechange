@@ -2134,6 +2134,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <h4>6. Ваши права</h4><p>Вы можете запросить доступ к своим данным, их исправление или удаление аккаунта, написав на lifechangee@mail.ru. Данные хранятся, пока действует аккаунт, и удаляются после обращения, если закон не требует иного.</p></div><div class="legal-doc" id="legal-points"><h3>Правила программы искр</h3>
 <ul><li>Искры — внутренняя единица Платформы, не являются деньгами, не обмениваются на деньги и не передаются другим пользователям.</li>
 <li>Начисляются за отчёты (не более одного в день по каждому челленджу), ежедневный вход, колесо фортуны и приглашённых друзей: ступенчатая награда за друзей: 1 друг, активный 3 дня, 3 или 10 друзей, активных 7 дней.</li>
+<li>На бесплатном тарифе искры за отчёты начисляются за первые 5 отчётов в сутки. Остальные отчёты засчитываются в прогресс челленджа, но без искр. В PRO этого лимита нет.</li>
 <li>За фиктивные или чужие отчёты, дубли и несколько аккаунтов искры аннулируются, а аккаунт может быть заблокирован.</li>
 <li>Каталог наград, их стоимость в искрах и наличие могут меняться. Скидки партнёров предоставляются на условиях партнёров.</li>
 <li>Мистери-бокс: искры за открытие списываются сразу, выигрыш может быть больше или меньше стоимости бокса. Шансы указаны на странице наград, возврат искр за открытый бокс не производится.</li>
@@ -2430,7 +2431,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 
     <script src="js/main0.js?v=f57e625e"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="js/main1.js?v=46737b7e"></script>
+<script src="js/main1.js?v=c63df918"></script>
 
 <script src="js/main2.js?v=72ce4f30"></script>
 <script>
@@ -2604,6 +2605,8 @@ async function onTelegramAuth(u) {
 }
 { const _om = openModal; openModal = function(id) { _om(id); if(id === 'authModal') mountTelegramLogin(); }; }
 </script>
+<script id="lcSparkCap">try{Object.assign(UZ_EXACT,{"Отчёт принят! ✅ Прогресс засчитан. На бесплатном тарифе искры начисляются за 5 отчётов в день, сегодняшний лимит уже набран. В PRO лимита нет и искры x2.": "Hisobot qabul qilindi! ✅ Progress hisoblandi. Bepul tarifda uchqunlar kuniga 5 ta hisobot uchun beriladi, bugungi limit to'ldi. PRO'da limit yo'q va uchqunlar x2.", "На бесплатном тарифе искры за отчёты начисляются за первые 5 отчётов в сутки. Остальные отчёты засчитываются в прогресс челленджа, но без искр. В PRO этого лимита нет.": "Bepul tarifda hisobotlar uchun uchqunlar sutkasiga birinchi 5 ta hisobot uchun beriladi. Qolgan hisobotlar chellenj progressiga hisoblanadi, lekin uchqunsiz. PRO'da bu limit yo'q."});}catch(e){}
+window.addEventListener('load',function(){try{if(window.EN_EXACT)Object.assign(window.EN_EXACT,{"Отчёт принят! ✅ Прогресс засчитан. На бесплатном тарифе искры начисляются за 5 отчётов в день, сегодняшний лимит уже набран. В PRO лимита нет и искры x2.": "Report accepted! ✅ Progress counted. On the free plan, sparks are given for 5 reports a day, and today's limit is reached. PRO has no limit and x2 sparks.", "На бесплатном тарифе искры за отчёты начисляются за первые 5 отчётов в сутки. Остальные отчёты засчитываются в прогресс челленджа, но без искр. В PRO этого лимита нет.": "On the free plan, sparks for reports are given for the first 5 reports per day. Further reports count toward challenge progress but give no sparks. PRO has no such limit."});}catch(e){}});</script>
 <script id="lcOnb">
 // ===================== Анкета сразу после регистрации → потом обучалка; вход через Google =====================
 Object.assign(UZ_EXACT, {"👋 Добро пожаловать!": "👋 Xush kelibsiz!", "Ответь на два вопроса: так мы подскажем, с каких челленджей начать.": "Ikki savolga javob bering: shunda qaysi chellenjlardan boshlashni maslahat beramiz.", "📋 Небольшая анкета": "📋 Kichik so'rovnoma", "Сохранить и продолжить": "Saqlash va davom etish", "Пропустить": "O'tkazib yuborish", "Войти через Google": "Google orqali kirish", "Продолжая через Telegram или Google, вы подтверждаете, что вам 18+, и принимаете": "Telegram yoki Google orqali davom etib, siz 18 yoshdan oshganingizni tasdiqlaysiz va quyidagilarni qabul qilasiz:", "Не удалось войти через Google. Попробуйте ещё раз.": "Google orqali kirib bo'lmadi. Qayta urinib ko'ring.", "Цель сохранена": "Maqsad saqlandi"});
