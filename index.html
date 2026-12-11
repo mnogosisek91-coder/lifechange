@@ -6068,7 +6068,7 @@ async function dropChallenge(k) {
 <script id="lcDaily">
 // ===================== Задания по дням: у челленджа свои 3 задания на каждый день (а не одни и те же 14 дней) =====================
 (function(){
-  const FILE = 'assets/daily/daily.c04dc872.json';
+  const FILE = 'assets/daily/daily.a7cd9413.json';
   let D = {}, view = null;
   const lm = () => { try { return langMode(); } catch(e) { return 'ru'; } };
   const li = () => ({ ru: 0, uz: 1, en: 2 })[lm()] || 0;
@@ -6077,19 +6077,19 @@ async function dropChallenge(k) {
              { day: (a, b) => a + '-kun / ' + b, today: 'bugun', how: 'Qanday bajariladi' },
              { day: (a, b) => 'Day ' + a + ' of ' + b, today: 'today', how: 'How to do it' }];
   function rep(k){ let n = 0; try { n = (stats && stats.rep_by && stats.rep_by[k]) || 0; } catch(e) {} try { const a = JSON.parse(localStorage.getItem('lc_st_days_' + k) || '[]'); n = Math.max(n, a.length); } catch(e) {} return n; }
-  function cur(k){ const N = D[k].length; let n = rep(k); try { if(!reportedToday.has(k)) n += 1; } catch(e) { n += 1; } return Math.min(N, Math.max(1, n)); }
-  window.lcDayStep = function(dl){ const k = currentChallenge; if(!D[k]) return; const c = cur(k); view = Math.max(1, Math.min(c, (view || c) + dl)); render(); };
+  function cur(k){ const N = get(k).length; let n = rep(k); try { if(!reportedToday.has(k)) n += 1; } catch(e) { n += 1; } return Math.min(N, Math.max(1, n)); }
+  window.lcDayStep = function(dl){ const k = currentChallenge; if(!get(k)) return; const c = cur(k); view = Math.max(1, Math.min(c, (view || c) + dl)); render(); };
   function render(){
     const k = currentChallenge, tl = document.getElementById('taskList'); if(!tl) return;
     let hd = document.getElementById('dlDay');
-    if(!k || !D[k]) { if(hd) hd.style.display = 'none'; return; }
-    const i = li(), t = T[i], N = D[k].length, c = cur(k); if(view === null || view > c) view = c;
+    if(!k || !get(k)) { if(hd) hd.style.display = 'none'; return; }
+    const i = li(), t = T[i], N = get(k).length, c = cur(k); if(view === null || view > c) view = c;
     if(!hd) { hd = document.createElement('div'); hd.id = 'dlDay'; hd.setAttribute('data-notr', ''); tl.parentNode.insertBefore(hd, tl); }
     hd.style.display = '';
     hd.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px"><b style="color:var(--gold-color)">📅 ' + t.day(view, N) + (view === c ? ' · ' + t.today : '') + '</b>'
       + '<span style="display:flex;gap:6px;flex-shrink:0"><button type="button" class="btn btn-outline" style="width:auto;padding:2px 10px" onclick="lcDayStep(-1)" ' + (view <= 1 ? 'disabled' : '') + '>‹</button> <button type="button" class="btn btn-outline" style="width:auto;padding:2px 10px" onclick="lcDayStep(1)" ' + (view >= c ? 'disabled' : '') + '>›</button></span></div>';
     tl.setAttribute('data-notr', '');
-    tl.innerHTML = D[k][view - 1].map(x => '<label class="task-item"><input type="checkbox" class="task-check"><span><b>' + esc(x[0][i] || x[0][0]) + '</b>' + (x[1] && x[1][0] ? '<details><summary>' + t.how + '</summary>' + esc(x[1][i] || x[1][0]) + '</details>' : '') + '</span></label>').join('');
+    tl.innerHTML = get(k)[view - 1].map(x => '<label class="task-item"><input type="checkbox" class="task-check"><span><b>' + esc(x[0][i] || x[0][0]) + '</b>' + (x[1] && x[1][0] ? '<details><summary>' + t.how + '</summary>' + esc(x[1][i] || x[1][0]) + '</details>' : '') + '</span></label>').join('');
   }
   // предупреждение про питание и нагрузки показываем только у челленджей про здоровье и спорт
   function notice(k){
@@ -6110,7 +6110,10 @@ async function dropChallenge(k) {
   /* формат 1: массив дней; формат 2: { p: [пул1, пул2, пул3] } — день d берёт из каждого пула свой вариант, пулы разной длины, поэтому сочетания каждый день разные */
   function expand(k, v){ if(Array.isArray(v)) return v; if(!v || !v.p) return null; const N = (CHALLENGES[k] && CHALLENGES[k].days) || 14, out = [];
     for(let d = 0; d < N; d++) out.push(v.p.map(pl => pl[d % pl.length])); return out; }
-  function load(){ fetch(FILE).then(r => r.ok ? r.json() : {}).then(j => { D = {}; Object.keys(j || {}).forEach(k => { const x = expand(k, j[k]); if(x) D[k] = x; }); window.lcDaily = D; }).catch(() => {}); }
+  /* разворачиваем пулы в дни в момент открытия: длина этапов 2–3 приходит отдельным файлом и может загрузиться позже */
+  let RAW = {};
+  function get(k){ if(!RAW[k]) return null; const N = (CHALLENGES[k] && CHALLENGES[k].days) || 14; if(!D[k] || (!Array.isArray(RAW[k]) && D[k].length !== N)) D[k] = expand(k, RAW[k]); return D[k]; }
+  function load(){ fetch(FILE).then(r => r.ok ? r.json() : {}).then(j => { RAW = j || {}; D = {}; window.lcDaily = new Proxy({}, { get: (_, k) => get(k), has: (_, k) => !!RAW[k], ownKeys: () => Object.keys(RAW), getOwnPropertyDescriptor: (_, k) => RAW[k] ? { enumerable: true, configurable: true, value: get(k) } : undefined }); }).catch(() => {}); }
   if(document.readyState === 'complete') setTimeout(load, 200); else window.addEventListener('load', () => setTimeout(load, 200));
 })();
 </script>
