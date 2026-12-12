@@ -796,7 +796,7 @@ var TPOOL=[
  {id:'fragile',n:'Хрупкая защита',d:'Здоровье дракона всего 40%',diff:3,lives:4,ic:function(){return IC('heart')}},
  {id:'bossnow',n:'Босс сразу',d:'Сразу выходит босс главы, без волн',diff:3,boss:1,ic:function(){return '<img class="ic" alt="" src="'+_src.b1+'">'}},
  {id:'iron',n:'Железная воля',d:'Враги бьют чаще на 30%, здоровье дракона 60%',diff:3,spd:1.3,lives:6,ic:function(){return IC('swords')}}];
-var TRW={1:{gold:80,heat:1},2:{gold:130,heat:1,sparks:1},3:{gold:180,heat:2,gems:1}};
+var TRW={1:{gold:120},2:{gold:170,sparks:1},3:{gold:260,gems:1}};
 function tpState(){var dk=dayKey();if(!P.tp||P.tp.d!==dk)P.tp={d:dk,used:{},done:{}};return P.tp}
 function tpMods(){var r=qRand('t'+dayKey()),a=TPOOL.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,3)}
 function tpBase(){var ch=1;for(var c=CAMP.length;c>=1;c--){if(campOpen(c,1)){ch=c;break}}return ch}
@@ -1042,12 +1042,12 @@ function qEv(t,n){var q=qRefresh();q.ds.concat(q.ws).forEach(function(x){if(x.t=
 function qCnt(){var q=qRefresh(),c={d:0,w:0,a:0};q.ds.forEach(function(x){if(!x.c&&x.p>=x.n)c.d++});q.ws.forEach(function(x){if(!x.c&&x.p>=x.n)c.w++});ACH.forEach(function(a,i){if(!q.a[i]&&a.p()>=a.n)c.a++});return c}
 function qBadge(){var q=qRefresh(),c=0;q.ds.concat(q.ws).forEach(function(x){if(!x.c&&x.p>=x.n)c++});ACH.forEach(function(a,i){if(!q.a[i]&&a.p()>=a.n)c++});
   var b=document.getElementById('nbq');if(b){b.style.display=c?'':'none';b.textContent=c}return c}
-function rewTxt(r){var o=[];if(r.gold||r.sparks)o.push(IC('coin')+' '+((r.gold||0)+(r.sparks||0)*40));if(r.heat)o.push(IC('heat')+' '+r.heat);if(r.gems)o.push(IC('gem')+' '+r.gems);return o.join('  ')}
+function rewTxt(r){var o=[];if(r.gold||r.sparks)o.push(IC('coin')+' '+((r.gold||0)+(r.sparks||0)*40));if(r.gems)o.push(IC('gem')+' '+r.gems);return o.join('  ')}
 var GEM_DAY=3;
 function gemEarn(n){n=n||0;if(n<=0)return 0;var k=dayKey();if(!P.gd||P.gd.d!==k)P.gd={d:k,n:0};var g=Math.max(0,Math.min(n,GEM_DAY-P.gd.n));P.gd.n+=g;return g}
 if(!RELEASE)window.__gem=function(n){return gemEarn(n)};if(!RELEASE)window.__gA=function(g){return gAllow(g)};if(!RELEASE)window.__sr=function(){hideScreen();startRound()};if(!RELEASE)window.__sres=showResult;if(!RELEASE)window.__shard=shardRoll;if(!RELEASE)window.__pity=artPity;
 function giveRC(r){r.gems=gemEarn(r.gems);giveR(r)}
-function giveR(r){P.gold+=(r.gold||0)+(r.sparks||0)*40;P.heat=(P.heat||0)+(r.heat||0);if(PLAT_ON&&r.heat)P.hp=(P.hp||0)+r.heat;P.gems+=r.gems||0}
+function giveR(r){P.gold+=(r.gold||0)+(r.sparks||0)*40;P.gems+=r.gems||0}
 function leftTxt(ms){var m=Math.max(1,Math.floor(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);m=m%60;return d?d+' д '+h+' ч':(h?h+' ч '+m+' мин':m+' мин')}
 var qTab='d';
 function showTasks(tab){
@@ -1294,7 +1294,7 @@ function castSpell(id){
 var tipHold=false,tipQ=[],tipCur=null,tipBusy=false,tipEl=null;
 var TIPS={
  w:[{t:'Добро пожаловать, Хранитель! 🐉',x:'Тебя ждёт дракон, которого нужно растить и защищать. Покажу за минуту, где что. Подсказки появятся только один раз.'},
-  {sel:'#hud',t:'Твои ресурсы',x:'🪙 Золото: улучшения и сундуки. 💎 Самоцветы: редкая валюта, ими покупают королевские сундуки и навыки. 🔥 Тепло: растит твоего дракона на платформе LifeChange.'},
+  {sel:'#hud',t:'Твои ресурсы',x:'🪙 Золото: улучшения и сундуки. 💎 Самоцветы: редкая валюта, ими покупают королевские сундуки и навыки.'},
   {sel:'#home .bld',t:'Логово',x:'Это твоя главная постройка. Нажми на неё, чтобы улучшить: дракон станет сильнее. Остальные постройки стоят в Городе клана, во вкладке «Клан».'},
   {sel:'#dtog',t:'События',x:'Отсюда ты идёшь в бой: Путь дракона, бесконечная Защита и ежедневные Искушения. Начни с Пути дракона.'},
   {sel:'#nav',t:'Меню внизу',x:'🐉 Дракон: статы, навыки, артефакты и заклинания. 🎁 Магазин: сундуки. 📜 Задания: награды каждый день. 🛡️ Клан: команда игроков.'},
@@ -1459,7 +1459,7 @@ function hud(){qBadge();trNav();clBadge();
 var ov=document.getElementById('ov'),ovbox=document.getElementById('ovbox');
 var scrClk=0,scrHk=0;function screen(html,page){if(!scrHk){scrHk=1;ovbox.addEventListener('click',function(){scrClk=Date.now()},true)}var k0=ovbox.dataset.sk,y0=ovbox.scrollTop,was=ov.classList.contains('on');ov.dataset.bg=mode;ovbox.innerHTML=html;var h2=ovbox.querySelector('h2'),k=mode+'|'+(h2?h2.textContent:'');ovbox.dataset.sk=k;ov.classList.add('on');ov.classList.toggle('page',!!page);ovbox.scrollTop=(was&&k0===k&&Date.now()-scrClk<2500)?y0:0}
 function hideScreen(){ov.classList.remove('on');ov.classList.remove('page');if(mode==='clan'){try{setMode('home');hud();renderBuildings()}catch(e){}}[].forEach.call(navEl.children,function(x){x.classList.toggle('on',x.dataset.m===mode)})}
-function resRow(nh){return '<div class="res" id="resrow"><span>🪙 '+fK(P.gold)+'</span>'+(nh?'':'<span>🔥 '+fK(P.heat||0)+'</span>')+'<span>💎 '+fK(P.gems)+'</span></div>'}
+function resRow(nh){return '<div class="res" id="resrow"><span>🪙 '+fK(P.gold)+'</span>'+'<span>💎 '+fK(P.gems)+'</span></div>'}
 function sIcon(id){return '<img alt="" src="'+SKIMG[id]+'">'}
 function woodCost(){return Math.round(1000*(1-BT('market',bLv('market'))/100))}
 function statsTable(){
@@ -1673,7 +1673,7 @@ function showClan(tab){if(CLS()&&Date.now()-clSyncAt>15000&&clSyncAt&&!clBg){clB
 /* ---- Тестовая панель (только для проверки) ---- */
 function showTest(msg){var c=P.clan,me=c&&clMe();
   screen('<h2>Тестовый режим</h2><p style="margin:0;font-size:13px;opacity:.8">Только для проверки, в готовой игре не будет.</p>'+(msg?'<p style="color:#ffd166;margin:6px 0">'+msg+'</p>':'')+
-   '<button class="b" id="tCT" style="margin:6px 0">▶ Запустить клановый турнир сразу</button><div class="sec" style="margin:8px 0 4px">ТУРНИРЫ (время)</div><div class="kr"><button data-td="auto">Авто</button><button data-td="d1reg">1×1: запись</button><button data-td="d1fight">1×1: бой</button></div><div class="kr"><button data-td="d1rd">1×1: без ожидания</button><button data-td="d1end">1×1: итоги</button><button data-td="wkend">Закончить неделю</button></div><div class="kr"><button data-td="ctreg">Клан: запись</button><button data-td="ctfight">Клан: бои</button><button data-td="ctday">+¼ турнира</button></div><div class="kr"><button data-td="ctend">Клан: итоги</button><button data-td="clr">Сброс участия</button></div><div class="sec" style="margin:8px 0 4px">РЕСУРСЫ</div><div class="kr"><button data-tg="gold:10000">+10 000 🪙</button><button data-tg="gems:100">+100 💎</button></div><div class="kr"><button data-tg="sparks:50">+50 ✨</button><button data-tg="heat:50">+50 🔥</button></div>'+
+   '<button class="b" id="tCT" style="margin:6px 0">▶ Запустить клановый турнир сразу</button><div class="sec" style="margin:8px 0 4px">ТУРНИРЫ (время)</div><div class="kr"><button data-td="auto">Авто</button><button data-td="d1reg">1×1: запись</button><button data-td="d1fight">1×1: бой</button></div><div class="kr"><button data-td="d1rd">1×1: без ожидания</button><button data-td="d1end">1×1: итоги</button><button data-td="wkend">Закончить неделю</button></div><div class="kr"><button data-td="ctreg">Клан: запись</button><button data-td="ctfight">Клан: бои</button><button data-td="ctday">+¼ турнира</button></div><div class="kr"><button data-td="ctend">Клан: итоги</button><button data-td="clr">Сброс участия</button></div><div class="sec" style="margin:8px 0 4px">РЕСУРСЫ</div><div class="kr"><button data-tg="gold:10000">+10 000 🪙</button><button data-tg="gems:100">+100 💎</button></div><div class="kr"><button data-tg="sparks:50">+50 ✨</button></div>'+
    '<div class="sec" style="margin:8px 0 4px">ДРАКОН</div><div class="kr"><button data-tl="10">+10 уровней</button><button data-tl="100">Уровень 100</button></div><div class="kr"><button id="tStage">Этап и цвет дракона</button><button id="tEgg">🥚 Вернуть в яйцо</button></div>'+
    '<div class="sec" style="margin:8px 0 4px">КЛАН</div><div class="kr"><button data-tc="join">Вступить в клан (все постройки 5)</button></div><div class="kr"><button data-tc="fill">Заполнить до 29</button><button data-tc="apps">+3 заявки</button></div>'+
    (c?'<div class="kr"><button data-tr="leader">Лидер</button><button data-tr="elder">Старейшина</button><button data-tr="guard">Страж</button></div><div class="kr"><button data-tr="warrior">Воин</button><button data-tr="chick">Птенец</button><button data-tc="vault">+5000 в хранилище</button><button data-tc="cxp">+5000 опыта клана</button></div><p class="qinfo" style="text-align:center">Сейчас: '+clRk(me.r)+', участников '+c.mem.length+' / '+CL_MAX+'</p><div class="kr"><button data-tc="reset">Сбросить постройки клана</button><button data-tc="leave">Выйти из клана</button></div>':'<p class="qinfo" style="text-align:center">Клана нет: создай или вступи.</p>')+
@@ -1698,7 +1698,7 @@ function showTest(msg){var c=P.clan,me=c&&clMe();
     if(k==='reset'){cl.b={};cl.vault=0;save();updateBuildings();return showTest('Постройки клана сброшены')}}});
   document.getElementById('tX').onclick=function(){hideScreen();if(mode==='home')renderBuildings()}}
 /* ---- ежедневная награда ---- */
-var DAILY=[{g:'coin',t:'60 золота',r:{gold:60}},{g:'heat',t:'1 тепло',r:{heat:1}},{g:'chestW',t:'Деревянный сундук',ch:'wood'},{g:'coin',t:'120 золота',r:{gold:120}},{g:'coin',t:'80 золота',r:{gold:80}},{g:'heat',t:'2 тепла',r:{heat:2}},{g:'chestS',t:'Серебряный сундук + 1 самоцвет',ch:'silver',r:{gems:1}}];
+var DAILY=[{g:'coin',t:'60 золота',r:{gold:60}},{g:'coin',t:'90 золота',r:{gold:90}},{g:'chestW',t:'Деревянный сундук',ch:'wood'},{g:'coin',t:'120 золота',r:{gold:120}},{g:'coin',t:'80 золота',r:{gold:80}},{g:'coin',t:'150 золота',r:{gold:150}},{g:'chestS',t:'Серебряный сундук + 1 самоцвет',ch:'silver',r:{gems:1}}];
 function dlState(){P.dl=P.dl||{d:'',i:0};return P.dl}
 function dlClaimed(){return dlState().d===dayKey()}
 function dlCal(cur,done){return '<div class="dcal">'+DAILY.map(function(x,i){var st_=i<cur?'past':(i===cur?(done?'past':'now'):'');
@@ -1867,7 +1867,7 @@ function showDragon(tab){artMig();if(tab)dTab=tab;P.ds=P.ds||{s:0,h:0,a:0};P.art
           '<div class="two"><button class="b'+(eq2?' alt':'')+'" data-e="'+sa.id+'">'+(eq2?'Снять':'Надеть')+'</button>'+(o.l<AMAX?'<button class="b'+(can?'':' alt')+'" data-up="'+sa.id+'"'+(can?'':' disabled')+'>Улучшить</button>':'')+'</div></div>'}}
     else det='<p class="qinfo" style="text-align:center">Нажми на артефакт, чтобы увидеть описание</p>';
     body='<div class="slots">'+sl+'</div><div class="agrid">'+grid+'</div>'+det+fgShow()}
-  var dl=dLevel();screen(resRow()+(PLATST?'<p class="qinfo" style="text-align:center;margin:2px 0 6px">Тепло из игры дракону на платформе: '+(P.hk&&P.hk.d===dayKey()?P.hk.n:0)+' из 2 сегодня</p>':'')+'<div class="dhero"><b class="dnick">'+sEsc(myNick())+'</b><div class="dlg">'+lgIc(leagueOf(dsPower()).k)+leagueOf(dsPower()).n+'</div><img alt="" src="'+dragSrc(MYDK)+'"><span>Ур. '+dl.l+'</span></div>'+(PLATST&&CLS()?'<button class="b" id="myPf" style="width:100%;margin:0 0 8px">📝 Мой профиль и «О себе»</button>':'')+'<div class="dlv"><b>Уровень '+dl.l+'</b><div class="qb"><i style="width:'+(dl.n?Math.round(dl.x/dl.n*100):100)+'%"></i></div><small>'+(dl.n?'Опыт '+dl.x+' / '+dl.n:'Максимальный уровень')+'</small></div>'+skinCard()+'<div class="qseg" style="grid-template-columns:repeat(4,1fr);font-size:11px">'+[['s','Статы'],['p','Навыки'],['a','Артефакты'],['z','Заклинания']].map(function(t){return '<button data-tab="'+t[0]+'"'+(dTab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+body+'<button class="g" id="dsX">Закрыть</button>',true);
+  var dl=dLevel();screen(resRow()+'<div class="dhero"><b class="dnick">'+sEsc(myNick())+'</b><div class="dlg">'+lgIc(leagueOf(dsPower()).k)+leagueOf(dsPower()).n+'</div><img alt="" src="'+dragSrc(MYDK)+'"><span>Ур. '+dl.l+'</span></div>'+(PLATST&&CLS()?'<button class="b" id="myPf" style="width:100%;margin:0 0 8px">📝 Мой профиль и «О себе»</button>':'')+'<div class="dlv"><b>Уровень '+dl.l+'</b><div class="qb"><i style="width:'+(dl.n?Math.round(dl.x/dl.n*100):100)+'%"></i></div><small>'+(dl.n?'Опыт '+dl.x+' / '+dl.n:'Максимальный уровень')+'</small></div>'+skinCard()+'<div class="qseg" style="grid-template-columns:repeat(4,1fr);font-size:11px">'+[['s','Статы'],['p','Навыки'],['a','Артефакты'],['z','Заклинания']].map(function(t){return '<button data-tab="'+t[0]+'"'+(dTab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+body+'<button class="g" id="dsX">Закрыть</button>',true);
   [].forEach.call(ovbox.querySelectorAll('button[data-tab]'),function(b){b.onclick=function(){showDragon(b.dataset.tab)}});
   var mp=document.getElementById('myPf');if(mp)mp.onclick=function(){showProfile('Ты')};
   [].forEach.call(ovbox.querySelectorAll('button[data-d]'),function(b){b.onclick=function(){var k=b.dataset.d,l=dsL(k),c=dsCost(l);if(l>=DSMAX||P.gold<c)return;P.gold-=c;P.ds[k]=l+1;save();hud();updateDPill();showDragon()}});
@@ -1912,7 +1912,7 @@ function showShop(reward){
   setMode('shop');var sl=spLeft();
   var cards=Object.keys(CH).map(function(k){var c=CH[k],cost=chCost(k),dead=false;
     return '<div class="cc"><div class="ci">'+c.ic+'<button class="ib" data-i="'+k+'" aria-label="Шансы выпадения">i</button></div><div class="ct"><b>'+c.n+'</b><span>'+c.d+'</span>'+(dead?'<small style="color:#ffd166">Все заклинания уже открыты — сундук не нужен</small>':(k!=='wood'&&sl.lk>0&&sl.lk<=2?'<small style="color:#ffd166">Осталось открыть заклинаний: '+sl.lk+'</small>':''))+'</div><button data-k="'+k+'"'+((P[c.cur]<cost||dead)?' disabled':'')+'>'+(dead?'Максимум':cost+' '+CUR[c.cur])+'</button></div>'}).join('');
-  var ex=[{ic:'🔥',n:'Тепло для дракона',d:'4 💎 → 3 🔥 тепла: от него растёт дракон',k:'g2h',cost:4,cur:'gems'}].filter(function(c){return !(PLATST&&c.k==='g2h')}).map(function(c){
+  var ex=[].filter(function(c){return 0}).map(function(c){
     return '<div class="cc"><div class="ci">'+c.ic+'</div><div class="ct"><b>'+c.n+'</b><span>'+c.d+'</span></div><button data-x="'+c.k+'"'+(P[c.cur]<c.cost?' disabled':'')+'>'+c.cost+' '+CUR[c.cur]+'</button></div>'}).join('');
   screen('<div class="hdr"><h2>Магазин</h2></div>'+resRow()+
     '<div id="rwBox" style="min-height:8px">'+(reward||'')+'</div>'+
@@ -1925,7 +1925,7 @@ function showShop(reward){
   [].forEach.call(ovbox.querySelectorAll('button.ib'),function(b){b.onclick=function(e){e.stopPropagation();showOdds(b.dataset.i)}});
   [].forEach.call(ovbox.querySelectorAll('button[data-k]'),function(b){b.onclick=function(){buyChest(b.dataset.k)}});
   [].forEach.call(ovbox.querySelectorAll('button[data-x]'),function(b){b.onclick=function(){
-    var exM='';if(b.dataset.x==='g2c'){var n=Math.floor(+(document.getElementById('exN')||{}).value);if(!(n>=1)||n>P.gems)return;P.gems-=n;P.gold+=500*n;exM='Обмен выполнен: +'+(500*n)+' 🪙'}else if(b.dataset.x==='g2h'&&P.gems>=4){P.gems-=4;P.heat=(P.heat||0)+3}else return;save();hud();showShop(exM?'':'<div class="reveal" style="justify-content:center"><b>Обмен выполнен</b></div>');if(exM){var xt=document.getElementById('exT');if(xt){xt.textContent=exM;xt.style.color='#7ee2a8'}}}})}
+    var exM='';if(b.dataset.x==='g2c'){var n=Math.floor(+(document.getElementById('exN')||{}).value);if(!(n>=1)||n>P.gems)return;P.gems-=n;P.gold+=500*n;exM='Обмен выполнен: +'+(500*n)+' 🪙'}else return;save();hud();showShop(exM?'':'<div class="reveal" style="justify-content:center"><b>Обмен выполнен</b></div>');if(exM){var xt=document.getElementById('exT');if(xt){xt.textContent=exM;xt.style.color='#7ee2a8'}}}})}
 function buyChest(k){
   var c=CH[k],cost=chCost(k);if(P[c.cur]<cost)return;
   P[c.cur]-=cost;if(k==='wood')P.chests++;
@@ -2508,7 +2508,7 @@ var kpBusy=0,kpT=0;
 window.kpSoon=function(){if(!PLATST||kpT)return;kpT=setTimeout(function(){kpT=0;kpSync()},900)};
 function kpSync(force){
   if(!PLATST||!plCl||kpBusy)return;
-  var link=P.glink===1,g0=P.gems,b0=link?(P.gbase||0):g0,dg=Math.round(g0-b0),hp=Math.max(0,Math.round(P.hp||0));
+  var link=P.glink===1,g0=P.gems,b0=link?(P.gbase||0):g0,dg=Math.round(g0-b0),hp=0;P.hp=0;
   if(link&&!dg&&!hp&&!force)return;
   kpBusy=1;
   plCl.rpc('keeper_sync',{p_gems:dg,p_heat:hp}).then(function(q){kpBusy=0;
@@ -2538,12 +2538,12 @@ function modDo(fn,args){return plCl.rpc(fn,args).then(function(q){if(q.error){al
 function setDL(l){var x=0;for(var i=1;i<l;i++)x+=xpNeed(i);P.xp=x}
 function testPanel(bd){
   var G=[['🪙 +1 000',function(){P.gold+=1000}],['🪙 +100 000',function(){P.gold+=100000}],['🪙 +10 млн',function(){P.gold+=10000000}],
-   ['💎 +100',function(){P.gems+=100}],['💎 +10 000',function(){P.gems+=10000}],['🔥 +100',function(){P.heat=(P.heat||0)+100}],['🔥 +10 000',function(){P.heat=(P.heat||0)+10000}],
+   ['💎 +100',function(){P.gems+=100}],['💎 +10 000',function(){P.gems+=10000}],
    ['Дракон +1 ур.',function(){setDL(Math.min(DLMAX,dLevel().l+1))}],['+10 ур.',function(){setDL(Math.min(DLMAX,dLevel().l+10))}],['МАКС ур.',function(){setDL(DLMAX)}],['Сброс ур. 1',function(){P.xp=0}],
    ['⭐ +10 000 опыта',function(){P.xp=(P.xp||0)+10000}],['Открыть все магии',function(){SK.forEach(function(x){if(P.unlocked.indexOf(x.id)<0)P.unlocked.push(x.id)})}],['Магии +5 ур.',function(){P.lv=P.lv||{};P.unlocked.forEach(function(id){P.lv[id]=Math.min(50,(P.lv[id]||1)+5)})}],['Магии ур. 1',function(){P.lv={}}]];
   var SKN2=[['sk_gold','Золотой король'],['sk_obs','Обсидиан'],['sk_frost','Лунный лёд'],['sk_cosmic','Космический страж'],['sk_clock','Часовой']];
   var dl=dLevel();
-  bd.innerHTML='<p class="qinfo" style="text-align:center;margin:2px 0">🪙 '+P.gold+' · 💎 '+P.gems+' · 🔥 '+(P.heat||0)+' · дракон ур. '+dl.l+' · магий '+P.unlocked.length+'</p><p class="qinfo" style="text-align:center;margin:0 0 4px;color:#ffcf7a">Только для админа. Меняет сохранение в этом браузере (демо), на платформу не влияет.</p><div class="mrow" id="tBtns" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div><div class="qinfo" style="text-align:center;margin:8px 0 2px">Примерить облик (только в игре, на платформе не меняется)</div><div id="tSk" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div>';
+  bd.innerHTML='<p class="qinfo" style="text-align:center;margin:2px 0">🪙 '+P.gold+' · 💎 '+P.gems+' · дракон ур. '+dl.l+' · магий '+P.unlocked.length+'</p><p class="qinfo" style="text-align:center;margin:0 0 4px;color:#ffcf7a">Только для админа. Меняет сохранение в этом браузере (демо), на платформу не влияет.</p><div class="mrow" id="tBtns" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div><div class="qinfo" style="text-align:center;margin:8px 0 2px">Примерить облик (только в игре, на платформе не меняется)</div><div id="tSk" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div>';
   var bx=document.getElementById('tBtns');G.forEach(function(g){var b=document.createElement('button');b.className='gr';b.style.cssText='width:auto;margin:0;padding:8px 10px;font-size:12px';b.textContent=g[0];b.onclick=function(){g[1]();save();testPanel(bd)};bx.appendChild(b)});
   var sx=document.getElementById('tSk');SKN2.forEach(function(k){var b=document.createElement('button');b.className=SKIN===k[0]?'b':'gr';b.style.cssText='width:auto;margin:0;padding:8px 10px;font-size:12px';b.textContent=k[1];b.onclick=function(){window.__skinKeep=1;setSkin(k[0]);testPanel(bd)};sx.appendChild(b)})}
 function modLoad(){var bd=document.getElementById('modBody');if(!bd)return;var tab=mTab;
