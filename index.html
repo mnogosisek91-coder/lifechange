@@ -5101,7 +5101,14 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
     ns.forEach(n => { try { proc(n); } catch(e) {} });
   }
   let tm = null, busy = false;
-  const mo = new MutationObserver(() => { if(busy) return; clearTimeout(tm); tm = setTimeout(() => { busy = true; run(); mo.takeRecords(); busy = false; }, 100); });
+  // новые узлы обрабатываем сразу, в том же кадре (раньше ждали 100 мс, и эмодзи успевали мигнуть старым стилем); полный проход остаётся страховкой
+  const walk = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentNode; return (p && !SKIP.test(p.nodeName) && !(p.closest && p.closest('[data-noic],svg'))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } }); const ns = []; while(w.nextNode()) ns.push(w.currentNode); ns.forEach(n => { try { proc(n); } catch(e) {} }); };
+  const mo = new MutationObserver(recs => { if(busy) return; busy = true;
+    try { try { derive(); } catch(e) {}
+      recs.forEach(r => { if(r.type === 'characterData') { const n = r.target; if(n.isConnected && n.parentNode && !SKIP.test(n.parentNode.nodeName) && !(n.parentNode.closest && n.parentNode.closest('[data-noic],svg'))) try { proc(n); } catch(e) {} }
+        else r.addedNodes.forEach(n => { if(!n.isConnected) return; if(n.nodeType === 3) { const p = n.parentNode; if(p && !SKIP.test(p.nodeName) && !(p.closest && p.closest('[data-noic],svg'))) try { proc(n); } catch(e) {} } else if(n.nodeType === 1 && !SKIP.test(n.nodeName)) walk(n); }); });
+    } finally { mo.takeRecords(); busy = false; }
+    clearTimeout(tm); tm = setTimeout(() => { busy = true; run(); mo.takeRecords(); busy = false; }, 400); });
   mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   window.lcIcons = run;
   run();
