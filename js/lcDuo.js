@@ -111,7 +111,7 @@
   }
 
   // ---------- карточки групп ----------
-  try { const st = document.createElement('style'); st.textContent = '.duo-box{border:1.5px solid rgba(236,72,153,.45);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:linear-gradient(135deg,rgba(236,72,153,.12),rgba(99,102,241,.06))}.duo-st{display:inline-block;border:1px solid var(--border-color);border-radius:999px;padding:3px 10px;font-size:.84rem}.duo-st.ok{border-color:#22c55e;color:#86efac}.duo-tag18{white-space:nowrap;flex-shrink:0;font-size:.72rem;font-weight:800;color:#fff;background:linear-gradient(180deg,#f43f5e,#be123c);border-radius:999px;padding:3px 9px}.duo-pair-tag{display:inline-block;margin-left:6px;font-size:.72rem;color:#f9a8d4}'; document.head.appendChild(st); } catch(e) {}
+  try { const st = document.createElement('style'); st.textContent = '.duo-box{border:1.5px solid rgba(236,72,153,.45);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:linear-gradient(135deg,rgba(236,72,153,.12),rgba(99,102,241,.06))}.duo-intro{margin:6px 12px 14px;padding:12px 14px 12px 16px;border:1px solid rgba(236,72,153,.4);border-left:4px solid #ec4899;border-radius:14px;background:linear-gradient(135deg,rgba(236,72,153,.13),rgba(99,102,241,.08));color:var(--text-primary,#e2e8f0);font-size:.95rem;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.25)}.duo-st{display:inline-block;border:1px solid var(--border-color);border-radius:999px;padding:3px 10px;font-size:.84rem}.duo-st.ok{border-color:#22c55e;color:#86efac}.duo-tag18{white-space:nowrap;flex-shrink:0;font-size:.72rem;font-weight:800;color:#fff;background:linear-gradient(180deg,#f43f5e,#be123c);border-radius:999px;padding:3px 9px}.duo-pair-tag{display:inline-block;margin-left:6px;font-size:.72rem;color:#f9a8d4}'; document.head.appendChild(st); } catch(e) {}
   function renderGroups(){
     const host = document.querySelector('#tab-challenges details.grp'); if(!host) return;
     const i = li(), free = isFree();
@@ -126,7 +126,7 @@
       const sum = '<summary class="grp-title" data-notr>' + esc(g.grp[i]) + ' <span class="grp-count">(' + ks.length + ')</span>' + (g.newUntil && Date.now() < Date.parse(g.newUntil) ? ' <span class="grp-hit">NEW</span>' : '') + (g.adult ? ' <span class="duo-tag18">18+</span>' : '') + '</summary>';
       let body;
       if(g.adult && !adult) body = '<div class="card"><div><h3 style="margin-bottom:.5rem">🔞 ' + t('gateH') + '</h3><p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:1rem">' + t('gateP') + '</p></div><button class="btn" onclick="lcDuoAdult()">' + t('gateBtn') + '</button></div>';
-      else body = '<p class="note" style="margin:4px 0 12px">' + esc(g.intro[i]) + '</p><div class="grid">' + ks.map(k => {
+      else body = '<p class="duo-intro">' + esc(g.intro[i]) + '</p><div class="grid">' + ks.map(k => {
         const c = g.items[k], n = done(k), fin = n >= N, started = n > 0, locked = c.pro && free, pr = duo.pairs[k];
         const btn = fin ? '<button class="btn btn-outline" disabled style="opacity:.7">' + t('fin') + '</button>'
           : (locked ? '<button class="btn btn-outline" onclick="openChallengeModal(\'' + k + '\')">' + t('lockPro') + '</button>' : '<button class="btn" onclick="openChallengeModal(\'' + k + '\')">' + (started ? t('cont') : t('start')) + '</button>');
