@@ -288,7 +288,7 @@ async function submitChallengeReport() {
   const key = currentChallenge;
   if(!Array.from(document.querySelectorAll('.task-check')).every(c => c.checked)) return alert('Искры начисляются только после выполнения всех 3 заданий. Отметьте каждое выполненное задание.');
   const file = document.getElementById('reportFile').files[0];
-  const optional = /^r\d_title$/.test(String(key)); // «Восстановление»: подтверждение необязательно
+  const optional = /^(r\d|w\d+)_title$/.test(String(key)); // «Восстановление» и «Для двоих 18+»: подтверждение необязательно // «Восстановление»: подтверждение необязательно
   if(!file && !optional) return alert('Прикрепите фото или видео-подтверждение.');
   if(reportedToday.has(key)) return alert('Отчёт по этому челленджу за сегодня уже принят. Приходите завтра!');
   const fk = file ? fileKey(file) : null;
