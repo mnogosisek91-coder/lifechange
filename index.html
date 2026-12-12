@@ -4610,6 +4610,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
   const lm = () => { try { return langMode(); } catch(e) { return 'ru'; } };
   let cur = 'all';
   function cat(d){
+    if(d.id === 'grp_duo' || d.id === 'grp_duo18') return 'duo'; // «Вдвоём» и «Для двоих 18+» — только во вкладке «Все»
     const b = d.querySelector('button[onclick*="_title"]'); const m = b && (b.getAttribute('onclick') || '').match(/'([a-z]+\d+)_title'/);
     if(!m) return null;
     const k = m[1] + '_title', p = m[1].replace(/\d+$/, '');
