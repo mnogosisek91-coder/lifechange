@@ -108,6 +108,11 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+.par-hero{position:relative;aspect-ratio:16/10;max-height:420px;width:100%;margin:0 0 14px;border-radius:22px;overflow:hidden;background:#1a1240 center/cover no-repeat;border:1px solid rgba(255,215,120,.28);box-shadow:0 8px 28px rgba(0,0,0,.45);text-align:center;padding:5.5% 6% 0;box-sizing:border-box}
+.par-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,46,.55) 0%,rgba(18,10,46,.15) 45%,rgba(18,10,46,0) 60%);pointer-events:none}
+.par-hero>*{position:relative}
+.par-hero h2{margin:0;font-size:clamp(24px,7.5vw,34px);font-weight:800;letter-spacing:.5px;background:linear-gradient(180deg,#fff 30%,#ffe2a0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.par-hero p{margin:6px auto 0;max-width:330px;font-size:clamp(12px,3.4vw,15px);line-height:1.3;color:#e6dcff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
         .page-banner {
             background-size: cover; background-position: center; border-radius: 16px;
             padding: 2.5rem 2rem; position: relative; overflow: hidden;
@@ -1735,9 +1740,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div id="jmpTop" class="jmp-top"></div>
     </div>
     <div id="jmpFull" class="jmp-full" style="display:none"><button class="jmp-x" onclick="jumperClose()" aria-label="Закрыть">&times;</button><div class="jmp-wrap"><canvas id="jmpC" width="380" height="600"></canvas></div></div>
-    <div id="tab-clinics" class="tab-content"><div class="page-banner" style="text-align:center">
-        <h2 style="margin:0 0 6px">Партнёры</h2>
-        <p style="margin:0;color:var(--text-secondary);font-size:.92rem;line-height:1.5">Клиники, спортзалы и другие места, с которыми дружит LifeChange.</p></div>
+    <div id="tab-clinics" class="tab-content"><div class="par-hero" style="background-image:url('assets/bg/partners-hero.e9330efe.webp')">
+        <h2>Партнёры</h2>
+        <p>Места и сервисы, с которыми дружит LifeChange.</p></div>
         <div class="par-cats" id="parCats"><button class="on" data-c="clinics" onclick="partnersCat('clinics')">Клиники</button><button data-c="gyms" onclick="partnersCat('gyms')">Спортзалы</button><button data-c="food" onclick="partnersCat('food')">Питание</button><button data-c="shops" onclick="partnersCat('shops')">Магазины</button></div>
         <div id="parSoon" style="display:none"></div>
         <div id="clinicList"></div>
@@ -5759,8 +5764,8 @@ Object.assign(EN_EXACT, {"Изменить цель…": "Change goal…", "🔑
     if(so){ so.style.display = isC ? 'none' : ''; if(!isC) so.innerHTML = ph(CATS[cat]); }
   };
   try {
-    Object.assign(UZ_EXACT, {"Партнёры":"Hamkorlar","Клиники, спортзалы и другие места, с которыми дружит LifeChange.":"LifeChange hamkor klinikalar, sport zallar va boshqa joylar.","Клиники":"Klinikalar","Спортзалы":"Sport zallar","Питание":"Ovqatlanish","Магазины":"Do'konlar","Скоро здесь появятся спортзалы-партнёры.":"Tez orada bu yerda hamkor sport zallar paydo bo'ladi.","Скоро здесь появятся партнёры по питанию.":"Tez orada bu yerda ovqatlanish bo'yicha hamkorlar paydo bo'ladi.","Скоро здесь появятся магазины-партнёры.":"Tez orada bu yerda hamkor do'konlar paydo bo'ladi.","Здесь будет спортзал-партнёр":"Bu yerda hamkor sport zal bo'ladi","Здесь будет партнёр по питанию":"Bu yerda ovqatlanish bo'yicha hamkor bo'ladi","Здесь будет магазин-партнёр":"Bu yerda hamkor do'kon bo'ladi","Тренажёрный зал":"Trenajyor zali","Йога":"Yoga","Бассейн":"Basseyn","Здоровое питание":"Sog'lom ovqatlanish","Доставка":"Yetkazib berish","Нутрициолог":"Nutritsiolog","Спорттовары":"Sport tovarlari","Витамины":"Vitaminlar","Книги":"Kitoblar"});
-    if(window.EN_EXACT) Object.assign(window.EN_EXACT, {"Партнёры":"Partners","Клиники, спортзалы и другие места, с которыми дружит LifeChange.":"Clinics, gyms and other places LifeChange works with.","Клиники":"Clinics","Спортзалы":"Gyms","Питание":"Nutrition","Магазины":"Shops","Скоро здесь появятся спортзалы-партнёры.":"Partner gyms are coming soon.","Скоро здесь появятся партнёры по питанию.":"Nutrition partners are coming soon.","Скоро здесь появятся магазины-партнёры.":"Partner shops are coming soon.","Здесь будет спортзал-партнёр":"A partner gym will be here","Здесь будет партнёр по питанию":"A nutrition partner will be here","Здесь будет магазин-партнёр":"A partner shop will be here","Тренажёрный зал":"Gym","Йога":"Yoga","Бассейн":"Pool","Здоровое питание":"Healthy food","Доставка":"Delivery","Нутрициолог":"Nutritionist","Спорттовары":"Sports goods","Витамины":"Vitamins","Книги":"Books"});
+    Object.assign(UZ_EXACT, {"Партнёры":"Hamkorlar","Клиники, спортзалы и другие места, с которыми дружит LifeChange.":"LifeChange hamkor klinikalar, sport zallar va boshqa joylar.","Места и сервисы, с которыми дружит LifeChange.":"LifeChange hamkor joylar va xizmatlar.","Клиники":"Klinikalar","Спортзалы":"Sport zallar","Питание":"Ovqatlanish","Магазины":"Do'konlar","Скоро здесь появятся спортзалы-партнёры.":"Tez orada bu yerda hamkor sport zallar paydo bo'ladi.","Скоро здесь появятся партнёры по питанию.":"Tez orada bu yerda ovqatlanish bo'yicha hamkorlar paydo bo'ladi.","Скоро здесь появятся магазины-партнёры.":"Tez orada bu yerda hamkor do'konlar paydo bo'ladi.","Здесь будет спортзал-партнёр":"Bu yerda hamkor sport zal bo'ladi","Здесь будет партнёр по питанию":"Bu yerda ovqatlanish bo'yicha hamkor bo'ladi","Здесь будет магазин-партнёр":"Bu yerda hamkor do'kon bo'ladi","Тренажёрный зал":"Trenajyor zali","Йога":"Yoga","Бассейн":"Basseyn","Здоровое питание":"Sog'lom ovqatlanish","Доставка":"Yetkazib berish","Нутрициолог":"Nutritsiolog","Спорттовары":"Sport tovarlari","Витамины":"Vitaminlar","Книги":"Kitoblar"});
+    if(window.EN_EXACT) Object.assign(window.EN_EXACT, {"Партнёры":"Partners","Клиники, спортзалы и другие места, с которыми дружит LifeChange.":"Clinics, gyms and other places LifeChange works with.","Места и сервисы, с которыми дружит LifeChange.":"Places and services LifeChange works with.","Клиники":"Clinics","Спортзалы":"Gyms","Питание":"Nutrition","Магазины":"Shops","Скоро здесь появятся спортзалы-партнёры.":"Partner gyms are coming soon.","Скоро здесь появятся партнёры по питанию.":"Nutrition partners are coming soon.","Скоро здесь появятся магазины-партнёры.":"Partner shops are coming soon.","Здесь будет спортзал-партнёр":"A partner gym will be here","Здесь будет партнёр по питанию":"A nutrition partner will be here","Здесь будет магазин-партнёр":"A partner shop will be here","Тренажёрный зал":"Gym","Йога":"Yoga","Бассейн":"Pool","Здоровое питание":"Healthy food","Доставка":"Delivery","Нутрициолог":"Nutritionist","Спорттовары":"Sports goods","Витамины":"Vitamins","Книги":"Books"});
   } catch(e) {}
 })();
 </script>
