@@ -2816,7 +2816,8 @@ function renderResult(key) {
 })();
 let grpTouched = false;
 function setAllGroups(open) { grpTouched = true; document.querySelectorAll('#tab-challenges details.grp').forEach(d => d.open = open); }
-document.querySelectorAll('#tab-challenges details.grp').forEach(d => d.addEventListener('toggle', () => { if(document.activeElement && d.contains(document.activeElement) || d.matches(':hover')) grpTouched = true; }));
+/* любое ручное раскрытие группы (в т.ч. групп, добавленных скриптами позже) — больше не сворачиваем их сами, иначе после отчёта страницу выкидывает в подвал */
+document.addEventListener('click', e => { if(e.target && e.target.closest && e.target.closest('#tab-challenges details.grp > summary')) grpTouched = true; }, true);
 function initGroups() {
   const groups = [...document.querySelectorAll('#tab-challenges details.grp')];
   // все группы закрыты: человек сам раскрывает нужную
