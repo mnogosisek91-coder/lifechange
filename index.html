@@ -3568,6 +3568,147 @@ window.lcTourMaybe = function(force) {
 };
 { const _tc = tourClose; tourClose = function(){ _tc.apply(this, arguments); setTimeout(() => { try { window.lcTourStart && window.lcTourStart('home'); } catch(e) {} }, 500); }; }
 </script>
+<style id="lcSparkCss">
+.lsp{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;overflow-y:auto;background:radial-gradient(120% 70% at 50% 30%,#3b2380 0%,#1c1247 55%,#0e0a26 100%);color:#f8fafc;padding:calc(36px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box;animation:lspIn .45s ease both;font-family:Inter,sans-serif}
+.lsp.out{opacity:0;transition:opacity .3s}
+@keyframes lspIn{from{opacity:0}to{opacity:1}}
+.lsp-in{width:100%;max-width:420px;min-height:100%;display:flex;flex-direction:column;align-items:center}
+.lsp-in>*{flex-shrink:0}
+.lsp-logo{font-weight:800;font-size:20px;letter-spacing:.3px}.lsp-logo b{color:#fbbf24}
+.lsp-glow{margin-top:26px;width:190px;height:190px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.38) 0%,rgba(251,146,60,.16) 40%,rgba(251,191,36,0) 70%);display:flex;align-items:center;justify-content:center;animation:lspPulse 2.6s ease-in-out infinite}
+.lsp-glow svg{animation:lspFlick 1.8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes lspPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes lspFlick{0%,100%{transform:scaleY(1) skewX(0)}30%{transform:scaleY(1.05) skewX(-2deg)}65%{transform:scaleY(.97) skewX(2deg)}}
+.lsp h2{margin:22px 0 0;font-size:30px;line-height:1.15;font-weight:800;text-align:center;color:#fff4d6}
+.lsp-sub{margin:10px 0 0;font-size:16px;line-height:1.45;text-align:center;color:#ddd6fe;max-width:320px}
+.lsp-list{margin-top:22px;width:100%;display:flex;flex-direction:column;gap:10px}
+.lsp-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.25);font-size:14px;line-height:1.35;text-align:left;opacity:0;animation:lspUp .5s ease forwards}
+.lsp-row:nth-child(2){animation-delay:.12s}.lsp-row:nth-child(3){animation-delay:.24s}
+@keyframes lspUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lsp-ic{flex:0 0 36px;height:36px;border-radius:10px;background:rgba(251,191,36,.16);display:flex;align-items:center;justify-content:center}
+.lsp-sp{flex:1;min-height:20px}
+.lsp-go{width:100%;height:56px;border:0;border-radius:16px;background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#2a1500;font:800 17px Inter,sans-serif;letter-spacing:.3px;box-shadow:0 8px 24px rgba(245,158,11,.35);cursor:pointer}
+.lsp-skip{margin-top:12px;background:none;border:0;color:#c4b5fd;font:500 14px Inter,sans-serif;cursor:pointer;padding:8px}
+.lsp-hl{position:relative;z-index:2;outline:3px solid #fbbf24;outline-offset:3px;border-radius:16px;box-shadow:0 0 28px rgba(251,191,36,.55)!important;animation:lspHl 1.6s ease-in-out infinite}
+@keyframes lspHl{0%,100%{outline-color:#fbbf24}50%{outline-color:#fde68a}}
+.lsp-tip{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:100001;width:min(92vw,400px);box-sizing:border-box;padding:14px 16px;border-radius:16px;background:rgba(30,20,70,.97);border:1px solid rgba(251,191,36,.6);color:#f8fafc;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:lspUp .35s ease both}
+.lsp-tip b{color:#fde68a}
+.lsp-tip button{margin-top:10px;width:100%;height:42px;border:0;border-radius:12px;background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#2a1500;font-weight:800;font-size:15px;cursor:pointer}
+.lsp-note{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fef3c7;font-size:.88rem;line-height:1.45}
+.lsp-lit .lsp-glow{width:220px;height:220px;margin-top:40px}
+.lsp-lit .lsp-glow svg{animation:lspBurst .9s cubic-bezier(.2,1.6,.4,1) both,lspFlick 1.8s ease-in-out .9s infinite}
+@keyframes lspBurst{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.lsp-gain{margin-top:14px;font-size:22px;font-weight:800;color:#fbbf24}
+</style>
+<script id="lcSpark">
+// ===================== «Искра воли»: экран после анкеты → первый челлендж под цель → «искра зажглась» после первого отчёта =====================
+(function(){
+  const T = {
+    ru: { h: 'В тебе есть искра', sub: 'Она есть у каждого. Воля решает, погаснет она или разгорится.', r1: '<b>Каждый отчёт</b> — новые искры', r2: '<b>Дни подряд</b> — твоя искра разгорается', r3: '<b>Путь искры</b> — от Новичка до Властелина Воли', go: 'Зажечь искру', skip: 'Пропустить',
+      tip: 'Это твой первый челлендж — он под твою цель. Нажми <b>«Начать челлендж»</b> и сдай первый отчёт сегодня: так зажжётся твоя искра.', ok: 'Понятно',
+      note: 'Отметь все 3 задания, приложи фото или видео и нажми <b>«Отправить отчёт»</b>. Первый отчёт зажжёт твою искру.',
+      lit: 'Твоя искра зажглась!', litSub: 'Первый отчёт сдан. Завтра ещё один, и она начнёт разгораться.', gain: n => '+' + n + ' искр', cont: 'Продолжить' },
+    uz: { h: 'Sende uchqun bor', sub: "U har kimda bor. U so'nadimi yoki alangalanadimi — buni iroda hal qiladi.", r1: '<b>Har bir hisobot</b> — yangi uchqunlar', r2: '<b>Ketma-ket kunlar</b> — uchquning alangalanadi', r3: "<b>Uchqun yo'li</b> — Yangi boshlovchidan Iroda hukmdorigacha", go: 'Uchqunni yoqish', skip: "O'tkazib yuborish",
+      tip: "Bu sening birinchi chellenjing — u maqsadingga mos. <b>«Boshlash»</b> tugmasini bos va bugun birinchi hisobotni topshir: uchquning shunday yonadi.", ok: 'Tushunarli',
+      note: "Barcha 3 vazifani belgila, rasm yoki video biriktir va <b>«Hisobotni yuborish»</b>ni bos. Birinchi hisobot uchquningni yoqadi.",
+      lit: 'Uchquning yondi!', litSub: "Birinchi hisobot topshirildi. Ertaga yana bittasi — va u alangalana boshlaydi.", gain: n => '+' + n + ' uchqun', cont: 'Davom etish' },
+    en: { h: 'There is a spark in you', sub: 'Everyone has one. Your will decides whether it fades or catches fire.', r1: '<b>Every report</b> — new sparks', r2: '<b>Days in a row</b> — your spark grows', r3: '<b>Path of the spark</b> — from Novice to Lord of Will', go: 'Light the spark', skip: 'Skip',
+      tip: 'This is your first challenge, picked for your goal. Tap <b>“Start challenge”</b> and send your first report today to light your spark.', ok: 'Got it',
+      note: 'Tick all 3 tasks, attach a photo or video and tap <b>“Send report”</b>. Your first report lights your spark.',
+      lit: 'Your spark is lit!', litSub: 'First report done. One more tomorrow and it starts to grow.', gain: n => '+' + n + ' sparks', cont: 'Continue' }
+  };
+  const L = () => { const l = (typeof currentLang !== 'undefined' && currentLang) || 'ru'; return T[l] || T.ru; };
+  const FLAME = '<svg width="100" height="127" viewBox="0 0 104 132" aria-hidden="true"><defs><linearGradient id="lspF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs><path d="M52 4C60 30 88 46 88 84c0 26-16 44-36 44S16 110 16 84c0-20 12-32 18-44 4 16 12 20 14 20-4-20-2-38 4-56z" fill="url(#lspF)"/><path d="M52 62c4 14 18 22 18 40 0 14-8 22-18 22s-18-8-18-22c0-10 6-16 10-22 2 8 6 10 7 10-2-10-1-18 1-28z" fill="#fff7dd"/></svg>';
+  const IC = s => '<div class="lsp-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + s + '"/></svg></div>';
+  // цель из анкеты → первый челлендж; «стресс / психолог» → раздел «Психолог»
+  function target(goal){
+    const g = String(goal || '').toLowerCase();
+    if(/курит|вредн/.test(g)) return { ch: 'c3_title' };
+    if(/вес|похуд/.test(g)) return { ch: 'c1_title' };
+    if(/масс/.test(g)) return { ch: 'c2_title' };
+    if(/ментал|стресс|психолог/.test(g)) return { tab: 'psychology' };
+    if(/чтени|книг/.test(g)) return { ch: 'c4_title' };
+    return { ch: 'c5_title' };
+  }
+  const flow = { get(){ try { return localStorage.getItem('lc_spark_flow') === '1'; } catch(e) { return false; } }, set(v){ try { v ? localStorage.setItem('lc_spark_flow', '1') : localStorage.removeItem('lc_spark_flow'); } catch(e) {} } };
+  function close(el, cb){ el.classList.add('out'); setTimeout(() => { el.remove(); cb && cb(); }, 300); }
+
+  function showSpark(){
+    const t = L(), o = document.createElement('div'); o.className = 'lsp'; o.id = 'lcSparkScreen'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('data-notr', '');
+    o.innerHTML = '<div class="lsp-in"><div class="lsp-logo">Life<b>Change</b></div><div class="lsp-glow">' + FLAME + '</div><h2>' + t.h + '</h2><p class="lsp-sub">' + t.sub + '</p><div class="lsp-list">'
+      + '<div class="lsp-row">' + IC('M12 2v6M12 16v6M2 12h6M16 12h6M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3') + '<span>' + t.r1 + '</span></div>'
+      + '<div class="lsp-row">' + IC('M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 3 2 3 3 3-1-3 0-5 0-7z') + '<span>' + t.r2 + '</span></div>'
+      + '<div class="lsp-row">' + IC('M3 20h18M5 20V10l4 3 3-6 3 6 4-3v10') + '<span>' + t.r3 + '</span></div>'
+      + '</div><div class="lsp-sp"></div><button type="button" class="lsp-go">' + t.go + '</button><button type="button" class="lsp-skip">' + t.skip + '</button></div>';
+    document.body.appendChild(o);
+    try { track('spark_screen'); } catch(e) {}
+    o.querySelector('.lsp-skip').onclick = () => close(o, () => { try { tourClose(); } catch(e) {} });
+    o.querySelector('.lsp-go').onclick = () => { try { playSound('success'); } catch(e) {} try { track('spark_go'); } catch(e) {} close(o, lightGo); };
+  }
+
+  function lightGo(){
+    try { localStorage.setItem('lc_tour_seen', '1'); } catch(e) {}
+    const tg = target(typeof user !== 'undefined' && user ? user.goal : '');
+    if(tg.tab) { window.__tourPending = false; try { switchTab(tg.tab); } catch(e) {} return; }
+    flow.set(true);
+    window.__tourPending = true; // общая обучалка челленджей не должна перебить нашу подсказку
+    try { switchTab('challenges'); } catch(e) {}
+    let n = 0; (function find(){
+      const b = document.querySelector('#tab-challenges button[onclick*="openChallengeModal(\'' + tg.ch + '\')"]');
+      if(!b && n++ < 20) return setTimeout(find, 250);
+      if(!b) { window.__tourPending = false; return; }
+      const d = b.closest('details'); if(d) d.open = true;
+      const card = b.closest('.card') || b;
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('lsp-hl');
+        const tip = document.createElement('div'); tip.className = 'lsp-tip'; tip.setAttribute('data-notr', '');
+        tip.innerHTML = '<div>' + L().tip + '</div><button type="button">' + L().ok + '</button>';
+        document.body.appendChild(tip);
+        const done = () => { card.classList.remove('lsp-hl'); if(tip.parentNode) close(tip); window.__tourPending = false; document.removeEventListener('click', outside, true); };
+        const outside = e => { if(!tip.contains(e.target)) done(); };
+        tip.querySelector('button').onclick = done;
+        setTimeout(() => document.addEventListener('click', outside, true), 400);
+      }, 300);
+    })();
+  }
+
+  // подсказка внутри первого челленджа: где сдать отчёт
+  function noteInModal(){
+    if(!flow.get() || (typeof histDays !== 'undefined' && histDays.size)) return;
+    const m = document.querySelector('#challengeModal .modal-content'); if(!m || m.querySelector('.lsp-note')) return;
+    const n = document.createElement('p'); n.className = 'lsp-note'; n.setAttribute('data-notr', ''); n.innerHTML = L().note;
+    const tl = document.getElementById('taskList'); if(tl) tl.insertAdjacentElement('beforebegin', n); else m.prepend(n);
+  }
+
+  function showLit(gain){
+    const t = L(), o = document.createElement('div'); o.className = 'lsp lsp-lit'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('data-notr', '');
+    o.innerHTML = '<div class="lsp-in"><div class="lsp-sp"></div><div class="lsp-glow">' + FLAME.replace('width="100" height="127"', 'width="120" height="152"') + '</div><h2>' + t.lit + '</h2>' + (gain > 0 ? '<div class="lsp-gain">' + t.gain(gain) + '</div>' : '') + '<p class="lsp-sub">' + t.litSub + '</p><div class="lsp-sp"></div><button type="button" class="lsp-go">' + t.cont + '</button></div>';
+    document.body.appendChild(o);
+    try { track('spark_lit'); } catch(e) {}
+    o.querySelector('.lsp-go').onclick = () => close(o);
+  }
+
+  // встаём вместо старого окна «Добро пожаловать» (его открывает lcTourMaybe после анкеты)
+  tourOpen = function(){ if(document.getElementById('lcSparkScreen')) return; showSpark(); };
+
+  function hook(){
+    { const _o = openChallengeModal; openChallengeModal = function(){ const r = _o.apply(this, arguments); setTimeout(noteInModal, 0); return r; }; }
+    { const _s = submitChallengeReport; submitChallengeReport = async function(){
+        const first = typeof histDays !== 'undefined' && histDays.size === 0, p0 = typeof points !== 'undefined' ? points : 0;
+        const _al = window.alert; if(first) window.alert = function(m){ if(/^Отчёт принят! Вам начислено/.test(String(m))) return; return _al.apply(this, arguments); };
+        let r; try { r = await _s.apply(this, arguments); } finally { if(first) window.alert = _al; }
+        if(first && histDays.size > 0) {
+          flow.set(false); document.querySelectorAll('.lsp-note').forEach(e => e.remove());
+          setTimeout(() => showLit(Math.max(0, (points || 0) - p0)), 350);
+        }
+        return r;
+      }; }
+  }
+  if(document.readyState === 'complete') hook(); else window.addEventListener('load', hook);
+  window.lcSparkPreview = showSpark;
+})();
+</script>
 <script>
 // ===================== Системная кнопка «Назад»: вкладки и окна =====================
 (function(){
