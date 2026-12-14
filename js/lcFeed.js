@@ -80,7 +80,7 @@
     return box;
   }
   // одна компактная строка: аватарка · «Имя — событие» + челлендж · время · ❤ (одна реакция; на сервере хранится как 'bolt')
-  const HEART = window.LC_HEART_ICON || '';
+  const HEART = 'assets/i/e99222a644.webp';
   function heart(){ return HEART ? '<img src="' + HEART + '" alt="" style="width:16px;height:16px;vertical-align:-3px">' : '<i data-noic style="font-style:normal">❤️</i>'; }
   function itemHtml(e){
     const t = TR(), nm = esc(e.name || '?'), ini = esc(Array.from(String(e.name || '?').trim())[0] || '?').toUpperCase();
