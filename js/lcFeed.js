@@ -64,19 +64,19 @@
   // ---------- блок ленты на вкладке «Рейтинг» ----------
   let feedOk = null, busy = false, settings = null;
   try { const st = document.createElement('style'); st.textContent =
-    '#lcFeed{max-width:750px;margin:0 auto 2rem}#lcFeed .fd-it{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:8px;border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg)}' +
-    '#lcFeed .fd-av{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1a1205;background:linear-gradient(135deg,#fde68a,#f59e0b)}' +
-    '#lcFeed .fd-tx{flex:1;min-width:0;line-height:1.35}#lcFeed .fd-tx b{color:var(--text-primary,#fff)}#lcFeed .fd-ch{color:var(--gold-color);font-weight:700}#lcFeed .fd-tm{font-size:.78rem;color:var(--text-secondary)}' +
-    '#lcFeed .fd-rx{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#lcFeed .fd-rx button{width:auto;min-height:0;padding:4px 10px;border-radius:999px;border:1px solid var(--border-color);background:rgba(255,255,255,.04);color:var(--text-primary,#fff);font-size:.85rem;cursor:pointer;font-family:inherit}' +
-    '#lcFeed .fd-rx button.on{border-color:var(--gold-color);background:rgba(245,158,11,.15)}#lcFeed .fd-opt{padding:12px 14px;margin-bottom:12px;border:1px dashed var(--border-color);border-radius:14px}' +
-    '#lcFeed .fd-opt label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}#lcFeed .fd-opt input[type=text]{flex:1;min-width:140px;padding:8px 10px;border-radius:10px;border:1px solid var(--border-color);background:rgba(255,255,255,.05);color:inherit;font:inherit}' +
+    '#lcFeedBox{max-width:750px;margin:0 auto 2rem}#lcFeedBox .fd-it{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:8px;border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg)}' +
+    '#lcFeedBox .fd-av{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1a1205;background:linear-gradient(135deg,#fde68a,#f59e0b)}' +
+    '#lcFeedBox .fd-tx{flex:1;min-width:0;line-height:1.35}#lcFeedBox .fd-tx b{color:var(--text-primary,#fff)}#lcFeedBox .fd-ch{color:var(--gold-color);font-weight:700}#lcFeedBox .fd-tm{font-size:.78rem;color:var(--text-secondary)}' +
+    '#lcFeedBox .fd-rx{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#lcFeedBox .fd-rx button{width:auto;min-height:0;padding:4px 10px;border-radius:999px;border:1px solid var(--border-color);background:rgba(255,255,255,.04);color:var(--text-primary,#fff);font-size:.85rem;cursor:pointer;font-family:inherit}' +
+    '#lcFeedBox .fd-rx button.on{border-color:var(--gold-color);background:rgba(245,158,11,.15)}#lcFeedBox .fd-opt{padding:12px 14px;margin-bottom:12px;border:1px dashed var(--border-color);border-radius:14px}' +
+    '#lcFeedBox .fd-opt label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}#lcFeedBox .fd-opt input[type=text]{flex:1;min-width:140px;padding:8px 10px;border-radius:10px;border:1px solid var(--border-color);background:rgba(255,255,255,.05);color:inherit;font:inherit}' +
     '#lcShareBtn{margin-top:10px}';
     document.head.appendChild(st); } catch(e) {}
 
   function host(){
     const tab = document.getElementById('tab-leaderboard'); if(!tab) return null;
-    let box = document.getElementById('lcFeed');
-    if(!box) { box = document.createElement('div'); box.id = 'lcFeed'; box.setAttribute('data-notr', ''); const pb = tab.querySelector('.page-banner') || tab; pb.insertBefore(box, pb.firstChild); }
+    let box = document.getElementById('lcFeedBox');
+    if(!box) { box = document.createElement('div'); box.id = 'lcFeedBox'; box.setAttribute('data-notr', ''); const pb = tab.querySelector('.page-banner') || tab; pb.insertBefore(box, pb.firstChild); }
     return box;
   }
   function itemHtml(e){
@@ -111,7 +111,7 @@
       box.innerHTML = '<h2 style="margin-bottom:.4rem;text-align:center">' + esc(t.title) + '</h2><p style="text-align:center;color:var(--text-secondary);margin-bottom:1rem">' + esc(t.sub) + '</p>' +
         optHtml() + (list.length ? list.map(itemHtml).join('') : '<p class="note" style="text-align:center;margin:1rem 0">' + esc(t.empty) + '</p>');
     } catch(e) {
-      feedOk = false; const b = document.getElementById('lcFeed'); if(b) b.remove();   // функций ленты на сервере ещё нет
+      feedOk = false; const b = document.getElementById('lcFeedBox'); if(b) b.remove();   // функций ленты на сервере ещё нет
     } finally { busy = false; }
   }
   window.lcFeedReact = async function(id, emo, btn){
