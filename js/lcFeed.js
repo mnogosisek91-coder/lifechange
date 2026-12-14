@@ -8,19 +8,19 @@
     ru: { title: '🔥 Живая лента', sub: 'Успехи участников за последние 30 дней. Поддержи тех, кто не сдаётся.', empty: 'Пока здесь тихо. Включи показ своих успехов и стань первым в ленте!',
           start: n => n + ' начал(а) челлендж', finish: n => n + ' прошёл(ла) челлендж', streak: (n, v) => n + ' — ' + v + ' ' + dw(v, 'ru') + ' подряд без пропуска',
           optT: 'Показывать мои успехи в ленте', optH: 'В ленте будет только имя и событие: начал или прошёл челлендж, серия дней. Фото отчётов не показываются никогда.',
-          name: 'Имя для ленты', save: 'Сохранить', saved: 'Сохранено', nameShort: 'Имя слишком короткое (минимум 2 символа).', login: 'Войдите, чтобы поддерживать участников.',
+          name: 'Имя для ленты', save: 'Сохранить', saved: 'Сохранено', nameShort: 'Имя слишком короткое (минимум 2 символа).', nameBad: 'Такое имя нельзя: без мата и без «админ», «модератор», «LifeChange».', onAs: n => '✅ Твои успехи видны в ленте под именем «' + n + '»', off: '🙈 Твои успехи в ленте скрыты', edit: 'Изменить', login: 'Войдите, чтобы поддерживать участников.',
           ago: s => s < 3600 ? Math.max(1, Math.round(s / 60)) + ' мин назад' : s < 86400 ? Math.round(s / 3600) + ' ч назад' : Math.round(s / 86400) + ' дн назад', del: 'Удалить',
           share: '📤 Поделиться прогрессом', cardStart: 'Я прохожу челлендж', cardFin: 'Я прошёл челлендж!', cardDay: (a, b) => 'День ' + a + ' из ' + b, cardJoin: 'Присоединяйся:', shareTxt: 'Мой прогресс в LifeChange' },
     uz: { title: '🔥 Jonli lenta', sub: "So'nggi 30 kundagi ishtirokchilar yutuqlari. Taslim bo'lmaganlarni qo'llab-quvvatlang.", empty: "Hozircha bu yer jim. Yutuqlaringizni ko'rsatishni yoqing va lentada birinchi bo'ling!",
           start: n => n + ' chellenjni boshladi', finish: n => n + ' chellenjni tugatdi', streak: (n, v) => n + ' — ' + v + " kun ketma-ket o'tkazib yubormasdan",
           optT: "Yutuqlarimni lentada ko'rsatish", optH: "Lentada faqat ism va voqea bo'ladi: chellenjni boshladi yoki tugatdi, kunlar seriyasi. Hisobot suratlari hech qachon ko'rsatilmaydi.",
-          name: 'Lenta uchun ism', save: 'Saqlash', saved: 'Saqlandi', nameShort: 'Ism juda qisqa (kamida 2 belgi).', login: "Ishtirokchilarni qo'llab-quvvatlash uchun kiring.",
+          name: 'Lenta uchun ism', save: 'Saqlash', saved: 'Saqlandi', nameShort: 'Ism juda qisqa (kamida 2 belgi).', nameBad: "Bunday ism mumkin emas: so'kinishsiz va «admin», «moderator», «LifeChange»siz.", onAs: n => "✅ Yutuqlaringiz lentada «" + n + "» nomi bilan ko'rinadi", off: '🙈 Yutuqlaringiz lentada yashirin', edit: "O'zgartirish", login: "Ishtirokchilarni qo'llab-quvvatlash uchun kiring.",
           ago: s => s < 3600 ? Math.max(1, Math.round(s / 60)) + ' daq oldin' : s < 86400 ? Math.round(s / 3600) + ' soat oldin' : Math.round(s / 86400) + ' kun oldin', del: "O'chirish",
           share: '📤 Natijani ulashish', cardStart: "Chellenjdan o'tyapman", cardFin: 'Chellenjni tugatdim!', cardDay: (a, b) => a + '-kun, ' + b + ' tadan', cardJoin: "Qo'shiling:", shareTxt: "LifeChange'dagi natijam" },
     en: { title: '🔥 Live feed', sub: "Members' wins from the last 30 days. Cheer on those who don't give up.", empty: 'Quiet here for now. Turn on sharing your wins and be first in the feed!',
           start: n => n + ' started a challenge', finish: n => n + ' completed a challenge', streak: (n, v) => n + ' — ' + v + ' days in a row',
           optT: 'Show my wins in the feed', optH: 'The feed shows only your name and the event: started or finished a challenge, a streak. Report photos are never shown.',
-          name: 'Name for the feed', save: 'Save', saved: 'Saved', nameShort: 'Name is too short (at least 2 characters).', login: 'Sign in to cheer on members.',
+          name: 'Name for the feed', save: 'Save', saved: 'Saved', nameShort: 'Name is too short (at least 2 characters).', nameBad: 'That name is not allowed: no swearing and no «admin», «moderator», «LifeChange».', onAs: n => '✅ Your wins show in the feed as «' + n + '»', off: '🙈 Your wins are hidden from the feed', edit: 'Change', login: 'Sign in to cheer on members.',
           ago: s => s < 3600 ? Math.max(1, Math.round(s / 60)) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago', del: 'Delete',
           share: '📤 Share progress', cardStart: "I'm doing a challenge", cardFin: 'I completed a challenge!', cardDay: (a, b) => 'Day ' + a + ' of ' + b, cardJoin: 'Join:', shareTxt: 'My progress on LifeChange' }
   };
@@ -89,13 +89,21 @@
     const icon = e.kind === 'finish' ? '🏆 ' : e.kind === 'streak' ? '🔥 ' : '🚀 ';
     return '<div class="fd-it" data-id="' + e.id + '"><div class="fd-av">' + ini + '</div><div class="fd-tx">' + icon + line + (ttl ? '<div class="fd-ch">' + esc(ttl) + '</div>' : '') +
       '<div class="fd-tm">' + esc(t.ago(sec)) + '</div><div class="fd-rx">' +
-      '<button type="button" class="' + (my.includes('bolt') ? 'on' : '') + '" onclick="lcFeedReact(' + e.id + ',\'bolt\',this)">⚡ <span>' + (e.bolt || 0) + '</span></button>' +
+      '<button type="button" class="' + (my.includes('bolt') ? 'on' : '') + '" onclick="lcFeedReact(' + e.id + ',\'bolt\',this)"><i data-noic style="font-style:normal">👏</i> <span>' + (e.bolt || 0) + '</span></button>' +
       '<button type="button" class="' + (my.includes('fire') ? 'on' : '') + '" onclick="lcFeedReact(' + e.id + ',\'fire\',this)">🔥 <span>' + (e.fire || 0) + '</span></button>' +
       (e.mine ? '<button type="button" onclick="lcFeedDel(' + e.id + ')">✕ ' + esc(t.del) + '</button>' : '') + '</div></div></div>';
   }
+  let optOpen = false;
+  const BAD = /(ху[йяеёию]|пизд|еба[нлтш]|ёб|ебл[аоия]|бля|сук[аи]|мудак|муда[кч]|пид[оа]р|гандон|залуп|шлюх|admin|админ|модер|moder|lifechange|лайфчендж|support|поддержк|qotoq|jalab|fuck|shit|bitch)/i;
+  window.lcFeedOpt = function(){ optOpen = true; load(); };
   function optHtml(){
     if(!logged() || !settings) return '';
-    const t = TR(); let nm = settings.name; if(!nm) { try { nm = (user && user.name && user.name !== 'Участник') ? user.name : ''; } catch(e) {} }
+    const t = TR();
+    if(!optOpen && (settings.show || settings.name)) {
+      return '<div class="fd-opt" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>' + esc(settings.show ? t.onAs(settings.name) : t.off) + '</span>' +
+        '<button type="button" class="btn btn-outline" style="width:auto;padding:4px 12px" onclick="lcFeedOpt()">' + esc(t.edit) + '</button></div>';
+    }
+    let nm = settings.name; if(!nm) { try { nm = (user && user.name && user.name !== 'Участник') ? user.name : ''; } catch(e) {} }
     return '<div class="fd-opt"><label><input type="checkbox" id="fdShow" ' + (settings.show ? 'checked' : '') + ' onchange="lcFeedSave()"> ' + esc(t.optT) + '</label>' +
       '<p class="note" style="margin:6px 0">' + esc(t.optH) + '</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="fdName" maxlength="30" placeholder="' + esc(t.name) + '" value="' + esc(nm) + '">' +
       '<button type="button" class="btn btn-outline" style="width:auto" onclick="lcFeedSave()">' + esc(t.save) + '</button><span id="fdMsg" class="note"></span></div></div>';
@@ -124,7 +132,9 @@
   window.lcFeedSave = async function(){
     const t = TR(), show = !!(document.getElementById('fdShow') || {}).checked, name = ((document.getElementById('fdName') || {}).value || '').trim(), msg = document.getElementById('fdMsg');
     if(show && Array.from(name).length < 2) { if(msg) msg.textContent = t.nameShort; const c = document.getElementById('fdShow'); if(c) c.checked = false; return; }
-    try { settings = await call('feed_settings_set', { p_show: show, p_name: name }); if(msg) msg.textContent = t.saved; setTimeout(load, 400); } catch(e) { if(msg) msg.textContent = t.nameShort; }
+    if(BAD.test(name.replace(/[\s._\-*0-9]/g, ''))) { if(msg) msg.textContent = t.nameBad; const c = document.getElementById('fdShow'); if(c) c.checked = false; return; }
+    try { settings = await call('feed_settings_set', { p_show: show, p_name: name }); if(msg) msg.textContent = t.saved; optOpen = false; setTimeout(load, 700); }
+    catch(e) { if(msg) msg.textContent = /feed_name_bad/.test(String(e && (e.message || e))) ? t.nameBad : t.nameShort; }
   };
   try { const _st = switchTab; switchTab = function(tab){ const r = _st.apply(this, arguments); if(tab === 'community' || tab === 'leaderboard') load(); return r; }; } catch(e) {}
   try { const _tg = toggleLanguage; toggleLanguage = function(){ _tg.apply(this, arguments); setTimeout(() => { if(feedOk) load(); addShareBtn(); }, 150); }; } catch(e) {}
