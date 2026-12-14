@@ -1743,7 +1743,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
     <div id="tab-clinics" class="tab-content"><div class="par-hero" style="background-image:url('assets/bg/partners-hero.e9330efe.webp')">
         <h2>Партнёры</h2>
         <p>Места и сервисы, с которыми дружит LifeChange.</p></div>
-        <div class="par-cats" id="parCats"><button class="on" data-c="clinics" onclick="partnersCat('clinics')">Клиники</button><button data-c="gyms" onclick="partnersCat('gyms')">Спортзалы</button><button data-c="food" onclick="partnersCat('food')">Питание</button><button data-c="shops" onclick="partnersCat('shops')">Книги</button></div>
+        <div class="par-cats" id="parCats"><button class="on" data-c="shops" onclick="partnersCat('shops')">Книги</button><button data-c="clinics" onclick="partnersCat('clinics')">Клиники</button><button data-c="gyms" onclick="partnersCat('gyms')">Спортзалы</button><button data-c="food" onclick="partnersCat('food')">Питание</button></div>
         <div id="parSoon" style="display:none"></div>
         <div id="clinicList"></div>
         <p class="clin-note">Партнёры LifeChange. Это контакты, а не медицинская рекомендация. При угрозе жизни звоните 103.</p>
@@ -2270,7 +2270,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <p style="font-size:1.3rem; font-weight:800; color:#f87171; margin-bottom:0.5rem;">📞 Скорая помощь: 103</p>
         <p style="color: var(--text-secondary); font-size:0.9rem; line-height:1.6; margin-bottom:1.2rem;">Позвоните близкому человеку и скажите, что вам нужна поддержка. Если вы одни, обратитесь в ближайшую больницу.</p>
         <button class="btn btn-gold lc-gold3d" onclick="closeModal('crisisModal'); switchTab('psychology')">Записаться к психологу</button>
-        <button class="btn btn-outline nvi-clin lc-indigo3d" id="sosClinicsLink" style="margin-top:10px" onclick="closeModal('crisisModal'); switchTab('clinics')">Нужен очный врач? Клиники-партнёры</button>
+        <button class="btn btn-outline nvi-clin lc-indigo3d" id="sosClinicsLink" style="margin-top:10px" onclick="closeModal('crisisModal'); switchTab('clinics'); partnersCat('clinics')">Нужен очный врач? Клиники-партнёры</button>
     </div></div>
     <!-- ИКОНКА ТЕХПОДДЕРЖКИ -->
     <div class="support-widget-btn" onclick="openChat()" title="Служба поддержки">💬</div>
@@ -4687,6 +4687,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 <script id="lcGroups" src="js/lcGroups.js?v=2380fe9f"></script>
 <script id="lcDuo" src="js/lcDuo.js?v=8a932b0c"></script>
 <script id="lcClick" src="js/lcClick.js?v=7126a07f"></script>
+<script id="lcBooks" src="js/lcBooks.js?v=4dc0ee79"></script>
 <script id="lcFeed" src="js/lcFeed.js?v=02f6b651"></script>
 <script id="lcFreeLine">
 // ===================== Плашка «Все челленджи бесплатно» под заголовками 6 старых групп (только для бесплатного тарифа) =====================
