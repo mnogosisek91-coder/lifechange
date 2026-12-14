@@ -115,7 +115,7 @@
   }
   // ссылка lifechange.uz/#books (или ?open=books) открывает «Партнёры → Книги» — для сторис и постов
   (function(){ const want = () => { try { return /^#(books|kitoblar|topar)$/i.test(location.hash) || /[?&]open=books\b/.test(location.search); } catch(e) { return false; } };
-    if(!want()) return; let n = 0; const t = setInterval(() => { n++; try { if(typeof switchTab === 'function' && document.getElementById('tab-clinics')) { switchTab('clinics'); clearInterval(t); } } catch(e) {} if(n > 25) clearInterval(t); }, 300); })();
+    if(!want()) return; let n = 0; const t = setInterval(() => { n++; try { if(typeof switchTab === 'function' && typeof window.partnersCat === 'function' && document.getElementById('tab-clinics') && document.body.classList) { switchTab('clinics'); window.partnersCat('shops'); curCat = 'shops'; render(); if(document.getElementById('parBooks')) clearInterval(t); } } catch(e) {} if(n > 40) clearInterval(t); }, 300); })();
   window.lcBooksOpen = function(){ try { closeModal('challengeModal'); } catch(e) {} modal(); openModal('bkModal'); };
   window.lcBooksRender = render;
   const CH_PICK = { c4_title: [0, 5, 8], c4s2_title: [6, 4, 7], c4s3_title: [13, 14, 15] };
