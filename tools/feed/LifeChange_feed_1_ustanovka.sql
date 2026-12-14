@@ -4,7 +4,7 @@
 --   2) feed_events — события: начал челлендж, прошёл челлендж, серия N дней.
 --   3) feed_reactions — реакции ⚡ «поддержать» и 🔥 (без комментариев — модерировать нечего).
 --   4) Функции для сайта: feed_settings_get / feed_settings_set / feed_post / feed_list / feed_react / feed_delete_mine.
--- Рехаб-группы (r…) и блок 18+ (w…) в ленту не попадают никогда.
+-- Рехаб-группы (r…) и блок 18+ (w…) в ленту не попадают никогда. События проверяются по принятым отчётам (reports).
 -- Существующие таблицы и функции не меняются. Откат: LifeChange_feed_otkat.sql
 begin;
 
@@ -59,7 +59,7 @@ end $$;
 -- событие пишется, только если человек согласился показываться в ленте
 create or replace function public.feed_post(p_kind text, p_key text, p_val int) returns boolean
 language plpgsql security definer set search_path = public as $$
-declare u uuid := auth.uid();
+declare u uuid := auth.uid(); n int;
 begin
   if u is null then return false; end if;
   if not exists (select 1 from public.feed_profiles where user_id = u and show) then return false; end if;
@@ -68,6 +68,17 @@ begin
   if p_key ~ '^(r|w)[0-9]' then return false; end if;               -- рехаб и 18+ — никогда
   if p_kind = 'streak' and p_val not in (3, 7, 14, 21, 30, 60, 100, 200, 365) then return false; end if;
   if (select count(*) from public.feed_events where user_id = u and created_at > now() - interval '1 day') >= 15 then return false; end if;
+  -- проверка по принятым отчётам (таблица reports): событие должно быть правдой
+  if p_kind = 'start' and not exists (select 1 from public.reports where user_id = u and challenge = p_key and status = 'accepted') then return false; end if;
+  if p_kind = 'finish' and (coalesce(p_val, 0) < 7 or (select count(distinct day) from public.reports where user_id = u and challenge = p_key and status = 'accepted') < p_val) then return false; end if;
+  if p_kind = 'streak' then
+    select count(*) into n from (
+      select d, d - (row_number() over (order by d))::int as grp
+      from (select distinct day as d from public.reports where user_id = u and status = 'accepted') s) x
+    where grp = (select d2 - (row_number() over (order by d2))::int from (select distinct day as d2 from public.reports where user_id = u and status = 'accepted') s2 order by d2 desc limit 1)
+      and (select max(day) from public.reports where user_id = u and status = 'accepted') >= (now() at time zone 'Asia/Tashkent')::date - 1;
+    if coalesce(n, 0) < p_val then return false; end if;
+  end if;
   insert into public.feed_events (user_id, kind, ch_key, val)
   values (u, p_kind, case when p_kind = 'streak' then null else p_key end, greatest(0, least(1000, coalesce(p_val, 0))))
   on conflict do nothing;
@@ -111,6 +122,17 @@ language sql security definer set search_path = public as $$
   with d as (delete from public.feed_events where id = p_event and user_id = auth.uid() returning 1) select exists (select 1 from d)
 $$;
 
+-- модерация: админ или модератор может скрыть любое событие
+create or replace function public.feed_admin_hide(p_event bigint) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.profiles where id = auth.uid() and (coalesce(is_admin, false) or coalesce(is_moderator, false))) then raise exception 'not_admin'; end if;
+  update public.feed_events set hidden = true where id = p_event;
+  return found;
+end $$;
+
+revoke all on function public.feed_admin_hide(bigint) from public;
+grant execute on function public.feed_admin_hide(bigint) to authenticated;
 revoke all on function public.feed_settings_get(), public.feed_settings_set(boolean, text), public.feed_post(text, text, int),
   public.feed_list(int), public.feed_react(bigint, text), public.feed_delete_mine(bigint) from public;
 grant execute on function public.feed_settings_get(), public.feed_settings_set(boolean, text), public.feed_post(text, text, int),
