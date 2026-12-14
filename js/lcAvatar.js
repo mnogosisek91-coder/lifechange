@@ -1,4 +1,4 @@
-// ===================== Аватарки: своё фото или картинка из галереи =====================
+// ===================== Аватарки: только из галереи LifeChange (свои фото загружать нельзя) =====================
 // Видны: в профиле (большая, с кнопками), в рейтинге недели (с рангом в уголке), в живой ленте.
 // В шапке сайта аватарки нет — там остаётся ранг. Фото сжимается в браузере до квадрата 256×256 (webp).
 // Сервер: tools/avatar/LifeChange_avatar_1_ustanovka.sql. Если SQL не установлен, ничего не показывается.
@@ -64,11 +64,11 @@
     b.style.display = '';
     const t = TR(), nm = (typeof user !== 'undefined' && user && user.name) || '';
     const hasGal = Object.keys(GAL).length > 0;
-    b.innerHTML = '<div class="lc-avbig" onclick="lcAvPick()">' + circle(mine.av, nm, 72) + '<span class="lc-pen">✎</span></div>' +
-      '<div class="lc-avbtns">' + (mine.banned ? '' : '<button type="button" class="btn btn-outline" onclick="lcAvPick()">' + esc(t.up) + '</button>') +
-      (hasGal ? '<button type="button" class="btn btn-outline" onclick="lcAvGallery()">' + esc(t.gal) + '</button>' : '') +
+    if(!hasGal) { b.style.display = 'none'; return; }
+    b.innerHTML = '<div class="lc-avbig" onclick="lcAvGallery()">' + circle(mine.av, nm, 72) + '<span class="lc-pen">✎</span></div>' +
+      '<div class="lc-avbtns"><button type="button" class="btn btn-outline" onclick="lcAvGallery()">' + esc(t.gal) + '</button>' +
       (mine.av ? '<button type="button" class="btn btn-outline" style="border-color:#ef4444;color:#f87171" onclick="lcAvRemove()">' + esc(t.rm) + '</button>' : '') +
-      '<input type="file" id="lcAvFile" accept="image/*" style="display:none" onchange="lcAvUpload(this)"></div>';
+      '</div>';
   }
   async function loadMine(){
     if(!logged()) { mine = null; paintProfile(); return; }
@@ -138,7 +138,7 @@
     if(!uid || !confirm(TR().admQ)) return;
     try { await rpc('avatar_admin_clear', { p_user: uid, p_ban: true }); say(TR().admOk); refreshLists(); } catch(e) { say(String(e && e.message || e)); }
   };
-  function admBtn(uid){ return uid ? '<button type="button" class="lc-avadm" title="Убрать аватарку" onclick="event.stopPropagation();lcAvAdm(\'' + esc(uid) + '\')">🚫</button>' : ''; }
+  function admBtn(uid, av){ return (uid && av && String(av).indexOf('u:') === 0) ? '<button type="button" class="lc-avadm" title="Убрать аватарку" onclick="event.stopPropagation();lcAvAdm(\'' + esc(uid) + '\')">🚫</button>' : ''; }
   window.lcAvatar.admBtn = admBtn;
 
   function refreshLists(){ try { if(typeof loadLeaderboard === 'function') loadLeaderboard(); } catch(e) {} try { if(window.lcFeedReload) window.lcFeedReload(); } catch(e) {} }

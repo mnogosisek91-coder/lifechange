@@ -91,7 +91,7 @@
       '<div class="fd-tm">' + esc(t.ago(sec)) + '</div><div class="fd-rx">' +
       '<button type="button" class="' + (my.includes('bolt') ? 'on' : '') + '" onclick="lcFeedReact(' + e.id + ',\'bolt\',this)"><i data-noic style="font-style:normal">👏</i> <span>' + (e.bolt || 0) + '</span></button>' +
       '<button type="button" class="' + (my.includes('fire') ? 'on' : '') + '" onclick="lcFeedReact(' + e.id + ',\'fire\',this)">🔥 <span>' + (e.fire || 0) + '</span></button>' +
-      (e.mine ? '<button type="button" onclick="lcFeedDel(' + e.id + ')">✕ ' + esc(t.del) + '</button>' : '') + ((e.uid && e.av && window.lcAvatar) ? lcAvatar.admBtn(e.uid) : '') + '</div></div></div>';
+      (e.mine ? '<button type="button" onclick="lcFeedDel(' + e.id + ')">✕ ' + esc(t.del) + '</button>' : '') + ((e.uid && e.av && window.lcAvatar) ? lcAvatar.admBtn(e.uid, e.av) : '') + '</div></div></div>';
   }
   let optOpen = false;
   const BAD = /(ху[йяеёию]|пизд|еба[нлтш]|ёб|ебл[аоия]|бля|сук[аи]|мудак|муда[кч]|пид[оа]р|гандон|залуп|шлюх|admin|админ|модер|moder|lifechange|лайфчендж|support|поддержк|qotoq|jalab|fuck|shit|bitch)/i;
