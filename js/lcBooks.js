@@ -58,7 +58,7 @@
   const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[«»"'ʻʼ‘’`.,…!?:;()-]/g, ' ').replace(/\s+/g, ' ').trim();
   let cat = 'all', q = '';
 
-  try { const st = document.createElement('style'); st.textContent = '#parBooks .bk-wrap{max-width:720px;margin:0 auto;padding:0 2px}#parBooks .bk-in{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--border-color);background:rgba(17,20,40,.94);color:inherit;font-size:1rem;font-family:inherit;margin:4px 0 10px}#parBooks .bk-in:focus{outline:none;border-color:var(--gold-color)}.bk-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.bk-cat{flex-shrink:0;width:auto;min-height:0;border:1px solid var(--border-color);background:rgba(30,32,70,.95);color:inherit;border-radius:999px;padding:6px 12px;font-size:.84rem;cursor:pointer;font-family:inherit}.bk-cat.on{border-color:var(--gold-color);color:var(--gold-color);background:rgba(245,158,11,.12)}.bk-any{border:1.5px dashed var(--gold-color);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:rgba(40,28,8,.94)}.bk-card{border:1px solid var(--border-color);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(17,20,40,.94)}.bk-card h4{margin:0 0 2px;font-size:1rem}.bk-au{color:var(--gold-color);font-size:.85rem;margin-bottom:6px}.bk-why{color:var(--text-secondary);font-size:.88rem;line-height:1.45;margin-bottom:8px}.bk-shops{display:flex;gap:6px;flex-wrap:wrap}.bk-shop{flex:1;min-width:84px;text-align:center;text-decoration:none;border-radius:10px;padding:8px 6px;font-weight:700;font-size:.85rem;color:#1a1205;background:linear-gradient(135deg,#f5c84c,#f59e0b)}.bk-shop:nth-child(2){background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff}.bk-shop:nth-child(3){background:linear-gradient(135deg,#34d399,#059669);color:#fff}.bk-promo{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1.5px dashed #22c55e;border-radius:14px;padding:10px 14px;margin:6px 0 12px;background:rgba(6,40,22,.94)}.bk-code{color:#86efac;letter-spacing:.06em}.bk-pw{color:var(--text-secondary);font-size:.8rem;margin-top:2px}.bk-ch{margin-top:14px;border:1px solid var(--border-color);border-radius:14px;padding:12px;background:rgba(17,20,40,.6)}.bk-ch .bk-card{margin-bottom:8px}.bk-sec{margin:14px 0 8px;font-weight:700;color:var(--gold-color);display:inline-block;background:rgba(17,20,40,.9);padding:3px 10px;border-radius:8px}'; document.head.appendChild(st); } catch(e) {}
+  try { const st = document.createElement('style'); st.textContent = '.bk-wrap{max-width:720px;margin:0 auto;padding:0 2px}.bk-wrap .bk-in{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--border-color);background:rgba(17,20,40,.94);color:inherit;font-size:1rem;font-family:inherit;margin:4px 0 10px}.bk-wrap .bk-in:focus{outline:none;border-color:var(--gold-color)}.bk-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.bk-cat{flex-shrink:0;width:auto;min-height:0;border:1px solid var(--border-color);background:rgba(30,32,70,.95);color:inherit;border-radius:999px;padding:6px 12px;font-size:.84rem;cursor:pointer;font-family:inherit}.bk-cat.on{border-color:var(--gold-color);color:var(--gold-color);background:rgba(245,158,11,.12)}.bk-any{border:1.5px dashed var(--gold-color);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:rgba(40,28,8,.94)}.bk-card{border:1px solid var(--border-color);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(17,20,40,.94)}.bk-card h4{margin:0 0 2px;font-size:1rem}.bk-au{color:var(--gold-color);font-size:.85rem;margin-bottom:6px}.bk-why{color:var(--text-secondary);font-size:.88rem;line-height:1.45;margin-bottom:8px}.bk-shops{display:flex;gap:6px;flex-wrap:wrap}.bk-shop{flex:1;min-width:84px;text-align:center;text-decoration:none;border-radius:10px;padding:8px 6px;font-weight:700;font-size:.85rem;color:#1a1205;background:linear-gradient(135deg,#f5c84c,#f59e0b)}.bk-shop:nth-child(2){background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff}.bk-shop:nth-child(3){background:linear-gradient(135deg,#34d399,#059669);color:#fff}.bk-promo{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1.5px dashed #22c55e;border-radius:14px;padding:10px 14px;margin:6px 0 12px;background:rgba(6,40,22,.94)}.bk-code{color:#86efac;letter-spacing:.06em}.bk-pw{color:var(--text-secondary);font-size:.8rem;margin-top:2px}.bk-ch{margin-top:14px;border:1px solid var(--border-color);border-radius:14px;padding:12px;background:rgba(17,20,40,.6)}.bk-ch .bk-card{margin-bottom:8px}#tab-clinics .bk-3 button{padding:10px 4px;font-size:.82rem}.bk-sec{margin:14px 0 8px;font-weight:700;color:var(--gold-color);display:inline-block;background:rgba(17,20,40,.9);padding:3px 10px;border-radius:8px}'; document.head.appendChild(st); } catch(e) {}
 
   function list(){
     const i = li(), nq = norm(q);
@@ -75,31 +75,41 @@
     nm: ['Topar — книжный магазин', 'Topar — kitob do\'koni', 'Topar bookstore'],
     ad: ['Ташкент · topar.uz · доставка по Узбекистану', 'Toshkent · topar.uz · O\'zbekiston bo\'ylab yetkazib berish', 'Tashkent · topar.uz · delivery across Uzbekistan'],
     tg: [['Книги', 'Книжный клуб', 'Доставка'], ['Kitoblar', 'Kitob klubi', 'Yetkazib berish'], ['Books', 'Book club', 'Delivery']],
-    go: ['Перейти на сайт', 'Saytga o\'tish', 'Open website'], br: ['Магазины', 'Do\'konlar', 'Stores'], app: ['Приложение:', 'Ilova:', 'App:']
+    go: ['На сайт', 'Saytga', 'Website'], pk: ['Подборка', 'To\'plam', 'Picks'], br: ['Магазины', 'Do\'konlar', 'Stores'], app: ['Приложение:', 'Ilova:', 'App:']
   };
   function partnerCard(){
     const i = li();
     return '<div class="clin-card"><div class="clin-head"><div class="clin-logo">T</div><div style="min-width:0"><div class="clin-name">' + esc(P.nm[i]) + '</div><div class="clin-addr">' + esc(P.ad[i]) + '</div></div></div>'
       + '<div class="clin-tags">' + P.tg[i].map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' + promoBox()
-      + '<div class="clin-btns"><button class="clin-call" onclick="window.open(\'' + TP.site + '\',\'_blank\',\'noopener\')">' + esc(P.go[i]) + '</button><button class="clin-map" onclick="window.open(\'' + TP.br + '\',\'_blank\',\'noopener\')">' + esc(P.br[i]) + '</button></div>'
+      + '<div class="clin-btns bk-3"><button class="clin-call" onclick="window.open(\'' + TP.site + '\',\'_blank\',\'noopener\')">' + esc(P.go[i]) + '</button><button class="clin-map" onclick="window.open(\'' + TP.br + '\',\'_blank\',\'noopener\')">' + esc(P.br[i]) + '</button><button class="clin-map" onclick="lcBooksOpen()">' + esc(P.pk[i]) + '</button></div>'
       + '<div class="clin-terms" style="margin:10px 0 0">' + esc(P.app[i]) + ' <a href="' + TP.ios + '" target="_blank" rel="noopener" style="color:var(--gold-color)">iPhone</a> · <a href="' + TP.and + '" target="_blank" rel="noopener" style="color:var(--gold-color)">Android</a></div></div>';
   }
+  // Карточка Topar во вкладке «Партнёры → Книги»
   function render(){
     const so = document.getElementById('parSoon'); if(!so) return;
+    so.innerHTML = '<div id="parBooks" data-notr>' + partnerCard() + '<p class="note" style="margin:12px 4px 90px;font-size:.78rem">' + t('note') + '</p></div>';
+  }
+  // Подборка книг — отдельное окно, открывается кнопкой «📚 Подборка» в карточке Topar и из челленджа «Чтение книг»
+  function modal(){
+    let m = document.getElementById('bkModal');
+    if(!m) { m = document.createElement('div'); m.className = 'modal'; m.id = 'bkModal'; m.setAttribute('data-notr', '');
+      m.onclick = e => { if(e.target === m) closeModal('bkModal'); };
+      document.body.appendChild(m); }
     const i = li();
-    so.innerHTML = '<div id="parBooks" data-notr>' + partnerCard()
-      + '<h3 style="margin:16px 4px 4px">' + t('h') + '</h3><p style="color:var(--text-secondary);font-size:.88rem;margin:0 4px 8px">' + t('sub') + '</p>'
+    m.innerHTML = '<div class="modal-content" style="max-width:560px;max-height:88vh;overflow-y:auto"><span class="close-modal" onclick="closeModal(\'bkModal\')">&times;</span>'
+      + '<h3 style="margin-bottom:4px">' + t('h') + '</h3><p style="color:var(--text-secondary);font-size:.88rem;margin-bottom:8px">' + t('sub') + '</p>' + promoBox()
       + '<div class="bk-wrap"><input class="bk-in" id="bkQ" type="search" autocomplete="off" placeholder="' + esc(t('ph')) + '" value="' + esc(q) + '">'
       + '<div class="bk-cats">' + Object.keys(CAT).filter(k => k === 'all' || B.some(b => b[4] === k)).map(k => '<button type="button" class="bk-cat' + (k === cat ? ' on' : '') + '" data-c="' + k + '">' + esc(CAT[k][i]) + '</button>').join('') + '</div>'
       + '<div id="bkList"></div>'
-      + '<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">' + t('read') + '</h3><p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:10px">' + t('readP') + '</p><button class="btn" onclick="openChallengeModal(\'c4_title\')">' + ['Начать', 'Boshlash', 'Start'][i] + '</button></div>'
-      + '<p class="note" style="margin:12px 0 90px;font-size:.78rem">' + t('note') + '</p></div></div>';
-    const inp = so.querySelector('#bkQ'); let tm = null;
-    inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { q = inp.value; so.querySelector('#bkList').innerHTML = list(); }, 200); });
-    so.querySelectorAll('.bk-cat').forEach(b => b.onclick = () => { cat = b.dataset.c; so.querySelectorAll('.bk-cat').forEach(x => x.classList.toggle('on', x === b)); so.querySelector('#bkList').innerHTML = list(); });
-    so.querySelector('#bkList').innerHTML = list();
+      + '<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">' + t('read') + '</h3><p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:10px">' + t('readP') + '</p><button class="btn" onclick="closeModal(\'bkModal\');openChallengeModal(\'c4_title\')">' + ['Начать', 'Boshlash', 'Start'][i] + '</button></div>'
+      + '<p class="note" style="margin:12px 0 4px;font-size:.78rem">' + t('note') + '</p></div></div>';
+    const inp = m.querySelector('#bkQ'); let tm = null;
+    inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { q = inp.value; m.querySelector('#bkList').innerHTML = list(); }, 200); });
+    m.querySelectorAll('.bk-cat').forEach(b => b.onclick = () => { cat = b.dataset.c; m.querySelectorAll('.bk-cat').forEach(x => x.classList.toggle('on', x === b)); m.querySelector('#bkList').innerHTML = list(); });
+    m.querySelector('#bkList').innerHTML = list();
+    return m;
   }
-  window.lcBooksOpen = function(){ try { closeModal('challengeModal'); } catch(e) {} switchTab('clinics'); };
+  window.lcBooksOpen = function(){ try { closeModal('challengeModal'); } catch(e) {} modal(); openModal('bkModal'); };
   window.lcBooksRender = render;
   const CH_PICK = { c4_title: [0, 5, 8], c4s2_title: [6, 4, 9], c4s3_title: [15, 16, 17] };
   function chBlock(key){
@@ -120,7 +130,7 @@
   { const _sw = switchTab; switchTab = function(id){ const r = _sw.apply(this, arguments); if(id === 'clinics' && typeof window.partnersCat === 'function') { window.partnersCat('shops'); curCat = 'shops'; render(); } return r; }; }
   // partnersCat объявляется позже (inline-скрипт), поэтому ловим клик по вкладкам партнёров на document — он срабатывает после onclick кнопки
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#parCats button'); if(!b) return; curCat = b.dataset.c; if(curCat === 'shops') render(); });
-  const relang = () => setTimeout(() => { if(curCat === 'shops' && document.getElementById('parBooks')) render(); }, 150);
+  const relang = () => setTimeout(() => { if(curCat === 'shops') render(); const m = document.getElementById('bkModal'); if(m && m.style.display === 'flex') modal(); }, 150);
   { const _tg = window.toggleLanguage; if(typeof _tg === 'function') window.toggleLanguage = function(){ const r = _tg.apply(this, arguments); relang(); return r; }; }
   { const _sl = window.setLang; if(typeof _sl === 'function') window.setLang = function(){ const r = _sl.apply(this, arguments); relang(); return r; }; }
 })();
