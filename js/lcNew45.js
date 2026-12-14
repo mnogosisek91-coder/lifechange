@@ -32,7 +32,8 @@ try { translations.ru.c45_title = 'Красивый почерк (21 день)';
   try { if(!CH_GROUPS.C.includes('c45_title')) CH_GROUPS.C.push('c45_title'); } catch(e) {}
   const C = {"id": "c45_title", "grp": "Интеллект, речь и фокус", "tc": "tag-mind", "tag": "Интеллект", "title": "Красивый почерк (21 день)", "desc": "Три задания в день: разминка руки, 15 минут прописи и 5 строк лучшим почерком. Искры начисляются, когда выполнены все три."};
   const groups = [...document.querySelectorAll('#tab-challenges details.grp')];
-  const d = groups.find(g => (g.querySelector('.grp-title') || {}).textContent && g.querySelector('.grp-title').textContent.indexOf(C.grp) >= 0); if(!d) return;
+  const ref = document.querySelector("#tab-challenges [onclick*=\"'c4_title'\"]");
+  const d = (ref && ref.closest('details.grp')) || groups.find(g => (g.querySelector('.grp-title') || {}).textContent && g.querySelector('.grp-title').textContent.indexOf(C.grp) >= 0); if(!d) return;
   const grid = d.querySelector('.grid'); if(!grid || grid.querySelector("[onclick*=\"'" + C.id + "'\"]")) return;
   grid.insertAdjacentHTML('beforeend', `<div class="card"><div><span class="card-tag ${C.tc}">${C.tag}</span><h3 style="margin-bottom: 0.5rem;">${C.title}</h3><p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">${C.desc}</p></div><button class="btn" onclick="openChallengeModal('${C.id}')" data-i18n="btn_start">Начать челлендж</button></div>`);
   const cnt = d.querySelector('.grp-count'); if(cnt) cnt.textContent = '(' + grid.children.length + ')';
