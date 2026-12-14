@@ -1194,10 +1194,10 @@ function dsL(k){var d=P.ds||{};return d[k]||0}
 function dsE(k){return dsEl(k,dsL(k))}
 function shT(){if(P.shF===undefined){artMig();var t=0;ARTS.forEach(function(a){var o=(P.art||{})[a.id],N=shN(a);if(o){t+=N;for(var q=1;q<o.l;q++)t+=q*N}t+=(P.sh||{})[a.id]||0;});P.shF=t}return P.shF}
 function dsArm(){return Math.min(.6,(.04*dsE('a')+.005*shT()+.015*bLv('lair')+A('arm'))*(1+(skinB().arm||0)))}
-function dmg(e,n,col,src){if(e.boss&&hasP('p_gravity'))n*=1.15;if(src==='dragon'&&hasP('p_rime')&&Math.random()<.12){e.slow=Math.max(e.slow,3);burst(e.x,e.y-20,'i',6)}n*=1+.025*bLv('tower')+.04*bLv('lair')+.06*dsL('s')+A('dmg');if(src!=='dragon')n*=1+advB('spell');if(e.boss)n*=1+A('boss');if(st.duel&&st.dhp<st.dmax*.5)n*=1+.15*PS('rage');if(src==='dragon'){n*=1+.1*PS('fire');if(PS('crit')&&Math.random()<.08*PS('crit')){n*=2+.3*PS('critdmg');col='#ffe066'}}if(e.frost>0)n*=1.4;if(e.rvSh>0)n*=.35;if(e.curse>0)n*=1.3;if(st.warcry>0)n*=1.3;if(e.raidB||e.cab||e.mab)n*=raidMul(e);var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;if(e.cab&&e.refl>0&&real>0)st.dhp=Math.max(1,st.dhp-real*.25);if(e.raidB&&st.raid){st.raid.dmg+=real;if(e.refl>0&&real>0)st.dhp=Math.max(1,st.dhp-real*.25)}e.hit=0.12;e.last=src||e.last;
+function dmg(e,n,col,src){if(e.boss&&hasP('p_gravity'))n*=1.15;if(src==='dragon'&&hasP('p_rime')&&Math.random()<.12){e.slow=Math.max(e.slow,3);burst(e.x,e.y-20,'i',6)}n*=1+.025*bLv('tower')+.04*bLv('lair')+.06*dsL('s')+A('dmg');if(src!=='dragon')n*=1+advB('spell');if(e.boss)n*=1+A('boss');if(st.duel&&st.dhp<st.dmax*.5)n*=1+.15*PS('rage');if(src==='dragon'){n*=1+.1*PS('fire');if(PS('crit')&&Math.random()<.08*PS('crit')){n*=2+.3*PS('critdmg');col='#ffe066'}}if(e.frost>0)n*=1.4;if(e.rvSh>0)n*=.35;if(e.curse>0)n*=1.3;if(st.warcry>0)n*=1.3;if(e.raidB||e.cab||e.mab)n*=raidMul(e);if(e.raidB&&st.raid)n=raidCapN(n);var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;if(e.cab&&e.refl>0&&real>0)st.dhp=Math.max(1,st.dhp-real*.25);if(e.raidB&&st.raid){st.raid.dmg+=real;if(e.refl>0&&real>0)st.dhp=Math.max(1,st.dhp-real*.25)}e.hit=0.12;e.last=src||e.last;
   if(src)stat(st.rs,src).dmg+=real
   st.fx.push({x:e.x,y:e.y-e.d.r,t:0,txt:vx(n),col:col||'#fff'})}
-function tick(e,n,src){if(e.raidB||e.cab||e.mab)n*=raidMul(e);var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;if(e.raidB&&st.raid)st.raid.dmg+=real;e.last=src;stat(st.rs,src).dmg+=real}
+function tick(e,n,src){if(e.raidB||e.cab||e.mab)n*=raidMul(e);if(e.raidB&&st.raid)n=raidCapN(n);var real=Math.min(n,Math.max(0,e.hp));e.hp-=n;if(e.raidB&&st.raid)st.raid.dmg+=real;e.last=src;stat(st.rs,src).dmg+=real}
 function spawn(def,boss){
   var l=boss?1+Math.floor(Math.random()*3):Math.floor(Math.random()*LANES);
   var e={d:def,age:0,x:W+40+(boss?30:0),l:l,y:laneY(l),hp:def.hp*st.hpm*EHP*(boss?1:(0.9+Math.random()*0.3)),sp:def.sp*(st.cfg.spd||1)*(0.9+Math.random()*0.2),stun:0,slow:0,poison:0,frost:0,push:0,boss:!!boss,wob:Math.random()*6,hit:0};
@@ -1440,7 +1440,7 @@ function update(dt){
   st.flashT=Math.max(0,st.flashT-dt);st.blindT=Math.max(0,st.blindT-dt);
   hud();
   if(st.duel)st.lives=Math.ceil(st.dhp/st.dmax*10);
-  if(st.duel&&st.dhp>0)raidTick(dt);if(st.raid&&st.dhp>0){st.raid.t-=dt;if(st.raid.t<=0){end(true);return}}
+  if(st.duel&&st.dhp>0)raidTick(dt);if(st.raid&&st.dhp>0){st.raid.t-=dt;if(st.raid.capHit&&!st.raid.capT){st.raid.capT=1;st.raid.t=Math.min(st.raid.t,1.6);st.fx.push({x:W/2,y:H*.3,t:0,txt:'Максимум урона за бой!',col:'#ffd166',big:1})}if(st.raid.t<=0){end(true);return}}
   if(st.duel?st.dhp<=0:st.lives<=0)end(false);
   else if(st.bossSpawned&&st.bossGone)end(true);
 }
@@ -2725,6 +2725,7 @@ function raidLvlUp(e){var R=st.raid,s=R.s,l=R.l;R.kills++;st.fx.push({x:W/2,y:H*
   R.s=s;R.l=l;R.hp=R.max=raidHp(s,l);e.hp=e.max=R.hp;e.bomb=null;e.gran=e.vanish=e.refl=0;
   e.d=Object.assign({},e.d,{id:'rb'+s+(l>=6?'r':''),name:RAID_B[s-1].n+' · ур. '+raidGl(s,l)});raidEdm();
   if(l===6)st.fx.push({x:W/2,y:H*.36,t:0,txt:'Босс в ЯРОСТИ!',col:'#ff6b4a',big:1})}
+function raidCapN(n){var R=st.raid,c=Math.max(0,(R.cap||30000)-R.dmg);if(n>=c){R.capHit=1;return c}return n}
 function raidMul(e){if(e.vanish>0)return 0;var m=1;if(e.gran>0)m*=.5;if(st.en.some(function(x){return x.rh&&x.hp>0}))m*=.7;return m}
 function raidBig(e,mul){if(!st.running||e.hp<=0)return;st.hm=mul;duelHit(e);st.hm=1;st.shake=Math.max(st.shake,.35)}
 function raidSay(e,txt,col){st.fx.push({x:e.x,y:e.y-H*.12,t:0,txt:txt,col:col||'#ffb36b',big:1,sz:22})}
