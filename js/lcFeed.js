@@ -87,11 +87,11 @@
     const sec = Math.max(60, (Date.now() - Date.parse(e.created_at)) / 1000);
     const my = Array.isArray(e.my) ? e.my : [];
     const icon = e.kind === 'finish' ? '🏆 ' : e.kind === 'streak' ? '🔥 ' : '🚀 ';
-    return '<div class="fd-it" data-id="' + e.id + '"><div class="fd-av">' + ini + '</div><div class="fd-tx">' + icon + line + (ttl ? '<div class="fd-ch">' + esc(ttl) + '</div>' : '') +
+    return '<div class="fd-it" data-id="' + e.id + '">' + ((e.av && window.lcAvatar && lcAvatar.url(e.av)) ? lcAvatar.circle(e.av, e.name, 38) : '<div class="fd-av">' + ini + '</div>') + '<div class="fd-tx">' + icon + line + (ttl ? '<div class="fd-ch">' + esc(ttl) + '</div>' : '') +
       '<div class="fd-tm">' + esc(t.ago(sec)) + '</div><div class="fd-rx">' +
       '<button type="button" class="' + (my.includes('bolt') ? 'on' : '') + '" onclick="lcFeedReact(' + e.id + ',\'bolt\',this)"><i data-noic style="font-style:normal">👏</i> <span>' + (e.bolt || 0) + '</span></button>' +
       '<button type="button" class="' + (my.includes('fire') ? 'on' : '') + '" onclick="lcFeedReact(' + e.id + ',\'fire\',this)">🔥 <span>' + (e.fire || 0) + '</span></button>' +
-      (e.mine ? '<button type="button" onclick="lcFeedDel(' + e.id + ')">✕ ' + esc(t.del) + '</button>' : '') + '</div></div></div>';
+      (e.mine ? '<button type="button" onclick="lcFeedDel(' + e.id + ')">✕ ' + esc(t.del) + '</button>' : '') + ((e.uid && e.av && window.lcAvatar) ? lcAvatar.admBtn(e.uid) : '') + '</div></div></div>';
   }
   let optOpen = false;
   const BAD = /(ху[йяеёию]|пизд|еба[нлтш]|ёб|ебл[аоия]|бля|сук[аи]|мудак|муда[кч]|пид[оа]р|гандон|залуп|шлюх|admin|админ|модер|moder|lifechange|лайфчендж|support|поддержк|qotoq|jalab|fuck|shit|bitch)/i;
