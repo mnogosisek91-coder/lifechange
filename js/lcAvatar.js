@@ -3,8 +3,8 @@
 // В шапке сайта аватарки нет — там остаётся ранг. Фото сжимается в браузере до квадрата 256×256 (webp).
 // Сервер: tools/avatar/LifeChange_avatar_1_ustanovka.sql. Если SQL не установлен, ничего не показывается.
 (function(){
-  // Галерея: id → файл в assets/avatars/. Пока пусто — кнопка «Выбрать из галереи» скрыта.
-  const GAL = window.LC_AVATAR_GALLERY || {};
+  // Галерея: id → файл в assets/avatars/ (19 медальонов; имя файла с хешем — кэш браузера не мешает)
+  const GAL = {"samurai": "samurai.254dc36b.webp", "knight": "knight.15299d32.webp", "owl": "owl.de647369.webp", "astronaut": "astronaut.8abf17ae.webp", "lion": "lion.7d4ca12b.webp", "wolf": "wolf.405e30af.webp", "phoenix": "phoenix.f66392f7.webp", "monk": "monk.b9e4a2b0.webp", "runner": "runner.aab61362.webp", "fox": "fox.ba087c86.webp", "rocket": "rocket.b71d15fb.webp", "mountain": "mountain.ef440f52.webp", "ninja": "ninja.4c3ba537.webp", "eagle": "eagle.d6233495.webp", "tiger": "tiger.f3472db1.webp", "robot": "robot.2fa6ae44.webp", "bear": "bear.a4c2bb63.webp", "crown": "crown.f5784327.webp", "warrior": "warrior.213031a5.webp"};
   const T = {
     ru: { up: 'Загрузить фото', gal: 'Выбрать из галереи', rm: 'Убрать', busy: 'Загружаем…', ok: 'Аватарка обновлена', err: 'Не получилось загрузить фото. Попробуйте другое.',
           big: 'Это не похоже на картинку.', ban: 'Ставить своё фото вам запрещено модератором. Можно выбрать картинку из галереи.', galT: 'Выбери аватарку', rules: 'Без чужих лиц, обнажёнки и оскорблений — такие фото удаляются, а за повтор загрузка фото запрещается.',
