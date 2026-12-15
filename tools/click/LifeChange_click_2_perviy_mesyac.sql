@@ -13,7 +13,8 @@ language sql stable set search_path = public as $$
     ('pro1', 'pro', 30, 399000::numeric),
     ('pro3', 'pro', 90, 1077000::numeric),
     ('pro12', 'pro', 365, 3830000::numeric),
-    ('vip1', 'vip', 30, 999000::numeric)
+    ('vip1', 'vip', 30, 999000::numeric),
+    ('test1k', 'pro', 1, 1000::numeric)  -- тест 1000 сум, только для админа
   ) t(code, tier, days, amount) where t.code = p_plan
 $$;
 
@@ -26,6 +27,7 @@ begin
   if c.service_id is null or c.merchant_id is null or coalesce(c.secret_key, '') = '' then raise exception 'click_off'; end if;
   select * into pl from public.click_plan(p_plan);
   if not found then raise exception 'click_bad_plan'; end if;
+  if p_plan = 'test1k' and not public.is_admin() then raise exception 'click_bad_plan'; end if;
   if p_plan = 'intro1' and (exists (select 1 from public.profiles where id = u and plan_until is not null)
       or exists (select 1 from public.click_orders where user_id = u and status = 'paid')) then raise exception 'click_intro_used'; end if;
   if p_plan = 'trial3' and exists (select 1 from public.click_orders where user_id = u and plan = 'trial3' and status = 'paid') then raise exception 'click_trial_used'; end if;

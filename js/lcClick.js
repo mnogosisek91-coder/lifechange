@@ -2,7 +2,7 @@
 // ===================== Оплата тарифов через Click: кнопка в окне оплаты, переход на my.click.uz, проверка после возврата =====================
 // Кнопка показывается, только когда на сервере заданы ключи Click (click_public_cfg().enabled). Цену и срок задаёт сервер.
 (function(){
-  const PLANS = { 'PRO Trial (3 дня)': 'trial3', 'PRO · первый месяц': 'intro1', 'Pro Intizom (PRO)': 'pro1', 'PRO · 3 месяца (−10%)': 'pro3', 'PRO · 12 месяцев (−20%)': 'pro12', 'VIP Transformatsiya': 'vip1' };
+  const PLANS = { 'PRO Trial (3 дня)': 'trial3', 'PRO · первый месяц': 'intro1', 'Pro Intizom (PRO)': 'pro1', 'PRO · 3 месяца (−10%)': 'pro3', 'PRO · 12 месяцев (−20%)': 'pro12', 'VIP Transformatsiya': 'vip1', 'Тест Click (1 день)': 'test1k' };
   const T = {
     btn: ['Оплатить через Click', "Click orqali to'lash", 'Pay with Click'],
     note: ['Тариф включится автоматически сразу после оплаты, без чека.', "To'lovdan so'ng tarif avtomatik yoqiladi, chek shart emas.", 'Your plan turns on automatically right after payment, no receipt needed.'],
@@ -108,4 +108,7 @@
   }
   { const _as = window.applyState; if(typeof _as === 'function') window.applyState = function(){ const r = _as.apply(this, arguments); if(pending) setTimeout(poll, 500); return r; }; }
   window.lcClickCheck = poll;
+  // тестовая оплата 1000 сум для админа: lifechange.uz/#clicktest (сервер пускает только админа)
+  function ckTest(){ if(location.hash !== '#clicktest') return; let n = 0; const go = () => { if(typeof sbUid !== 'undefined' && sbUid && typeof openPayModal === 'function') { try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {} openPayModal('Тест Click (1 день)', 1000); } else if(++n < 40) setTimeout(go, 500); }; go(); }
+  window.addEventListener('hashchange', ckTest); setTimeout(ckTest, 800);
 })();
