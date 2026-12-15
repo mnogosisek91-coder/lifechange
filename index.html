@@ -3711,19 +3711,28 @@ window.lcTourMaybe = function(force) {
 })();
 </script>
 <style id="lcWelcomeCss">
-.lwc-hero{margin-top:22px;width:min(78vw,280px);aspect-ratio:1/1;flex:0 0 auto;border-radius:24px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(251,191,36,.28) 0%,rgba(139,92,246,.18) 45%,rgba(0,0,0,0) 72%)}
-.lwc-hero img{width:100%;height:100%;object-fit:contain;border-radius:24px;animation:lspFloat 4s ease-in-out infinite}
-.lwc-hero svg{filter:drop-shadow(0 0 18px rgba(251,191,36,.6));animation:lspFloat 2.6s ease-in-out infinite}
-.lwc-ic{flex:0 0 44px;height:44px;border-radius:12px;background:rgba(251,191,36,.14);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.lwc-ic img{width:44px;height:44px;object-fit:contain}
-.lwc-row b{display:block;color:#fff4d6;font-size:15px}.lwc-row small{display:block;color:#c4b5fd;font-size:13px;margin-top:2px}
+#lcWelcome .lsp-in{gap:0}
+.lwc-hero{margin-top:0;width:min(70vw,270px);aspect-ratio:1/1;flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center}
+.lwc-hero::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.22) 0%,rgba(139,92,246,.14) 45%,rgba(0,0,0,0) 70%);animation:lspPulse 3.2s ease-in-out infinite}
+.lwc-hero img{position:relative;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);animation:lwcFloat 5s ease-in-out infinite}
+.lwc-hero svg{position:relative;filter:drop-shadow(0 0 18px rgba(251,191,36,.6));animation:lspFloat 2.6s ease-in-out infinite}
+@keyframes lwcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#lcWelcome h2{margin-top:2px;background:linear-gradient(180deg,#fff7df 0%,#fde68a 55%,#f59e0b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(245,158,11,.25))}
+.lwc-row{position:relative;gap:12px!important;padding:10px 14px 10px 10px!important;border-radius:18px!important;border:1px solid transparent!important;background:linear-gradient(135deg,rgba(59,35,128,.92),rgba(30,20,72,.92)) padding-box,linear-gradient(135deg,#fde68a,#b45309 45%,#fbbf24 70%,#7c3aed) border-box!important;box-shadow:0 6px 18px rgba(8,4,30,.45),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+.lwc-row::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);animation:lwcShine 5s ease-in-out infinite}
+.lwc-row:nth-child(2)::after{animation-delay:1.2s}.lwc-row:nth-child(3)::after{animation-delay:2.4s}
+@keyframes lwcShine{0%,70%{left:-60%}100%{left:130%}}
+.lwc-ic{flex:0 0 58px;height:58px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(251,191,36,.25))}
+.lwc-ic img{width:58px;height:58px;object-fit:contain}
+.lwc-row b{display:block;color:#fff4d6;font-size:15.5px;font-weight:800;letter-spacing:.1px}.lwc-row small{display:block;color:#c4b5fd;font-size:13px;margin-top:3px;line-height:1.35}
 .lwc-via{margin-top:8px;font-size:12px;color:#c4b5fd;text-align:center}
+@media (max-height:720px){.lwc-hero{width:min(42vw,150px)}#lcWelcome h2{font-size:25px}#lcWelcome .lsp-sub{font-size:14px;margin-top:6px}#lcWelcome .lsp-list{margin-top:12px;gap:8px}.lwc-row{padding:6px 12px 6px 8px!important}.lwc-ic,.lwc-ic img{width:46px;height:46px;flex-basis:46px}#lcWelcome .lsp-go{height:50px}}
 </style>
 <script id="lcWelcomeJs">
 // ===================== Приветствие гостя: один раз на устройство, только без входа. Искру не упоминаем — она после регистрации (lcSpark) =====================
 (function(){
   // картинки: пока null — показываем запасной значок; когда будут готовы, вписать пути assets/i/...
-  const IMG = { hero: null, goal: null, free: null, gift: null };
+  const IMG = { hero: 'assets/i/welcome-hero.fdf6c118.webp', goal: 'assets/i/welcome-goal.489cf584.webp', free: 'assets/i/welcome-free.d5fe18c3.webp', gift: 'assets/i/welcome-gift.4b137120.webp' };
   const T = {
     ru: { h: 'Преврати привычки в игру', sub: 'Выполняй челленджи, сдавай отчёты и получай за это реальные призы.',
       r: [['Челленджи под твою цель', 'спорт, чтение, языки, отказ от вредного'], ['Начать бесплатно', 'первый этап любого челленджа'], ['Реальные призы', 'мерч, книги, скидки партнёров']],
