@@ -2,7 +2,7 @@
 // ===================== Оплата тарифов через Click: кнопка в окне оплаты, переход на my.click.uz, проверка после возврата =====================
 // Кнопка показывается, только когда на сервере заданы ключи Click (click_public_cfg().enabled). Цену и срок задаёт сервер.
 (function(){
-  const PLANS = { 'PRO Trial (3 дня)': 'trial3', 'Pro Intizom (PRO)': 'pro1', 'PRO · 3 месяца (−10%)': 'pro3', 'PRO · 12 месяцев (−20%)': 'pro12', 'VIP Transformatsiya': 'vip1' };
+  const PLANS = { 'PRO Trial (3 дня)': 'trial3', 'PRO · первый месяц': 'intro1', 'Pro Intizom (PRO)': 'pro1', 'PRO · 3 месяца (−10%)': 'pro3', 'PRO · 12 месяцев (−20%)': 'pro12', 'VIP Transformatsiya': 'vip1' };
   const T = {
     btn: ['Оплатить через Click', "Click orqali to'lash", 'Pay with Click'],
     note: ['Тариф включится автоматически сразу после оплаты, без чека.', "To'lovdan so'ng tarif avtomatik yoqiladi, chek shart emas.", 'Your plan turns on automatically right after payment, no receipt needed.'],
@@ -17,12 +17,14 @@
   Object.assign(ERRMAP, {
     click_off: 'Оплата через Click пока недоступна. Оплатите переводом на карту.',
     click_trial_used: 'Пробный период уже был использован. Выберите PRO на месяц.',
+    click_intro_used: 'Цена 99 000 действует только на первый месяц PRO. У вас PRO уже был: выберите PRO на месяц за 399 000.',
     click_too_many: 'Слишком много попыток оплаты за сутки. Попробуйте завтра или оплатите переводом.',
     click_bad_plan: 'Этот тариф нельзя оплатить через Click.'
   });
   try { Object.assign(UZ_EXACT, {
     'Оплата через Click пока недоступна. Оплатите переводом на карту.': "Click orqali to'lov hozircha mavjud emas. Kartaga o'tkazma orqali to'lang.",
     'Пробный период уже был использован. Выберите PRO на месяц.': "Sinov muddati allaqachon ishlatilgan. Bir oylik PRO'ni tanlang.",
+    'Цена 99 000 действует только на первый месяц PRO. У вас PRO уже был: выберите PRO на месяц за 399 000.': "99 000 narx faqat PRO'ning birinchi oyi uchun. Sizda PRO allaqachon bo'lgan: oyiga 399 000 lik PRO'ni tanlang.",
     'Слишком много попыток оплаты за сутки. Попробуйте завтра или оплатите переводом.': "Bir kunda to'lov urinishlari juda ko'p. Ertaga urinib ko'ring yoki o'tkazma orqali to'lang.",
     'Этот тариф нельзя оплатить через Click.': "Bu tarifni Click orqali to'lab bo'lmaydi."
   }); } catch(e) {}

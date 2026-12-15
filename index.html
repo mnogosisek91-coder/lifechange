@@ -1423,12 +1423,12 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div id="tab-plans" class="tab-content">
             <div class="page-banner">
 
-                <div class="trial-banner">
+                <div class="trial-banner" id="introBanner">
                     <div>
-                        <h4 style="color: var(--gold-color); margin-bottom: 4px;">🔥 Спецпредложение для новых участников!</h4>
-                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Попробуйте тариф <b>PRO Intizom</b> на 3 дня всего за <b>33 000 So'm</b>.</p>
+                        <h4 style="color: var(--gold-color); margin-bottom: 4px;">🎁 Первый месяц PRO за 99 000</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Для новых участников: первый месяц PRO Intizom за 99 000 So'm вместо 399 000. Дальше 399 000 в месяц.</p>
                     </div>
-                    <button class="btn btn-gold" style="width: auto;" onclick="openPayModal('PRO Trial (3 дня)', 33000)">Попробовать за 33 000 So'm</button>
+                    <button class="btn btn-gold" style="width: auto;" onclick="openPayModal('PRO · первый месяц', 99000)">Подключить за 99 000 So'm</button>
                 </div>
 
                 <h2 style="margin-bottom: 0.5rem; text-align: center;" data-i18n="plans_title">💎 Выберите ваш план трансформации</h2>
@@ -2731,7 +2731,7 @@ function syncPlans() {
   const st = document.getElementById('planStatus');
   if(st) { if(active) { st.style.display = ''; st.textContent = '✅ У вас активен тариф ' + (vip ? 'VIP' : 'PRO') + ' до ' + new Date(planUntil).toLocaleDateString('ru-RU') + '. Можно продлить.'; } else st.style.display = 'none'; }
   const q = x => document.querySelector('#tab-plans ' + x);
-  const pro = q('button[onclick*="Pro Intizom"]'), vb = q('button[onclick*="VIP Transformatsiya"]'), tr = q('button[onclick*="PRO Trial"]'), fr = q('.pricing-card button.btn-outline[onclick*="базовый"]');
+  const pro = q('button[data-pro-main]') || q('button[onclick*="Pro Intizom"]'), vb = q('button[onclick*="VIP Transformatsiya"]'), tr = q('button[onclick*="PRO Trial"]'), fr = q('.pricing-card button.btn-outline[onclick*="базовый"]');
   if(pro) { pro.removeAttribute('data-i18n'); pro.disabled = vip; pro.textContent = vip ? 'Включено в VIP' : (active ? 'Продлить PRO' : 'Подключить PRO'); }
   if(vb) { vb.removeAttribute('data-i18n'); vb.textContent = vip ? 'Продлить VIP' : 'Стать VIP'; }
   if(fr) { fr.removeAttribute('data-i18n'); fr.textContent = active ? 'Базовый тариф' : 'Текущий тариф'; }
@@ -2919,35 +2919,36 @@ function updateFileName() { const f = document.getElementById('reportFile').file
 </script>
 <script>
 // ===================== Акция PRO, лимиты бесплатного тарифа, блокировка прокрутки =====================
-Object.assign(UZ_EXACT, {"🔥 АКЦИЯ ДО НОВОГО ГОДА": "🔥 AKSIYA: YANGI YILGACHA", "🔥 Новогодняя акция: PRO за 299 000 вместо 399 000. Успейте купить, предложение ограничено!": "🔥 Yangi yil aksiyasi: PRO 399 000 o'rniga 299 000. Ulgurib qoling, taklif cheklangan!", "С PRO открываются этапы 2 и 3 всех челленджей, искры x2 и подарок.": "PRO bilan barcha chellenjlarning 2 va 3-bosqichlari ochiladi, uchqunlar x2 va sovg'a.", "В бесплатном тарифе из каждой группы доступен 1 челлендж. Оформите PRO, чтобы участвовать во всех.": "Bepul tarifda har bir guruhdan 1 ta chellenj mavjud. Barchasida qatnashish uchun PRO'ni rasmiylashtiring.", "Выбрать этот челлендж? В бесплатном тарифе из каждой группы можно участвовать только в одном.": "Ushbu chellenjni tanlaysizmi? Bepul tarifda har bir guruhdan faqat bittasida qatnashish mumkin."});
+Object.assign(UZ_EXACT, {"Для новых участников: первый месяц PRO Intizom за 99 000 So'm вместо 399 000. Дальше 399 000 в месяц.": "Yangi ishtirokchilar uchun: PRO Intizom birinchi oyi 399 000 o'rniga 99 000 So'm. Keyin oyiga 399 000.", "🎁 ПЕРВЫЙ МЕСЯЦ": "🎁 BIRINCHI OY", "Первый месяц PRO за 99 000 вместо 399 000. Дальше 399 000 в месяц.": "PRO birinchi oyi 399 000 o'rniga 99 000. Keyin oyiga 399 000.", "🎁 Первый месяц PRO за 99 000": "🎁 PRO birinchi oyi 99 000", "Подключить за 99 000 So'm": "99 000 So'mga ulash", "So'm / 1-й мес": "So'm / 1-oy", "PRO · первый месяц": "PRO · birinchi oy", "🔥 АКЦИЯ ДО НОВОГО ГОДА": "🔥 AKSIYA: YANGI YILGACHA", "🔥 Новогодняя акция: PRO за 299 000 вместо 399 000. Успейте купить, предложение ограничено!": "🔥 Yangi yil aksiyasi: PRO 399 000 o'rniga 299 000. Ulgurib qoling, taklif cheklangan!", "С PRO открываются этапы 2 и 3 всех челленджей, искры x2 и подарок.": "PRO bilan barcha chellenjlarning 2 va 3-bosqichlari ochiladi, uchqunlar x2 va sovg'a.", "В бесплатном тарифе из каждой группы доступен 1 челлендж. Оформите PRO, чтобы участвовать во всех.": "Bepul tarifda har bir guruhdan 1 ta chellenj mavjud. Barchasida qatnashish uchun PRO'ni rasmiylashtiring.", "Выбрать этот челлендж? В бесплатном тарифе из каждой группы можно участвовать только в одном.": "Ushbu chellenjni tanlaysizmi? Bepul tarifda har bir guruhdan faqat bittasida qatnashish mumkin."});
 UZ_PAT.unshift([/^Ограниченное предложение: успейте купить PRO за 299 000 вместо 399 000\. Акция до ([\d.]+), осталось (\d+) дн\.$/, m => `Cheklangan taklif: PRO'ni 399 000 o'rniga 299 000 ga ulgurib oling. Aksiya ${m[1]} gacha, ${m[2]} kun qoldi.`]);
-const PROMO_END = new Date('2026-12-31T23:59:59+05:00');
+// Первый месяц PRO за 99 000 — только тем, у кого PRO ещё не было (сервер проверяет то же в click_order_create)
+const INTRO_PRICE = 99000;
+function introOk() { try { return !planUntil; } catch(e) { return true; } }
 function syncPromo() {
-  const btn = document.querySelector('#tab-plans button[onclick*="Pro Intizom"]'); if(!btn) return;
-  const card = btn.closest('.pricing-card'), pv = card.querySelector('.price-val'), on = Date.now() < PROMO_END.getTime();
-  const days = Math.max(1, Math.ceil((PROMO_END.getTime() - Date.now()) / 864e5));
-  const fmt = PROMO_END.toLocaleDateString('ru-RU');
+  const btn = document.querySelector('#tab-plans button[onclick*="Pro Intizom"], #tab-plans button[data-pro-main]'); if(!btn) return;
+  btn.setAttribute('data-pro-main', '1');
+  const card = btn.closest('.pricing-card'), pv = card.querySelector('.price-val'), on = introOk();
   card.querySelectorAll('.promo-flag, .promo-line').forEach(e => e.remove());
+  const ib = document.getElementById('introBanner'); if(ib) ib.style.display = on ? '' : 'none';
+  card.querySelectorAll('p').forEach(p => { if(/эспандер|ekspander|gripper/i.test(p.textContent)) p.style.display = on ? 'none' : ''; });
   if(on) {
-    pv.innerHTML = '<span class="old-price">399 000</span>299 000 <span>So\'m / мес</span>';
-    btn.setAttribute('onclick', "openPayModal('Pro Intizom (PRO)', 299000)");
+    pv.innerHTML = '<span class="old-price">399 000</span>99 000 <span>So\'m / 1-й мес</span>';
+    btn.setAttribute('onclick', "openPayModal('PRO · первый месяц', 99000)");
     const inner = Array.from(card.children).find(c => c.tagName === 'DIV' && !c.classList.contains('pricing-badge'));
-    const flag = document.createElement('div'); flag.className = 'promo-flag'; flag.textContent = '🔥 АКЦИЯ ДО НОВОГО ГОДА';
+    const flag = document.createElement('div'); flag.className = 'promo-flag'; flag.textContent = '🎁 ПЕРВЫЙ МЕСЯЦ';
     inner.insertBefore(flag, inner.firstChild);
-    const line = document.createElement('div'); line.className = 'promo-line'; line.textContent = 'Ограниченное предложение: успейте купить PRO за 299 000 вместо 399 000. Акция до ' + fmt + ', осталось ' + days + ' дн.';
+    const line = document.createElement('div'); line.className = 'promo-line'; line.textContent = 'Первый месяц PRO за 99 000 вместо 399 000. Дальше 399 000 в месяц.';
     pv.insertAdjacentElement('afterend', line);
   } else {
     pv.innerHTML = '399 000 <span>So\'m / мес</span>';
     btn.setAttribute('onclick', "openPayModal('Pro Intizom (PRO)', 399000)");
   }
-  let bn = document.getElementById('promoBanner');
-  if(on && !bn) { bn = document.createElement('div'); bn.id = 'promoBanner'; bn.className = 'promo-line'; bn.style.textAlign = 'center'; bn.style.fontWeight = '700'; bn.textContent = '🔥 Новогодняя акция: PRO за 299 000 вместо 399 000. Успейте купить, предложение ограничено!'; document.getElementById('tab-plans').querySelector('.page-banner').insertBefore(bn, document.getElementById('planStatus')); }
-  if(!on && bn) bn.remove();
+  const bn = document.getElementById('promoBanner'); if(bn) bn.remove();
 }
 syncPromo(); setInterval(syncPromo, 3600000);
 { const _st = switchTab; switchTab = function(t) { _st(t); if(t === 'plans') syncPromo(); }; }
 { const _tl = toggleLanguage; toggleLanguage = function() { _tl(); syncPromo(); }; }
-{ const _sp = syncPlans; syncPlans = function() { _sp(); const b = document.querySelector('#tab-plans button[onclick*="Pro Intizom"]'); if(b && Date.now() < PROMO_END.getTime()) syncPromo(); }; }
+{ const _sp = syncPlans; syncPlans = function() { _sp(); syncPromo(); }; }
 // что даёт тариф при покупке
 { const _pm = openPayModal; openPayModal = function(t) { _pm.apply(this, arguments); const b = document.getElementById('payBenefit'); const tar = /^Pro|^VIP|^PRO/.test(String(t)); b.style.display = tar ? '' : 'none'; b.textContent = tar ? 'С PRO открываются этапы 2 и 3 всех челленджей, искры x2 и подарок.' : ''; }; }
 // блокировка прокрутки страницы под окнами
@@ -4667,7 +4668,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
  document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.tagName==='TEXTAREA'&&!t.value){t.scrollTop=0;var v=t.placeholder;t.placeholder='';void t.offsetHeight;t.placeholder=v}},true);
 })();
 </script>
-<script id="lcEnglish" src="js/lcEnglish.js?v=f65825b1"></script>
+<script id="lcEnglish" src="js/lcEnglish.js?v=f06a125f"></script>
 <style id="lcLangCss">
 #langMenu{position:fixed;z-index:100050;width:160px;background:#161a33;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.55);display:none}
 #langMenu.open{display:block}
@@ -4686,7 +4687,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 <script id="lcMind" src="js/lcMind.js?v=41a26bb4"></script>
 <script id="lcGroups" src="js/lcGroups.js?v=2380fe9f"></script>
 <script id="lcDuo" src="js/lcDuo.js?v=8a932b0c"></script>
-<script id="lcClick" src="js/lcClick.js?v=7126a07f"></script>
+<script id="lcClick" src="js/lcClick.js?v=797f17fd"></script>
 <script id="lcBooks" src="js/lcBooks.js?v=12b7cee1"></script>
 <script id="lcAvatar" src="js/lcAvatar.js?v=359c8911"></script>
 <script id="lcFeed" src="js/lcFeed.js?v=288a1013"></script>

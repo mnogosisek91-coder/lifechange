@@ -27,12 +27,13 @@ alter table public.click_cfg enable row level security;
 alter table public.click_orders enable row level security;
 revoke all on public.click_cfg, public.click_orders from anon, authenticated;
 
--- тарифы: цена, срок, уровень. PRO на месяц по акции до конца 2026 года (как на сайте)
+-- тарифы: цена, срок, уровень. intro1 — первый месяц PRO за 99 000, только для тех, у кого PRO ещё не было
 create or replace function public.click_plan(p_plan text) returns table (tier text, days int, amount numeric)
 language sql stable set search_path = public as $$
   select t.tier, t.days, t.amount from (values
     ('trial3', 'pro', 3, 33000::numeric),
-    ('pro1', 'pro', 30, case when now() < timestamptz '2027-01-01 00:00:00+05' then 299000::numeric else 399000::numeric end),
+    ('intro1', 'pro', 30, 99000::numeric),
+    ('pro1', 'pro', 30, 399000::numeric),
     ('pro3', 'pro', 90, 1077000::numeric),
     ('pro12', 'pro', 365, 3830000::numeric),
     ('vip1', 'vip', 30, 999000::numeric)
@@ -55,6 +56,8 @@ begin
   if c.service_id is null or c.merchant_id is null or coalesce(c.secret_key, '') = '' then raise exception 'click_off'; end if;
   select * into pl from public.click_plan(p_plan);
   if not found then raise exception 'click_bad_plan'; end if;
+  if p_plan = 'intro1' and (exists (select 1 from public.profiles where id = u and plan_until is not null)
+      or exists (select 1 from public.click_orders where user_id = u and status = 'paid')) then raise exception 'click_intro_used'; end if;
   if p_plan = 'trial3' and exists (select 1 from public.click_orders where user_id = u and plan = 'trial3' and status = 'paid') then raise exception 'click_trial_used'; end if;
   -- тот же неоплаченный заказ за последний час используем повторно
   select * into o from public.click_orders where user_id = u and plan = p_plan and status = 'new' and amount = pl.amount and created_at > now() - interval '1 hour' order by id desc limit 1;
