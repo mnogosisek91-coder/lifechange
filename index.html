@@ -3710,6 +3710,67 @@ window.lcTourMaybe = function(force) {
   window.lcSparkPreview = showSpark;
 })();
 </script>
+<style id="lcWelcomeCss">
+.lwc-hero{margin-top:22px;width:min(78vw,280px);aspect-ratio:1/1;flex:0 0 auto;border-radius:24px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(251,191,36,.28) 0%,rgba(139,92,246,.18) 45%,rgba(0,0,0,0) 72%)}
+.lwc-hero img{width:100%;height:100%;object-fit:contain;border-radius:24px;animation:lspFloat 4s ease-in-out infinite}
+.lwc-hero svg{filter:drop-shadow(0 0 18px rgba(251,191,36,.6));animation:lspFloat 2.6s ease-in-out infinite}
+.lwc-ic{flex:0 0 44px;height:44px;border-radius:12px;background:rgba(251,191,36,.14);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lwc-ic img{width:44px;height:44px;object-fit:contain}
+.lwc-row b{display:block;color:#fff4d6;font-size:15px}.lwc-row small{display:block;color:#c4b5fd;font-size:13px;margin-top:2px}
+.lwc-via{margin-top:8px;font-size:12px;color:#c4b5fd;text-align:center}
+</style>
+<script id="lcWelcomeJs">
+// ===================== Приветствие гостя: один раз на устройство, только без входа. Искру не упоминаем — она после регистрации (lcSpark) =====================
+(function(){
+  // картинки: пока null — показываем запасной значок; когда будут готовы, вписать пути assets/i/...
+  const IMG = { hero: null, goal: null, free: null, gift: null };
+  const T = {
+    ru: { h: 'Преврати привычки в игру', sub: 'Выполняй челленджи, сдавай отчёты и получай за это реальные призы.',
+      r: [['Челленджи под твою цель', 'спорт, чтение, языки, отказ от вредного'], ['Начать бесплатно', 'первый этап любого челленджа'], ['Реальные призы', 'мерч, книги, скидки партнёров']],
+      go: 'Начать: вход за 10 секунд', via: 'через Google или Telegram', skip: 'Сначала посмотреть' },
+    uz: { h: "Odatlarni o'yinga aylantir", sub: "Chellenjlarni bajar, hisobot topshir va buning uchun haqiqiy sovg'alar ol.",
+      r: [['Maqsadingga mos chellenjlar', "sport, kitob, tillar, zararli odatlardan voz kechish"], ['Bepul boshlash', 'har qanday chellenjning birinchi bosqichi'], ["Haqiqiy sovg'alar", 'merch, kitoblar, hamkorlar chegirmalari']],
+      go: 'Boshlash: 10 soniyada kirish', via: 'Google yoki Telegram orqali', skip: "Avval ko'rib chiqish" },
+    en: { h: 'Turn your habits into a game', sub: 'Complete challenges, send reports and get real prizes for it.',
+      r: [['Challenges for your goal', 'sport, reading, languages, quitting bad habits'], ['Start for free', 'the first stage of any challenge'], ['Real prizes', 'merch, books, partner discounts']],
+      go: 'Start: sign in in 10 seconds', via: 'with Google or Telegram', skip: 'Look around first' }
+  };
+  const L = () => { try { if(window.UI_EN) return T.en; return T[currentLang] || T.ru; } catch(e) { return T.ru; } };
+  const KEY = 'lc_welcome_seen';
+  const SV = (id, n) => '<svg width="' + n + '" height="' + n + '" aria-hidden="true"><use href="#' + id + '"/></svg>';
+  const pic = (src, alt, fb, n) => src ? '<img src="' + src + '" alt="' + alt + '" loading="eager">' : SV(fb, n);
+  const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch(e) { return true; } };
+  const mark = () => { try { localStorage.setItem(KEY, '1'); } catch(e) {} };
+  // есть сохранённая сессия Supabase или идёт вход через Google — значит не гость
+  const hasSession = () => { try { if(localStorage.getItem('lc_oauth_pending')) return true; for(let k = 0; k < localStorage.length; k++) { const n = localStorage.key(k); if(/^sb-.*-auth-token$/.test(n) && localStorage.getItem(n)) return true; } } catch(e) {} return false; };
+  function close(el, cb){ el.classList.add('out'); setTimeout(() => { el.remove(); cb && cb(); }, 300); }
+  function show(force){
+    if(document.getElementById('lcWelcome')) return;
+    const t = L(), o = document.createElement('div'); o.className = 'lsp'; o.id = 'lcWelcome'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('data-notr', '');
+    const ic = [['goal', 'i-target'], ['free', 'i-lock'], ['gift', 'i-gift']];
+    o.innerHTML = '<div class="lsp-in"><div class="lsp-logo">Life<b>Change</b></div><div class="lwc-hero">' + pic(IMG.hero, '', 'i-trophy', 120) + '</div><h2>' + t.h + '</h2><p class="lsp-sub">' + t.sub + '</p><div class="lsp-list">'
+      + t.r.map((r, k) => '<div class="lsp-row lwc-row"><div class="lwc-ic">' + pic(IMG[ic[k][0]], '', ic[k][1], 26) + '</div><span><b>' + r[0] + '</b><small>' + r[1] + '</small></span></div>').join('')
+      + '</div><div class="lsp-sp"></div><button type="button" class="lsp-go">' + t.go + '</button><div class="lwc-via">' + t.via + '</div><button type="button" class="lsp-skip">' + t.skip + '</button></div>';
+    document.body.appendChild(o);
+    if(!force) mark();
+    try { track('welcome_screen'); } catch(e) {}
+    o.querySelector('.lsp-go').onclick = () => { try { track('welcome_go'); } catch(e) {} close(o, () => { try { document.getElementById('authNotice').style.display = 'none'; } catch(e) {} openModal('authModal'); }); };
+    o.querySelector('.lsp-skip').onclick = () => { try { track('welcome_skip'); } catch(e) {} close(o); };
+  }
+  function maybe(){
+    if(seen() || hasSession() || location.hash || /[?&](nowelcome|code|error)=/.test(location.search)) return;
+    let n = 0; (function go(){
+      if(typeof user !== 'undefined' && user) return;
+      const busy = document.getElementById('lcSparkScreen') || [...document.querySelectorAll('.modal')].some(m => getComputedStyle(m).display !== 'none');
+      if(busy && n++ < 20) return setTimeout(go, 1000);
+      if(busy) return;
+      show();
+    })();
+  }
+  if(document.readyState === 'complete') setTimeout(maybe, 1800); else window.addEventListener('load', () => setTimeout(maybe, 1800));
+  window.lcWelcomePreview = () => show(true);
+})();
+</script>
 <script>
 // ===================== Системная кнопка «Назад»: вкладки и окна =====================
 (function(){
