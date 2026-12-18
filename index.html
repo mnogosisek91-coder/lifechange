@@ -2436,7 +2436,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
     </footer>
 
     <script src="js/main0.js?v=f57e625e"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabase.js?v=a43eae34"></script>
 <script src="js/main1.js?v=bbc685b9"></script>
 
 <script src="js/main2.js?v=72ce4f30"></script>
@@ -3720,9 +3720,9 @@ window.lcTourMaybe = function(force) {
 @keyframes lwcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 #lcWelcome h2{margin-top:2px;background:linear-gradient(180deg,#fff7df 0%,#fde68a 55%,#f59e0b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(245,158,11,.25))}
 .lwc-row{position:relative;gap:12px!important;padding:10px 14px 10px 10px!important;border-radius:18px!important;border:1px solid transparent!important;background:linear-gradient(135deg,rgba(59,35,128,.92),rgba(30,20,72,.92)) padding-box,linear-gradient(135deg,#fde68a,#b45309 45%,#fbbf24 70%,#7c3aed) border-box!important;box-shadow:0 6px 18px rgba(8,4,30,.45),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
-.lwc-row::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);animation:lwcShine 5s ease-in-out infinite}
+.lwc-row::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);animation:lwcShine 5s ease-in-out infinite;will-change:transform}
 .lwc-row:nth-child(2)::after{animation-delay:1.2s}.lwc-row:nth-child(3)::after{animation-delay:2.4s}
-@keyframes lwcShine{0%,70%{left:-60%}100%{left:130%}}
+@keyframes lwcShine{0%,70%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(475%) skewX(-18deg)}}
 .lwc-ic{flex:0 0 58px;height:58px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(251,191,36,.25))}
 .lwc-ic img{width:58px;height:58px;object-fit:contain}
 .lwc-row b{display:block;color:#fff4d6;font-size:15.5px;font-weight:800;letter-spacing:.1px}.lwc-row small{display:block;color:#c4b5fd;font-size:13px;margin-top:3px;line-height:1.35}
@@ -3858,7 +3858,9 @@ try { CH_GROUPS.D.push('c33_title'); } catch(e) {}
   st.textContent = ':root{--gold-color:#fbbf24}'
     + 'body[data-ny]{background-color:#0a1128}'
     + '.ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:#0a1128;overflow:hidden}'
-    + '.ny-pic{position:absolute;inset:0;background:url(' + BG_WIDE + ') center bottom/cover no-repeat;will-change:transform}'
+    + '.ny-pic{position:absolute;inset:0;background:url(' + BG_WIDE + ') center bottom/cover no-repeat;will-change:transform;animation:nyBreath 48s ease-in-out infinite}'
+    + '@keyframes nyBreath{0%,100%{transform:translate(0,0) scale(1.016)}25%{transform:translate(6px,3px) scale(1.028)}50%{transform:translate(-2px,-4px) scale(1.031)}75%{transform:translate(-8px,1px) scale(1.004)}}'
+    + '@media (prefers-reduced-motion:reduce){.ny-pic{animation:none;transform:scale(1.016)}}'
     + '.ny-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,28,.5) 0%,rgba(6,10,28,.32) 45%,rgba(6,10,28,.46) 100%)}'
     + '@media (orientation:portrait){.ny-pic{background:url(' + BG_TALL + ') center var(--nyo,96px)/100% auto no-repeat,linear-gradient(180deg,#0a1128,#1e3557) top/100% var(--nyo,96px) no-repeat,#0a1128}.ny-bg::after{background:linear-gradient(180deg,rgba(10,17,40,.25) 0,rgba(10,17,40,.25) var(--nyo,96px),rgba(10,17,40,.05) calc(var(--nyo,96px) + 14vw),rgba(10,17,40,.05) calc(var(--nyo,96px) + 98vw),#0a1128 calc(var(--nyo,96px) + 118vw))}}'
     + '.ny-banner{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;color:#f0f9ff;font-size:.92rem;text-align:center;background:linear-gradient(90deg,#0b1d3a,#14532d 55%,#0b1d3a);border-bottom:1px solid rgba(251,191,36,.55);position:relative;z-index:5}'
@@ -3933,7 +3935,7 @@ try { CH_GROUPS.D.push('c33_title'); } catch(e) {}
 
   // ---------- снег ----------
   const cv = document.createElement('canvas'); cv.className = 'ny-snow'; document.body.appendChild(cv);
-  const cx = cv.getContext('2d'); let W = 0, H = 0; const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const cx = cv.getContext('2d'); let W = 0, H = 0; const DPR = 1; /* снежинки мягкие, чёткость ×2 не нужна, а рисовать в 4 раза дешевле */
   const fit = () => { W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); };
   fit(); addEventListener('resize', fit);
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -3947,8 +3949,7 @@ try { CH_GROUPS.D.push('c33_title'); } catch(e) {}
     if(now - last < 33) { requestAnimationFrame(frame); return; }
     const dt = Math.min(.1, (now - last) / 1000); last = now; const t = (now - T0) / 1000;
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0); /* после сворачивания Android сбрасывает холст: чистим целиком и заново ставим масштаб */
-    // фон «дышит» так же, как осенний: плавный зум и лёгкий дрейф
-    pic.style.transform = 'translate(' + (Math.sin(t * .12) * 8).toFixed(2) + 'px,' + (Math.sin(t * .2) * 4).toFixed(2) + 'px) scale(' + (1.016 + Math.sin(t * .18) * .015).toFixed(4) + ')';
+    // фон «дышит» CSS-анимацией (nyBreath): раньше transform писался из JS 30 раз в секунду и будил наблюдатели всей страницы
     const wind = Math.sin(t * .15) * 14;
     for(const f of flakes) {
       if(!still) { f.y += f.v * dt / H; f.x += (wind * (.4 + f.z) * dt) / W; if(f.y > 1.02) { f.y = -.02; f.x = rnd(0, 1); } if(f.x > 1.02) f.x = -.02; if(f.x < -.02) f.x = 1.02; }
