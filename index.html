@@ -3138,6 +3138,10 @@ renderBadges = function() {
   const all = [...BADGES, ...fin];
   document.getElementById('badgeCount').textContent = all.filter(b => metric(b.m) >= b.n).length + ' / ' + all.length;
 };
+// значки рисуем, только когда открыт профиль: раньше ~4000 элементов перерисовывались при загрузке каждого файла этапов, даже при закрытом профиле
+{ let bDirty = false; const _rbL = renderBadges, prof = () => document.getElementById('tab-profile');
+  renderBadges = function() { const t = prof(); if(t && !t.classList.contains('active')) { bDirty = true; return; } bDirty = false; return _rbL.apply(this, arguments); };
+  const t0 = prof(); if(t0) new MutationObserver(() => { if(bDirty && t0.classList.contains('active')) renderBadges(); }).observe(t0, { attributes: true, attributeFilter: ['class'] }); }
 { const _as = applyState;
   applyState = function(st) {
     _as(st);
@@ -5294,19 +5298,26 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
   const RE = new RegExp('(?:' + keys.map(k => Array.from(k).map(ch => ch === '\u200d' ? '\u200d' : ch + '\uFE0F?').join('')).join('|') + ')', 'gu');
   const norm = s => s.replace(/\uFE0F/g, '');
   const strip = s => s.replace(RE, '');
+  const RE1 = new RegExp(RE.source, 'u'), HAS = t => !!t && RE1.test(t); // быстрая проверка «есть ли эмодзи вообще»
   const SKIP = /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE|NOSCRIPT|SELECT|INPUT|CANVAS|SVG|TEXT|TSPAN)$/i;
   // словари переводов: ключи без эмодзи
-  let dsz = -1;
+  // дописываем только новые ключи: Object.keys сохраняет порядок добавления, поэтому помним, докуда уже прошли
+  // (раньше на каждое изменение страницы заново перебирались все ~7000 строк переводов — это и тормозило запуск)
+  const DONE = new WeakMap();
   function derive(){
-    const d = [UZ_EXACT, window.EN_EXACT].filter(Boolean); const sz = d.reduce((a, o) => a + Object.keys(o).length, 0); if(sz === dsz) return; dsz = sz;
-    d.forEach(o => { Object.keys(o).forEach(k => { RE.lastIndex = 0; if(!RE.test(k)) return; RE.lastIndex = 0;
-      const sk = strip(k).replace(/\s+/g, ' ').trim(); if(!sk || Object.prototype.hasOwnProperty.call(o, sk)) return;
-      const v = o[k]; if(typeof v === 'string') o[sk] = strip(v).replace(/\s+/g, ' ').trim(); }); });
-    dsz = d.reduce((a, o) => a + Object.keys(o).length, 0);
+    [UZ_EXACT, window.EN_EXACT].filter(Boolean).forEach(o => {
+      const ks = Object.keys(o); let i = DONE.get(o) || 0; if(i === ks.length) return; if(i > ks.length) i = 0;
+      for(; i < ks.length; i++) { const k = ks[i]; RE.lastIndex = 0; if(!RE.test(k)) continue; RE.lastIndex = 0;
+        const sk = strip(k).replace(/\s+/g, ' ').trim(); if(!sk || Object.prototype.hasOwnProperty.call(o, sk)) continue;
+        const v = o[k]; if(typeof v === 'string') o[sk] = strip(v).replace(/\s+/g, ' ').trim(); }
+      DONE.set(o, Object.keys(o).length);
+    });
   }
   function mk(id){ const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + id); s.appendChild(u); return s; }
+  let dFresh = false; // словари «без эмодзи» досчитываем только когда реально есть что заменить
   function proc(n){
     const t = n.nodeValue; RE.lastIndex = 0; if(!RE.test(t)) return; RE.lastIndex = 0;
+    if(!dFresh) { dFresh = true; try { derive(); } catch(e) {} }
     const pcs = []; let last = 0, m;
     while((m = RE.exec(t))) { if(m.index > last) pcs.push({ t: t.slice(last, m.index) }); const id = MAP[norm(m[0])]; if(id) pcs.push({ i: id }); else pcs.push({ t: m[0] }); last = m.index + m[0].length; }
     if(last < t.length) pcs.push({ t: t.slice(last) });
@@ -5323,16 +5334,16 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
     } else { pcs.forEach(p => par.insertBefore(p.i ? mk(p.i) : document.createTextNode(p.t), n)); par.removeChild(n); }
   }
   function run(root){
-    try { derive(); } catch(e) {}
-    const w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentNode; return (p && !SKIP.test(p.nodeName) && !(p.closest && p.closest('[data-noic],svg'))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    try { derive(); } catch(e) {} dFresh = true;
+    const w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => { if(!HAS(n.nodeValue)) return NodeFilter.FILTER_REJECT; const p = n.parentNode; return (p && !SKIP.test(p.nodeName) && !(p.closest && p.closest('[data-noic],svg'))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
     const ns = []; while(w.nextNode()) ns.push(w.currentNode);
     ns.forEach(n => { try { proc(n); } catch(e) {} });
   }
   let tm = null, busy = false;
   // новые узлы обрабатываем сразу, в том же кадре (раньше ждали 100 мс, и эмодзи успевали мигнуть старым стилем); полный проход остаётся страховкой
-  const walk = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentNode; return (p && !SKIP.test(p.nodeName) && !(p.closest && p.closest('[data-noic],svg'))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } }); const ns = []; while(w.nextNode()) ns.push(w.currentNode); ns.forEach(n => { try { proc(n); } catch(e) {} }); };
-  const mo = new MutationObserver(recs => { if(busy) return; busy = true;
-    try { try { derive(); } catch(e) {}
+  const walk = el => { if(!HAS(el.textContent)) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => { if(!HAS(n.nodeValue)) return NodeFilter.FILTER_REJECT; const p = n.parentNode; return (p && !SKIP.test(p.nodeName) && !(p.closest && p.closest('[data-noic],svg'))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } }); const ns = []; while(w.nextNode()) ns.push(w.currentNode); ns.forEach(n => { try { proc(n); } catch(e) {} }); };
+  const mo = new MutationObserver(recs => { if(busy) return; busy = true; dFresh = false;
+    try {
       recs.forEach(r => { if(r.type === 'characterData') { const n = r.target; if(n.isConnected && n.parentNode && !SKIP.test(n.parentNode.nodeName) && !(n.parentNode.closest && n.parentNode.closest('[data-noic],svg'))) try { proc(n); } catch(e) {} }
         else r.addedNodes.forEach(n => { if(!n.isConnected) return; if(n.nodeType === 3) { const p = n.parentNode; if(p && !SKIP.test(p.nodeName) && !(p.closest && p.closest('[data-noic],svg'))) try { proc(n); } catch(e) {} } else if(n.nodeType === 1 && !SKIP.test(n.nodeName)) walk(n); }); });
     } finally { mo.takeRecords(); busy = false; }
