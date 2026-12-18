@@ -53,7 +53,7 @@ async function rpc(name, args) {
 
 // ---------- состояние ----------
 function resetGameState() {
-  points = 0; streak = 0; histDays = new Set(); activeChallenges.clear(); reportedToday.clear(); watchedVideos.clear();
+  points = 0; streak = 0; histDays = new Set(); window.lcFreeze = new Set(); try { if(window.lcFreezeUI) lcFreezeUI(null); } catch(e) {} activeChallenges.clear(); reportedToday.clear(); watchedVideos.clear();
   userPlan = 'free'; planUntil = 0; dailyClaimed = false; canSpin = true; currentDailyDay = 1; dailyCount = 0; lastClaim = ''; checkins = {}; user = null;
 }
 const prevDay = s => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
@@ -65,7 +65,7 @@ function applyState(st) {
   activeChallenges.clear(); if(userPlan === 'free') (st.free_challenges && st.free_challenges.length ? st.free_challenges : (st.free_challenge ? [st.free_challenge] : [])).forEach(x => activeChallenges.add(x));
   reportedToday.clear(); (st.reported_today || []).forEach(x => reportedToday.add(x));
   watchedVideos.clear(); (st.videos || []).forEach(x => watchedVideos.add(x));
-  histDays = new Set(st.days || []); streak = computeStreak();
+  histDays = new Set(st.days || []); window.lcFreeze = new Set(st.freezes || []); streak = computeStreak(); try { setTimeout(() => { if(window.lcFreezeUI) lcFreezeUI(st); }, 0); } catch(e) {}
   lastClaim = st.last_claim || ''; dailyCount = st.daily_count || 0;
   dailyClaimed = lastClaim === st.today;
   currentDailyDay = dailyClaimed ? ((dailyCount - 1) % 7) + 1 : (lastClaim === prevDay(st.today) ? (dailyCount % 7) + 1 : 1);

@@ -30,7 +30,7 @@
             } catch(e) {}
         })();
         const dateStr = off => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-        function computeStreak() { let off = histDays.has(TODAY) ? 0 : -1, n = 0; while(histDays.has(dateStr(off))) { n++; off--; } return n; }
+        function computeStreak() { const has = d => histDays.has(d) || !!(window.lcFreeze && window.lcFreeze.has(d)); let off = has(TODAY) ? 0 : -1, n = 0; while(has(dateStr(off))) { n++; off--; } return n; }
         streak = computeStreak();
         if(lastClaim !== TODAY && lastClaim !== dateStr(-1)) dailyCount = 0;
         dailyClaimed = lastClaim === TODAY;
@@ -195,8 +195,8 @@
             for(let i = 0; i < first; i++) h += '<div class="cal-cell empty"></div>';
             for(let d = 1; d <= days; d++) {
                 const ds = calY + '-' + String(calM + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-                const rep = histDays.has(ds), on = rep || visitDays.has(ds);
-                h += '<div class="cal-cell' + (rep ? ' rep' : on ? ' on' : '') + (ds === TODAY ? ' today' : '') + (ds > TODAY ? ' future' : '') + '">' + d + '</div>';
+                const rep = histDays.has(ds), on = rep || visitDays.has(ds), frz = !rep && !!(window.lcFreeze && window.lcFreeze.has(ds));
+                h += '<div class="cal-cell' + (rep ? ' rep' : frz ? ' frz' : on ? ' on' : '') + (ds === TODAY ? ' today' : '') + (ds > TODAY ? ' future' : '') + '">' + d + '</div>';
             }
             grid.className = 'cal-grid'; grid.innerHTML = h;
         }

@@ -24,7 +24,7 @@ function toast(msg) {
 }
 function bestStreak() {
   let best = 0, run = 0, prev = null;
-  [...histDays].sort().forEach(d => { run = (prev && (new Date(d) - new Date(prev)) === 86400000) ? run + 1 : 1; best = Math.max(best, run); prev = d; });
+  [...new Set([...histDays, ...(window.lcFreeze || [])])].sort().forEach(d => { run = (prev && (new Date(d) - new Date(prev)) === 86400000) ? run + 1 : 1; best = Math.max(best, run); prev = d; });
   return best;
 }
 function metric(m) {

@@ -2435,11 +2435,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="legal-note">Персональные данные пользователей (в том числе цели, привычки и обращения к специалисту) хранятся только в системе LifeChange и не публикуются и не раскрываются публично.</div>
     </footer>
 
-    <script src="js/main0.js?v=5d05b53e"></script>
+    <script src="js/main0.js?v=f6a24ef4"></script>
 <script src="js/supabase.js?v=a43eae34"></script>
-<script src="js/main1.js?v=bbc685b9"></script>
+<script src="js/main1.js?v=4df50367"></script>
 
-<script src="js/main2.js?v=72ce4f30"></script>
+<script src="js/main2.js?v=1373ef38"></script>
 <script>
 // ===================== Звук колеса, канал, B2B =====================
 Object.assign(UZ_EXACT, {"🔊 Звук включён": "🔊 Ovoz yoqilgan", "🔇 Звук выключен": "🔇 Ovoz o'chirilgan", "🏢 LifeChange для бизнеса": "🏢 Biznes uchun LifeChange", "Корпоративный тариф для компаний, офисов и коллективов: привычки, дисциплина и энергия сотрудников. Чем больше команда, тем выгоднее.": "Kompaniyalar, ofislar va jamoalar uchun korporativ tarif: xodimlarning odatlari, intizomi va energiyasi. Jamoa qancha katta bo'lsa, shuncha foydali.", "Команда": "Jamoa", "10–49 сотрудников": "10–49 xodim", "Бизнес": "Biznes", "50–199 сотрудников": "50–199 xodim", "Корпорация": "Korporatsiya", "от 200 сотрудников": "200 va undan ortiq xodim", "So'm / сотрудник / мес": "So'm / xodim / oy", "PRO для каждого сотрудника: все челленджи, x2 искры и ИИ-наставник": "Har bir xodim uchun PRO: barcha chellenjlar, x2 uchqun va SI-mentor", "🎁 Эспандер LifeChange каждому сотруднику при договоре на 12 месяцев": "🎁 12 oylik shartnomada har bir xodimga LifeChange ekspanderi", "Лекция или воркшоп психолога для команды (по запросу)": "Jamoa uchun psixolog ma'ruzasi yoki vorkshopi (so'rov bo'yicha)", "Личный менеджер и приоритетная поддержка": "Shaxsiy menejer va ustuvor yordam", "Обезличенная сводка активности команды (по запросу)": "Jamoa faolligining shaxsiylashtirilmagan hisoboti (so'rov bo'yicha)", "Запросить предложение": "Taklif so'rash", "Минимум 10 сотрудников. Оплата безналичным переводом по договору. Условия и цены уточняются индивидуально.": "Kamida 10 xodim. To'lov shartnoma bo'yicha naqdsiz o'tkazma orqali. Shartlar va narxlar individual aniqlanadi.", "📣 Наш канал": "📣 Bizning kanal", "📣 Наш Telegram-канал": "📣 Bizning Telegram kanal", "Подпишитесь и получите <b>+500 искр</b> сразу! В канале постоянные интерактивные розыгрыши искр, конкурсы, разборы и новости платформы.": "Odatlar, tahlillar, platforma yangiliklari va aksiyalar: motivatsiyani yo'qotmaslik uchun obuna bo'ling.", "Подписаться на канал": "Kanalga obuna bo'lish", "Подписчик канала": "Kanal obunachisi", "Подпишитесь на наш Telegram-канал": "Telegram kanalimizga obuna bo'ling", "📣 Telegram-канал": "📣 Telegram kanal"});
@@ -6506,5 +6506,43 @@ async function dropChallenge(k) {
     });
   }, 100);
 } catch(e){} })();</script>
+<script id="lcFreeze">
+// ===================== Заморозка стрика (PRO): сервер ночью закрывает один пропуск в месяц; здесь — подсказка в карточке стрика и сообщение «заморозка спасла стрик» =====================
+(function(){
+  const T = {
+    ru: { on: 'Заморозка стрика: 1 есть на этот месяц', used: 'Заморозка потрачена, новая — 1-го числа', free: 'Заморозка стрика — в PRO', saved: n => '❄️ Заморозка спасла твой стрик! Вчера отчёта не было, но серия сохранена: ' + n + ' дн. Не пропускай сегодня 💪' },
+    uz: { on: "Seriyani muzlatish: bu oyga 1 ta bor", used: "Muzlatish ishlatilgan, yangisi — 1-sanada", free: "Seriyani muzlatish — PRO'da", saved: n => "❄️ Muzlatish seriyangizni saqlab qoldi! Kecha hisobot bo'lmadi, lekin seriya saqlandi: " + n + " kun. Bugun o'tkazib yubormang 💪" },
+    en: { on: 'Streak freeze: 1 left this month', used: 'Freeze used, next one on the 1st', free: 'Streak freeze is in PRO', saved: n => '❄️ A streak freeze saved your streak! No report yesterday, but your streak is kept: ' + n + ' days. Don’t skip today 💪' }
+  };
+  const lm = () => { try { return langMode(); } catch(e) { return 'ru'; } };
+  let last = null;
+  try { const st = document.createElement('style'); st.textContent = '#skFrz{display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:.78rem;line-height:1.3;color:#bae6fd}#skFrz.used{color:var(--text-secondary)}#skFrz.free{color:var(--text-secondary);cursor:pointer}#skFrz .fz{flex:none}.cal-cell.frz{background:rgba(56,189,248,.16)!important;box-shadow:inset 0 0 0 1px rgba(125,211,252,.7);position:relative}.cal-cell.frz::after{content:"❄";position:absolute;right:2px;top:0;font-size:.55rem;color:#bae6fd}.lc-frz-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:99999;width:min(92vw,420px);background:linear-gradient(135deg,rgba(12,46,82,.97),rgba(30,27,75,.97));border:1px solid rgba(125,211,252,.7);color:#f0f9ff;padding:12px 16px;border-radius:16px;font-size:.92rem;line-height:1.35;box-shadow:0 10px 28px rgba(0,0,0,.5);cursor:pointer}'; document.head.appendChild(st); } catch(e) {}
+  function line(st){
+    const card = document.getElementById('streakCard'); if(!card) return;
+    const tx = card.querySelector('.sk-tx'); if(!tx) return;
+    let el = document.getElementById('skFrz');
+    if(!st) { if(el) el.remove(); return; }
+    if(!el) { el = document.createElement('div'); el.id = 'skFrz'; el.setAttribute('data-notr', ''); el.setAttribute('data-noic', ''); tx.appendChild(el); el.addEventListener('click', () => { if(el.classList.contains('free')) { try { switchTab('plans'); } catch(e) {} } }); }
+    const t = T[lm()] || T.ru, pro = typeof userPlan !== 'undefined' && userPlan !== 'free';
+    const k = !pro ? 'free' : (st.freeze_used_month ? 'used' : 'on');
+    el.className = k === 'on' ? '' : k;
+    el.innerHTML = '<span class="fz">❄️</span><span></span>'; el.lastChild.textContent = t[k];
+  }
+  function notice(st){
+    const fz = (st && st.freezes) || []; if(!fz.length) return;
+    let seen = []; try { seen = JSON.parse(localStorage.getItem('lc_frz_seen') || '[]'); } catch(e) {}
+    const recent = fz.filter(d => { try { return d >= dateStr(-3); } catch(e) { return false; } });
+    const fresh = recent.filter(d => !seen.includes(d));
+    try { localStorage.setItem('lc_frz_seen', JSON.stringify(fz.slice(0, 30))); } catch(e) {}
+    if(!fresh.length) return;
+    const n = typeof streak !== 'undefined' ? streak : 0;
+    const d = document.createElement('div'); d.className = 'lc-frz-toast'; d.setAttribute('data-notr', ''); d.setAttribute('data-noic', ''); d.textContent = (T[lm()] || T.ru).saved(n);
+    d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => { try { d.remove(); } catch(e) {} }, 9000);
+  }
+  window.lcFreezeUI = function(st){ last = st; try { line(st); } catch(e) {} if(st) try { notice(st); } catch(e) {} };
+  { const _tg = window.toggleLanguage; if(typeof _tg === 'function') window.toggleLanguage = function(){ const r = _tg.apply(this, arguments); setTimeout(() => { try { line(last); } catch(e) {} }, 180); return r; }; }
+  { const _sl = window.setLang; if(typeof _sl === 'function') window.setLang = function(){ const r = _sl.apply(this, arguments); setTimeout(() => { try { line(last); } catch(e) {} }, 180); return r; }; }
+})();
+</script>
 </body>
 </html>
