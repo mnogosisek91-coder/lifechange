@@ -6602,6 +6602,8 @@ async function dropChallenge(k) {
 })();
 </script>
 <style id="lcProfCss">
+/* зелёная плашка «Отчёт за сегодня уже сдан» не нужна: после сдачи таймер просто скрывается */
+.deadline-timer.done{display:none!important}
 /* ===== Карточка «Мой профиль» в фирменном стиле (золото + индиго), без двойной рамки ===== */
 #tab-profile > .page-banner:first-child{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #tab-profile > .page-banner:first-child::before{display:none!important}
