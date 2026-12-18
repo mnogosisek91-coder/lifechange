@@ -53,7 +53,8 @@ self.addEventListener('fetch', e => {
 // Push с сервера (Edge Function push-send): показываем уведомление
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title || 'LifeChange', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'lc', data: { url: d.url || './' } }));
+  const setB = (self.navigator && self.navigator.setAppBadge) ? self.navigator.setAppBadge(1).catch(() => {}) : Promise.resolve(); // цифра на иконке: «есть что сделать»
+  e.waitUntil(Promise.all([setB, self.registration.showNotification(d.title || 'LifeChange', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'lc', data: { url: d.url || './' } })]));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

@@ -6580,5 +6580,25 @@ async function dropChallenge(k) {
   };
 })();
 </script>
+<script id="lcBadge">
+// ===================== Цифра на иконке приложения: «1», пока сегодня не сдан отчёт (для тех, у кого есть активный челлендж или стрик) =====================
+(function(){
+  const nav = navigator; if(!('setAppBadge' in nav)) return;
+  function need(){
+    try {
+      if(typeof sbUid === 'undefined' || !sbUid) return false;
+      const busy = (typeof activeChallenges !== 'undefined' && activeChallenges.size > 0) || (typeof streak !== 'undefined' && streak > 0);
+      return busy && typeof reportedToday !== 'undefined' && reportedToday.size === 0;
+    } catch(e) { return false; }
+  }
+  let last = null;
+  function upd(){ const n = need(); if(n === last) return; last = n; try { (n ? nav.setAppBadge(1) : nav.clearAppBadge()).catch(() => {}); } catch(e) {} }
+  // после загрузки данных, при возврате в приложение и после сдачи отчёта
+  { const _f = window.lcFreezeUI; window.lcFreezeUI = function(){ const r = _f ? _f.apply(this, arguments) : undefined; setTimeout(upd, 300); return r; }; }
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) { last = null; setTimeout(upd, 800); } });
+  try { const _r = rpc; rpc = async function(name){ const r = await _r.apply(this, arguments); if(name === 'submit_report' || name === 'get_state') setTimeout(upd, 300); return r; }; } catch(e) {}
+  setTimeout(upd, 4000);
+})();
+</script>
 </body>
 </html>
