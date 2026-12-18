@@ -45,6 +45,40 @@ export const HINT =
   'Вся платформа открывается кнопкой ниже 👇\n' +
   'Butun platforma pastdagi tugma orqali ochiladi 👇'
 
+// Запросы к базе от имени сервера (ключ service role берётся из окружения функции, в код не вставлять)
+function db(path: string, body: unknown) {
+  const url = Deno.env.get('SUPABASE_URL')!
+  const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+  return fetch(url + '/rest/v1/' + path, {
+    method: 'POST',
+    headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }).then((r) => r.json()).catch(() => null)
+}
+
+const NOT_LINKED =
+  'Этот Telegram пока не привязан к аккаунту LifeChange. Открой платформу кнопкой ниже и войди через Telegram 👇\n\n' +
+  "Bu Telegram hali LifeChange akkauntiga ulanmagan. Pastdagi tugma orqali platformani oching va Telegram orqali kiring 👇"
+
+async function statusText(tgId: number) {
+  const s = await db('rpc/tg_status', { p_tg: tgId })
+  if (!s) return null
+  const n = s.streak | 0, today = s.today | 0
+  const fr = s.pro ? (s.freeze_left ? '❄️ Заморозка: 1 есть на этот месяц' : '❄️ Заморозка в этом месяце уже потрачена') : '❄️ Заморозка стрика — в PRO'
+  const fu = s.pro ? (s.freeze_left ? '❄️ Muzlatish: bu oyga 1 ta bor' : '❄️ Bu oydagi muzlatish ishlatilgan') : "❄️ Seriyani muzlatish — PRO'da"
+  return (
+    `📊 <b>${s.name ? String(s.name).replace(/[<>&]/g, '') : 'Твой прогресс'}</b>\n\n` +
+    `🔥 Стрик: <b>${n} дн.</b>\n` +
+    (today > 0 ? `✅ Сегодня отчётов: ${today}\n` : '⏳ Сегодня отчёта ещё нет\n') +
+    `⚡ Искры: ${s.points | 0}\n${fr}\n` +
+    `🔔 Напоминания: ${s.off ? 'выключены (/remind)' : 'включены (/stop)'}\n\n— — —\n\n` +
+    `🔥 Seriya: <b>${n} kun</b>\n` +
+    (today > 0 ? `✅ Bugungi hisobotlar: ${today}\n` : "⏳ Bugun hali hisobot yo'q\n") +
+    `⚡ Uchqunlar: ${s.points | 0}\n${fu}\n` +
+    `🔔 Eslatmalar: ${s.off ? "o'chirilgan (/remind)" : 'yoqilgan (/stop)'}`
+  )
+}
+
 async function tg(token: string, method: string, body: unknown) {
   const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
     method: 'POST',
@@ -69,8 +103,16 @@ export async function handle(req: Request, token: string, selfUrl: string): Prom
     const b = await tg(token, 'setChatMenuButton', {
       menu_button: { type: 'web_app', text: 'LifeChange', web_app: { url: SITE } },
     })
-    const ok = a.ok && b.ok
-    return new Response(ok ? 'OK: бот настроен ✅' : 'Ошибка: ' + JSON.stringify({ webhook: a, menu: b }), {
+    const c = await tg(token, 'setMyCommands', {
+      commands: [
+        { command: 'start', description: 'Открыть LifeChange · Ochish' },
+        { command: 'status', description: 'Мой стрик и отчёты · Mening seriyam' },
+        { command: 'stop', description: 'Выключить напоминания · Eslatmalarni o‘chirish' },
+        { command: 'remind', description: 'Включить напоминания · Eslatmalarni yoqish' },
+      ],
+    })
+    const ok = a.ok && b.ok && c.ok
+    return new Response(ok ? 'OK: бот настроен ✅' : 'Ошибка: ' + JSON.stringify({ webhook: a, menu: b, commands: c }), {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     })
   }
@@ -91,6 +133,16 @@ export async function handle(req: Request, token: string, selfUrl: string): Prom
     })
     // если картинка не загрузилась, отправляем просто текст
     if (!r.ok) await tg(token, 'sendMessage', { chat_id, text: WELCOME, parse_mode: 'HTML', reply_markup: keyboard() })
+  } else if (/^\/status\b/.test(text)) {
+    const t = await statusText(msg.from?.id ?? chat_id)
+    await tg(token, 'sendMessage', { chat_id, text: t || NOT_LINKED, parse_mode: 'HTML', reply_markup: keyboard() })
+  } else if (/^\/(stop|remind)\b/.test(text)) {
+    const off = text.startsWith('/stop')
+    const ok = await db('rpc/tg_remind_set', { p_tg: msg.from?.id ?? chat_id, p_off: off })
+    const t = ok !== true ? NOT_LINKED : off
+      ? '🔕 Вечерние напоминания выключены. Включить снова: /remind\n\n🔕 Kechki eslatmalar o‘chirildi. Qayta yoqish: /remind'
+      : '🔔 Напоминания включены: вечером напомню, если стрик под угрозой. Выключить: /stop\n\n🔔 Eslatmalar yoqildi: seriya xavf ostida bo‘lsa, kechqurun eslataman. O‘chirish: /stop'
+    await tg(token, 'sendMessage', { chat_id, text: t, reply_markup: keyboard() })
   } else {
     await tg(token, 'sendMessage', { chat_id, text: HINT, reply_markup: keyboard() })
   }
