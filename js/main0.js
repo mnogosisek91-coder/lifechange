@@ -277,6 +277,7 @@
 var lcWeek = null, lcRank = null, lcCtx = null;
 function paintWeek() { const e = document.getElementById('leaderboardUserPoints'); if(e) e.textContent = (lcWeek == null ? '—' : Number(lcWeek).toLocaleString('ru-RU')) + ' ⚡'; const r = document.getElementById('lbMyRank'); if(r) { r.hidden = !(lcRank > 0); r.textContent = lcRank > 0 ? '№ ' + lcRank : ''; } try { paintLb(); } catch(e) {} }
 async function loadWeek() {
+  if(!(()=>{try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sb-')&&k.endsWith('-auth-token'))return true;}}catch(e){}return false;})()) { lcCtx = null; paintWeek(); return; } // гость: «моя неделя» ему недоступна, не дёргаем сервер
   try { lcCtx = await rpc('my_week_context'); lcWeek = Number(lcCtx && lcCtx.points) || 0; lcRank = lcCtx && lcCtx.pos > 0 ? Number(lcCtx.pos) : null; }
   catch(e) { lcCtx = null; try { lcWeek = Number(await rpc('my_week_points')) || 0; } catch(e2) {} try { const r = await rpc('my_week_rank'); lcRank = (r == null) ? null : Number(r); } catch(e3) {} }
   paintWeek();

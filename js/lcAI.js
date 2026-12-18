@@ -47,7 +47,7 @@
 
   let wanted = new Set(); try { JSON.parse(localStorage.getItem('lc_ai_want') || '[]').forEach(x => wanted.add(x)); } catch(e) {}
   const saveWanted = () => { try { localStorage.setItem('lc_ai_want', JSON.stringify([...wanted])); } catch(e) {} };
-  async function loadWanted(){ try { const a = await rpc('my_interest'); (a || []).forEach(x => wanted.add(x)); saveWanted(); renderGroup(); } catch(e) {} }
+  async function loadWanted(){ if(!(()=>{try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sb-')&&k.endsWith('-auth-token'))return true;}}catch(e){}return false;})()) return; /* гость: свой список интересов только после входа */ try { const a = await rpc('my_interest'); (a || []).forEach(x => wanted.add(x)); saveWanted(); renderGroup(); } catch(e) {} }
   window.lcAIWant = async function(id){
     const t = TR();
     if(typeof accountEmail !== 'undefined' && !accountEmail) { toast(t.login); return; }
