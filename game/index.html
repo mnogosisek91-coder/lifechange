@@ -1742,7 +1742,7 @@ var DST=[{k:'s',n:'Сила',ic:'swords',d:'Больше урона от огн�
 var VX=10;function vx(n){return Math.round((n||0)*VX)}
 var DSMAX=100,DSK={s:.5,h:.6,a:5/90};function dsEl(k,l){return Math.min(l,10)+Math.max(0,l-10)*(DSK[k]||.5)}
 function dsCost(l){return l<10?Math.round(80*Math.pow(1.7,l)):l<50?Math.round(80*Math.pow(1.7,9)*Math.pow(1.1,l-9)):Math.round(80*Math.pow(1.7,9)*Math.pow(1.1,41)*Math.pow(1.03,l-50))}
-function dsPower(){return dLevel().l*5+100+dsL('s')*60+dsL('h')*50+dsL('a')*40}
+var LVPW=30;function dsPower(){return dLevel().l*LVPW+100+dsL('s')*60+dsL('h')*50+dsL('a')*40}
 
 var ARTIMG={"fang": "assets/45258d0320.webp", "scale": "assets/92cab1976a.webp", "heart": "assets/1abc3da80f.webp", "clover": "assets/6a7e39b5d1.webp", "sand": "assets/52d469a9b6.webp", "stone": "assets/a343e3fca9.webp", "amulet": "assets/77f4c309af.webp", "clock": "assets/a446774ec4.webp", "spear": "assets/ec4cc378d4.webp", "seal": "assets/b4da3eeb4d.webp", "feather": "assets/530e3d78f6.webp", "eye": "assets/598b4f93ac.webp", "crown": "assets/9e6ab82063.webp"},PSIMG={"fire": "assets/b421ae4a55.webp", "crit": "assets/68450137e8.webp", "critdmg": "assets/f8362d7f22.webp", "rage": "assets/d8c684bc18.webp", "echo": "assets/5b58495397.webp", "regen": "assets/124b68e1e5.webp", "thorns": "assets/c30c6b1160.webp", "revive": "assets/fd0ee52b5e.webp", "aura": "assets/662fc63716.webp", "vamp": "assets/a4b978eb94.webp", "hunter": "assets/6ffb27640f.webp", "wis": "assets/1bc98ae089.webp"};
 function psIc(x){return PSIMG[x.k]?'<img class="ic" alt="" src="'+PSIMG[x.k]+'">':IC(x.ic)}
@@ -2077,7 +2077,7 @@ function pProf(n){var c=P.clan;
   function sv(){return Math.min(DSMAX,Math.round(10*f*(.6+r()*.4)))}
   var s=sv(),h=sv(),a=sv(),col=PCOL[Math.floor(r()*PCOL.length)],eq=[],i=0;
   while(eq.length<Math.min(3,ARTS.length)&&i++<30){var q=ARTS[Math.floor(r()*ARTS.length)];if(eq.indexOf(q)<0)eq.push(q)}
-  return {n:n,lv:L,key:pStage(L)+'_'+col,s:s,h:h,a:a,pw:L*5+100+s*60+h*50+a*40,clan:m?c.n:(r()<.6?TR_C[Math.floor(r()*TR_C.length)]:null),lg:leagueOf(L*5+100+s*60+h*50+a*40).n,lk:leagueOf(L*5+100+s*60+h*50+a*40).k,best:Math.floor(r()*L*3),eq:eq}}
+  return {n:n,lv:L,key:pStage(L)+'_'+col,s:s,h:h,a:a,pw:L*LVPW+100+s*60+h*50+a*40,clan:m?c.n:(r()<.6?TR_C[Math.floor(r()*TR_C.length)]:null),lg:leagueOf(L*LVPW+100+s*60+h*50+a*40).n,lk:leagueOf(L*LVPW+100+s*60+h*50+a*40).k,best:Math.floor(r()*L*3),eq:eq}}
 function mkLay(id,cls){var d=document.createElement('div');d.id=id;d.className='lay '+(cls||'');document.getElementById('fieldbox').appendChild(d);return d}
 function closeLays(){['pf','cht','onl','tav','frl','brd','adv','lgs','dml','dmt','bag'].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.remove('on')});clearInterval(chTm)}
 function bioErr(e){var m=(e&&e.message)||'';return {no_links:'Ссылки и @ники писать нельзя',banned:'Тебе закрыт доступ к тексту',too_fast:'Подожди несколько секунд',not_auth:'Войди в LifeChange',no_player:'Зайди в игру заново и повтори'}[m]||'Не удалось сохранить, попробуй позже'}
