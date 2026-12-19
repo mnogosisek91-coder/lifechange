@@ -5,19 +5,19 @@
 // Если на сервере ещё нет функций ленты (SQL не установлен), блок ленты просто не показывается.
 (function(){
   const T = {
-    ru: { title: '🔥 Живая лента', sub: 'Успехи участников за последние 30 дней. Поддержи тех, кто не сдаётся.', empty: 'Пока здесь тихо. Включи показ своих успехов и стань первым в ленте!',
+    ru: { title: '🔥 Живая лента', sub: 'Успехи участников за 30 дней', empty: 'Пока здесь тихо. Включи показ своих успехов и стань первым в ленте!',
           start: n => n + ' начал(а) челлендж', finish: n => n + ' прошёл(ла) челлендж', streak: (n, v) => n + ' — ' + v + ' ' + dw(v, 'ru') + ' подряд без пропуска',
           sh: { start: 'начал(а)', finish: 'прошёл(ла) 🏆', streak: v => v + ' ' + dw(v) + ' 🔥', row: 'подряд без пропуска' }, optT: 'Показывать мои успехи в ленте', optH: 'В ленте будет только имя и событие: начал или прошёл челлендж, серия дней. Фото отчётов не показываются никогда.',
           name: 'Имя для ленты', save: 'Сохранить', saved: 'Сохранено', nameShort: 'Имя слишком короткое (минимум 2 символа).', nameBad: 'Такое имя нельзя: без мата и без «админ», «модератор», «LifeChange».', onAs: n => '✅ Твои успехи видны в ленте под именем «' + n + '»', off: '🙈 Твои успехи в ленте скрыты', edit: 'Изменить', login: 'Войдите, чтобы поддерживать участников.',
           ago: s => s < 3600 ? Math.max(1, Math.round(s / 60)) + ' мин назад' : s < 86400 ? Math.round(s / 3600) + ' ч назад' : Math.round(s / 86400) + ' дн назад', del: 'Удалить',
           share: '📤 Поделиться прогрессом', cardStart: 'Я прохожу челлендж', cardFin: 'Я прошёл челлендж!', cardDay: (a, b) => 'День ' + a + ' из ' + b, cardJoin: 'Присоединяйся:', shareTxt: 'Мой прогресс в LifeChange' },
-    uz: { title: '🔥 Jonli lenta', sub: "So'nggi 30 kundagi ishtirokchilar yutuqlari. Taslim bo'lmaganlarni qo'llab-quvvatlang.", empty: "Hozircha bu yer jim. Yutuqlaringizni ko'rsatishni yoqing va lentada birinchi bo'ling!",
+    uz: { title: '🔥 Jonli lenta', sub: "Ishtirokchilar yutuqlari, 30 kun", empty: "Hozircha bu yer jim. Yutuqlaringizni ko'rsatishni yoqing va lentada birinchi bo'ling!",
           start: n => n + ' chellenjni boshladi', finish: n => n + ' chellenjni tugatdi', streak: (n, v) => n + ' — ' + v + " kun ketma-ket o'tkazib yubormasdan",
           sh: { start: 'boshladi', finish: 'tugatdi 🏆', streak: v => v + ' kun 🔥', row: "ketma-ket, o'tkazmasdan" }, optT: "Yutuqlarimni lentada ko'rsatish", optH: "Lentada faqat ism va voqea bo'ladi: chellenjni boshladi yoki tugatdi, kunlar seriyasi. Hisobot suratlari hech qachon ko'rsatilmaydi.",
           name: 'Lenta uchun ism', save: 'Saqlash', saved: 'Saqlandi', nameShort: 'Ism juda qisqa (kamida 2 belgi).', nameBad: "Bunday ism mumkin emas: so'kinishsiz va «admin», «moderator», «LifeChange»siz.", onAs: n => "✅ Yutuqlaringiz lentada «" + n + "» nomi bilan ko'rinadi", off: '🙈 Yutuqlaringiz lentada yashirin', edit: "O'zgartirish", login: "Ishtirokchilarni qo'llab-quvvatlash uchun kiring.",
           ago: s => s < 3600 ? Math.max(1, Math.round(s / 60)) + ' daq oldin' : s < 86400 ? Math.round(s / 3600) + ' soat oldin' : Math.round(s / 86400) + ' kun oldin', del: "O'chirish",
           share: '📤 Natijani ulashish', cardStart: "Chellenjdan o'tyapman", cardFin: 'Chellenjni tugatdim!', cardDay: (a, b) => a + '-kun, ' + b + ' tadan', cardJoin: "Qo'shiling:", shareTxt: "LifeChange'dagi natijam" },
-    en: { title: '🔥 Live feed', sub: "Members' wins from the last 30 days. Cheer on those who don't give up.", empty: 'Quiet here for now. Turn on sharing your wins and be first in the feed!',
+    en: { title: '🔥 Live feed', sub: "Members' wins, last 30 days", empty: 'Quiet here for now. Turn on sharing your wins and be first in the feed!',
           start: n => n + ' started a challenge', finish: n => n + ' completed a challenge', streak: (n, v) => n + ' — ' + v + ' days in a row',
           sh: { start: 'started', finish: 'completed 🏆', streak: v => v + ' days 🔥', row: 'in a row, no misses' }, optT: 'Show my wins in the feed', optH: 'The feed shows only your name and the event: started or finished a challenge, a streak. Report photos are never shown.',
           name: 'Name for the feed', save: 'Save', saved: 'Saved', nameShort: 'Name is too short (at least 2 characters).', nameBad: 'That name is not allowed: no swearing and no «admin», «moderator», «LifeChange».', onAs: n => '✅ Your wins show in the feed as «' + n + '»', off: '🙈 Your wins are hidden from the feed', edit: 'Change', login: 'Sign in to cheer on members.',
@@ -118,7 +118,7 @@
       if(logged() && !settings) { try { settings = await call('feed_settings_get'); } catch(e) { settings = { show: false, name: '' }; } }
       const box = host(); if(!box) return; const t = TR();
       const list = (rows || []).filter(e => !e.ch_key || !BLOCK.test(e.ch_key));
-      box.innerHTML = '<h2 style="margin-bottom:.4rem;text-align:center">' + esc(t.title) + '</h2><p style="text-align:center;color:var(--text-secondary);margin-bottom:1rem">' + esc(t.sub) + '</p>' +
+      box.innerHTML = '<h2 style="margin-bottom:.2rem;text-align:center;font-size:1.2rem">' + esc(t.title) + '</h2><p style="text-align:center;color:var(--text-secondary);margin-bottom:.7rem;font-size:.78rem">' + esc(t.sub) + '</p>' +
         optHtml() + (list.length ? list.map(itemHtml).join('') : '<p class="note" style="text-align:center;margin:1rem 0">' + esc(t.empty) + '</p>');
     } catch(e) {
       feedOk = false; const b = document.getElementById('lcFeedBox'); if(b) b.remove();   // функций ленты на сервере ещё нет
