@@ -1,0 +1,40 @@
+# Собирает неподписанный .aab для Google Play и кладёт его в ветку android-build.
+# Подпись ключом загрузки делается отдельно (ключ в репозиторий не попадает).
+name: Android build
+on:
+  push:
+    branches: [android]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Generate TWA project
+        run: |
+          npm i --no-save @bubblewrap/core@1.28.1
+          node gen.js
+      - name: Build bundle
+        working-directory: app
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon --stacktrace
+      - name: Publish result to android-build branch
+        run: |
+          mkdir -p /tmp/out
+          cp app/app/build/outputs/bundle/release/app-release.aab /tmp/out/app-release-unsigned.aab
+          (cd app && zip -qr /tmp/out/twa-project.zip . -x 'app/build/*' -x 'build/*' -x '.gradle/*')
+          echo "${GITHUB_SHA}" > /tmp/out/SOURCE_SHA
+          cd /tmp/out
+          git init -q -b android-build
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -qm "Android build ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" android-build
