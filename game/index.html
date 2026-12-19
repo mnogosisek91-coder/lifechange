@@ -1446,7 +1446,7 @@ function update(dt){
   else if(st.bossSpawned&&st.bossGone)end(true);
 }
 function fK(n){n=Math.floor(+n||0);if(n<1000)return ''+n;var d=n<1e6?1e3:n<1e9?1e6:1e9,u=n<1e6?'K':n<1e9?'M':'B',k=n/d;return (k<10?Math.floor(k*10)/10:Math.floor(k))+u}
-function clBadge(){var b=document.getElementById('nbc');if(!b)return;var n=0;try{if(P.clan&&clMgr())n=(P.clan.apps||[]).length}catch(e){}b.style.display=n?'':'none';b.textContent=n||''}
+function clBadge(){var b=document.getElementById('nbc');if(!b)return;var n=0;try{if(P.clan&&clMgr())n=(P.clan.apps||[]).length}catch(e){}if(P.clan&&CHU)n+=CHU.un||0;b.style.display=n?'':'none';b.textContent=n||''}
 function hud(){qBadge();trNav();clBadge();
   if(mode!=='battle'&&mode!=='result'){document.getElementById('hlogo').style.display='';document.getElementById('rd').textContent='Хранитель привычек';document.getElementById('lv').textContent='💎 '+fK(P.gems);document.getElementById('cur').textContent='🪙 '+fK(P.gold);return}
   document.getElementById('hlogo').style.display='none';
@@ -1648,7 +1648,7 @@ function clCityBox(c){var nm={treasury:'Казна',tower:'Алтарь'};
 function showClan(tab){if(CLS()&&Date.now()-clSyncAt>15000&&clSyncAt&&!clBg){clBg=1;var j0=JSON.stringify(P.clan);clSync(function(){clBg=0;if(mode==='clan'&&ov.classList.contains('on')&&JSON.stringify(P.clan)!==j0){var ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)))showClan(clTab)}})}
   if(CLS()&&!clSyncAt){setMode('clan');hud();screen('<div class="hdr"><h2>Клан</h2></div>'+resRow(1)+'<p class="qinfo" style="text-align:center;margin:20px 0">Загрузка…</p>',true);return clSync(function(){clSyncAt=Date.now();showClan(tab)})}setMode('clan');hud();if(!P.clan){return showClanNone()}if(!CLS())clTick();clFix();clTab=tab||clTab||'m';if(clTab==='b'||(clTab==='a'&&!clMgr()))clTab='m';var c=P.clan,me=clMe(),mg=clMgr();
   var h='<div class="hdr"><h2>'+IC(c.e)+' '+c.n+'</h2></div>'+resRow(1)+(clTab==='b'?'':clCityBox(c)+raidCardH())+clLvBox(c,'👥 Участников '+c.mem.length+' / '+CL_MAX+' · '+(c.open?'открытый':'набор по заявкам'))+clAboutBox(c,mg)+
-    '<div class="kt"><button data-t="m" class="'+(clTab==='m'?'on':'')+'">Участники'+(mg&&c.apps.length?'<em class="kbd">'+c.apps.length+'</em>':'')+'</button><button id="kChat">💬 Чат</button></div>'+(clMsg?'<p style="color:#ffd166;text-align:center;margin:4px 0">'+clMsg+'</p>':'');
+    '<div class="kt"><button data-t="m" class="'+(clTab==='m'?'on':'')+'">Участники'+(mg&&c.apps.length?'<em class="kbd">'+c.apps.length+'</em>':'')+'</button><button id="kChat">💬 Чат'+(CHU&&CHU.un?'<em class="kbd">'+CHU.un+'</em>':'')+'</button></div>'+(clMsg?'<p style="color:#ffd166;text-align:center;margin:4px 0">'+clMsg+'</p>':'');
   if(clTab==='b'){h+=clVaultBox()+(mg?'':'<p class="qinfo" style="text-align:center">Вкладывать может каждый, строят лидер и старейшины.</p>')+'<div class="cards">'+CL_B.map(function(id){var b=BBY[id],l=c.b[id]||0;return '<div class="cc" style="flex-wrap:wrap"><div class="ci"><img class="ic" alt="" src="'+bImg(id)+'" style="height:44px;width:auto"></div><div class="ct"><b>'+b.n+' · ур. '+l+' / 10</b><span>'+(l?BDESC[id](l):BDESC[id](1))+'</span></div><div style="width:100%">'+clBuildBtn(id)+'</div></div>'}).join('')+'</div>'}
   if(clTab==='m'){var mem=c.mem.slice().sort(function(a,b){return CL_RO[a.r]-CL_RO[b.r]||b.don-a.don});h+='<div class="cards"><div class="cc" style="flex-direction:column;align-items:stretch;gap:0;padding:4px 12px">'+mem.map(function(m,ix){var k=c.mem.indexOf(m),act=m.me?'<button data-lv="1" style="background:transparent;border:1px solid #6b3a44;color:#ff9a9a;font-size:12px;padding:6px 10px">Выйти</button>':'';
       if(clCanRank(me,m)){var ro=CL_RO[m.r],minUp=me.r==='leader'?1:2;act=(ro>minUp?'<button data-pu="'+k+'">↑</button>':'')+(ro<4?'<button data-pd="'+k+'" style="margin-left:4px">↓</button>':'')+'<button data-k="'+k+'" style="margin-left:6px;opacity:.7">✕</button>'}
@@ -2104,7 +2104,15 @@ function dmUn(){if(dmReal())return DMV.un||0;var u=dmLoc().u,c=0;Object.keys(u).
 function dmTop(L){var f=document.getElementById('fieldbox');if(f&&L.parentNode===f&&f.lastChild!==L)f.appendChild(L)}
 function dmErr(e){var m=(e&&e.message)||'';return {too_fast:'Слишком быстро, подожди секунду',too_many:'Слишком много сообщений, подожди минуту',too_many_new:'Сегодня уже много новых диалогов',banned:'Тебе закрыт доступ к чату',no_player:'Игрок не найден или давно не заходил',self:'Нельзя писать самому себе',you_blocked:'Ты заблокировал этого игрока',blocked_by:'Игрок не принимает сообщения',bad_text:'Пустое сообщение'}[m]||'Не отправилось'}
 function dmUnLoad(cb){if(!dmReal())return cb&&cb(0);plCl.rpc('dm_unread').then(function(q){var n=(q&&!q.error&&typeof q.data==='number')?q.data:DMV.un,ch=n!==DMV.un;DMV.un=n;tvBadge();cb&&cb(ch)}).catch(function(){cb&&cb(0)})}
-function dmUnStart(){if(!dmReal()||DMV.tm)return;dmUnLoad();DMV.tm=setInterval(function(){if(!document.hidden)dmUnLoad()},60000)}
+/* Непрочитанные в клановом чате: помним id последнего увиденного сообщения, раз в 30 с спрашиваем новые */
+var CHU={un:0,last:0,tm:0};try{CHU.last=+localStorage.getItem('ldd_chc')||0}catch(e){}
+function chcSet(id){if(id>CHU.last){CHU.last=id;try{localStorage.setItem('ldd_chc',''+id)}catch(e){}}CHU.un=0;clBadge();chcBtn()}
+function chcOpen(){var L=document.getElementById('cht');return !!(L&&L.classList.contains('on')&&chTab==='c')}
+function chcBtn(){var k=document.getElementById('kChat');if(k)k.innerHTML='💬 Чат'+(CHU.un?'<em class="kbd">'+CHU.un+'</em>':'')}
+function chcLoad(){if(!(RELEASE&&PLATST&&plCl&&P.clan))return;var L=CHU.last;plCl.rpc('chat_get',{p_ch:'c',p_after:L}).then(function(q){var d=q&&q.data;if(!d||q.error||d.clan===false)return;var a=d.msgs||[],mx=a.reduce(function(x,m){return Math.max(x,+m.id||0)},0);
+  if(!L||chcOpen()){if(mx)chcSet(mx);return}CHU.un=a.filter(function(m){return m.id>L&&!m.mine&&!(m.body&&m.body.charCodeAt(0)===1)}).length;clBadge();chcBtn()}).catch(function(){})}
+function chcStart(){if(CHU.tm)return;chcLoad();CHU.tm=setInterval(function(){if(!document.hidden)chcLoad()},30000)}
+function dmUnStart(){if(!dmReal()||DMV.tm)return;dmUnLoad();DMV.tm=setInterval(function(){if(!document.hidden)dmUnLoad()},30000)}
 function dmBlLoad(cb){if(!dmReal())return cb&&cb();plCl.rpc('dm_blocks').then(function(q){if(q&&!q.error&&q.data)DMV.bl=q.data;cb&&cb()}).catch(function(){cb&&cb()})}
 function dmBlSet(n,on,cb){if(dmReal()){plCl.rpc('dm_block',{p_name:n,p_on:on}).then(function(q){if(q&&!q.error){DMV.bl=DMV.bl||[];var i=DMV.bl.indexOf(n);if(on&&i<0)DMV.bl.push(n);if(!on&&i>=0)DMV.bl.splice(i,1)}cb&&cb(q||{})}).catch(function(){cb&&cb({error:{}})})}
   else{var l=dmLoc().bl,i=l.indexOf(n);if(on&&i<0)l.push(n);if(!on&&i>=0)l.splice(i,1);save();cb&&cb({})}}
@@ -2503,7 +2511,7 @@ function cloudInit(){if(!plCl||CLOUD.ok)return;
     if(d&&d.data&&typeof d.score==='number'&&d.score>ls){var rk='ldd_cloud_rl',dn=0;try{dn=sessionStorage.getItem(rk)}catch(e){}if(!dn){try{sessionStorage.setItem(rk,'1');localStorage.setItem(KEY,JSON.stringify(d.data));location.reload();return}catch(e){}}}
     CLOUD.ok=1;cloudPush();
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cloudPush()})}).catch(function(){})}
-function plOk(st){cloudInit();PLATST={v:Math.max(3,st.stage||3),color:st.color||'violet',name:st.name||''};setTimeout(function(){try{dmUnStart();dmBlLoad()}catch(e){}},1500);document.getElementById('egg').classList.remove('on');if(window.dsync)window.dsync();updateDPill();kpSync(1);modInit();socPlat();clSync();gfCheck()}
+function plOk(st){cloudInit();PLATST={v:Math.max(3,st.stage||3),color:st.color||'violet',name:st.name||''};setTimeout(function(){try{dmUnStart();dmBlLoad();chcStart()}catch(e){}},1500);document.getElementById('egg').classList.remove('on');if(window.dsync)window.dsync();updateDPill();kpSync(1);modInit();socPlat();clSync();gfCheck()}
 /* Общий кошелёк с платформой: самоцветы = баланс платформы, тепло из игры уходит дракону (до 2 в день) */
 var kpBusy=0,kpT=0;
 window.kpSoon=function(){if(!PLATST||kpT)return;kpT=setTimeout(function(){kpT=0;kpSync()},900)};
@@ -2623,7 +2631,7 @@ function chSysTxt(e){var L=CHSYS[window.lcLang]||CHSYS.ru,tr=window.lcTr||functi
   return t.replace(/\{(\w+)\}/g,function(_,x){return v[x]==null?'':v[x]})}
 function chSysH(m){var e=null;try{e=JSON.parse(m.body.slice(1))}catch(x){}var t=e?chSysTxt(e):'';if(!t)return '';
   return '<div class="sys">'+sEsc(t)+'<small>'+chTime(m.t)+'</small>'+(KPROLE?'<button class="chr" data-d="'+m.id+'" title="Удалить">✕</button>':'')+'</div>'}
-function chDraw(tab,d){var b=document.getElementById('chb');if(!b)return;var a=chMsgs[tab]||[];
+function chDraw(tab,d){var b=document.getElementById('chb');if(!b)return;var a=chMsgs[tab]||[];if(tab==='c'&&a.length)chcSet(a.reduce(function(x,m){return Math.max(x,+m.id||0)},0));
   if(tab==='c'&&d.clan===false){b.innerHTML='<p class="qinfo" style="text-align:center;margin-top:30px">Клановый чат откроется, когда ты вступишь в клан.</p>';return}
   var atEnd=b.scrollTop+b.clientHeight>=b.scrollHeight-40,old=b.scrollTop;
   b.innerHTML=a.length?'<div class="chm">'+a.map(function(m){if(m.body&&m.body.charCodeAt(0)===1)return chSysH(m);return '<div class="'+(m.mine?'me':'')+'"><b>'+(m.mine?sEsc(m.name):pnL(m.name,1))+'</b><small>'+chTime(m.t)+'</small>'+(m.mine?'':'<button class="chr" data-rp="'+m.id+'" title="Ответить">↩</button><button class="chr" data-r="'+m.id+'" title="Пожаловаться">⚠</button>')+(KPROLE?'<button class="chr" data-d="'+m.id+'" title="Удалить">✕</button>':'')+'<br>'+chQuote(m.r)+sEsc(m.body)+'</div>'}).join('')+'</div>':'<p class="qinfo" style="text-align:center;margin-top:30px">Пока тихо. Напиши первым!</p>';
