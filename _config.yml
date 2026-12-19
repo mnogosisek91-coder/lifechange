@@ -1,0 +1,2 @@
+# GitHub Pages: отдавать папку .well-known (assetlinks.json для Android-приложения)
+include: [".well-known"]

@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script id="lcAppMode">/* Android-приложение (TWA из Google Play): старт с ?app=android или referrer android-app://uz.lifechange.app. Внутри приложения покупки не показываем (правила оплаты Google Play), купленный на сайте PRO работает. */
+(function(){try{var q=/[?&]app=android(&|$)/.test(location.search),r=(document.referrer||'').indexOf('android-app://uz.lifechange.app')===0;if(q||r)sessionStorage.setItem('lc_app','android');if(sessionStorage.getItem('lc_app')==='android'){document.documentElement.classList.add('lc-android');window.LC_ANDROID=true;if(q){var u=location.search.replace(/([?&])app=android(&|$)/,'$1').replace(/[?&]$/,'');history.replaceState(null,'',location.pathname+u+location.hash)}}}catch(e){}})()</script>
+<style>html.lc-android [onclick*="openPayModal"],html.lc-android #tab-plans>*:not(#lcAppPlans),html.lc-android .price-val{display:none!important}#lcAppPlans{display:none}html.lc-android #lcAppPlans{display:block}</style>
 <script>(function(){try{var t=sessionStorage.getItem('lc_tab');if(!t&&!/[?&](tour|game|join)=/.test(location.search)&&(!location.hash||/^#tgWebApp/.test(location.hash))){try{var o=JSON.parse(localStorage.getItem('lc_last')||'null');if(o&&o.t&&Date.now()-o.ts<18e5){t=o.t;sessionStorage.setItem('lc_tab',t);}}catch(e){}}if(t&&t!=='home'&&!/[?&]tour=/.test(location.search)){var d=document.documentElement;d.classList.add('lc-boot');window.__lcBootOff=function(){d.classList.remove('lc-boot')};setTimeout(window.__lcBootOff,3500)}}catch(e){}})()</script>
 <style>html.lc-boot body{opacity:0}body{transition:opacity .15s}</style>
     <meta charset="UTF-8">
@@ -1420,7 +1423,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         </div>
 
         <!-- ================= ВКЛАДКА 3: ТАРИФЫ ПОДПИСКИ ================= -->
-        <div id="tab-plans" class="tab-content">
+        <div id="tab-plans" class="tab-content"><div id="lcAppPlans" class="page-banner" data-notr style="text-align:center;padding:28px 18px"><div style="font-size:2rem">📱</div><h3 id="lcAppPlansT" style="margin:8px 0">Тарифы</h3><p id="lcAppPlansP" style="opacity:.85;margin:0">Покупки в приложении пока недоступны. Если тариф у тебя уже подключён, он работает здесь так же.</p></div>
             <div class="page-banner">
 
                 <div class="trial-banner" id="introBanner">
@@ -6629,5 +6632,22 @@ async function dropChallenge(k) {
 #accountCard #lcAvBox .lc-avbig img.lc-av{display:block;border:2px solid #1b1442}
 #accountCard #lcAvBox .lc-avbtns button{border-radius:10px!important;border-color:rgba(246,220,154,.5)!important;color:#f6dc9a!important}
 </style>
+<script id="lcAppPay">
+// Android-приложение: окно оплаты не открываем ни из одной кнопки (в т.ч. из скриптов, которые обернут openPayModal позже)
+(function(){ if(!window.LC_ANDROID) return;
+  const T = { ru: ['Тарифы', 'Покупки в приложении пока недоступны. Если тариф у тебя уже подключён, он работает здесь так же.'],
+    uz: ['Tariflar', "Ilovada xaridlar hozircha mavjud emas. Agar tarifingiz allaqachon ulangan bo'lsa, u bu yerda ham ishlaydi."],
+    en: ['Plans', 'In-app purchases are not available yet. If you already have a plan, it works here too.'] };
+  const L = () => { try { return T[langMode()] || T.ru; } catch(e) { return T.ru; } };
+  function txt(){ const t = L(), h = document.getElementById('lcAppPlansT'), p = document.getElementById('lcAppPlansP'); if(h) h.textContent = t[0]; if(p) p.textContent = t[1]; }
+  function note(){ txt(); try { if(typeof closeModal === 'function') closeModal('payModal'); } catch(e) {}
+    let d = document.getElementById('lcAppNote'); if(d) d.remove(); d = document.createElement('div'); d.id = 'lcAppNote'; d.setAttribute('data-notr', '');
+    d.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:99999;max-width:340px;width:calc(100% - 32px);background:#1b1442;border:1px solid #e9b949;color:#fff;border-radius:14px;padding:12px 14px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.5);text-align:center';
+    d.textContent = L()[1]; d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => { try { d.remove(); } catch(e) {} }, 6000); }
+  try { Object.defineProperty(window, 'openPayModal', { configurable: true, get(){ return note; }, set(){} }); } catch(e) { window.openPayModal = note; }
+  txt(); { const _sl = window.setLang; if(typeof _sl === 'function') window.setLang = function(){ const r = _sl.apply(this, arguments); setTimeout(txt, 200); return r; }; }
+  { const _tg = window.toggleLanguage; if(typeof _tg === 'function') window.toggleLanguage = function(){ const r = _tg.apply(this, arguments); setTimeout(txt, 200); return r; }; }
+})();
+</script>
 </body>
 </html>

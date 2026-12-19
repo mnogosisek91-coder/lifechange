@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "uz.lifechange.app",
+      "sha256_cert_fingerprints": [
+        "65:43:9E:45:16:AE:12:8E:42:68:FA:7E:96:40:6F:8F:B8:20:E8:AB:03:D6:C4:D3:5F:AD:2C:15:4C:14:E8:CE"
+      ]
+    }
+  }
+]
