@@ -4,7 +4,7 @@
 <script id="lcAppMode">/* Android-приложение (TWA из Google Play): старт с ?app=android или referrer android-app://uz.lifechange.app. Внутри приложения покупки не показываем (правила оплаты Google Play), купленный на сайте PRO работает. */
 (function(){try{var q=/[?&]app=android(&|$)/.test(location.search),r=(document.referrer||'').indexOf('android-app://uz.lifechange.app')===0;if(q||r)sessionStorage.setItem('lc_app','android');if(sessionStorage.getItem('lc_app')==='android'){document.documentElement.classList.add('lc-android');window.LC_ANDROID=true;if(q){var u=location.search.replace(/([?&])app=android(&|$)/,'$1').replace(/[?&]$/,'');history.replaceState(null,'',location.pathname+u+location.hash)}}}catch(e){}})()</script>
 <style>html.lc-android [onclick*="openPayModal"],html.lc-android #tab-plans>*:not(#lcAppPlans),html.lc-android .price-val{display:none!important}#lcAppPlans{display:none}html.lc-android #lcAppPlans{display:block}</style>
-<script>(function(){try{var t=sessionStorage.getItem('lc_tab');if(!t&&!/[?&](tour|game|join)=/.test(location.search)&&(!location.hash||/^#tgWebApp/.test(location.hash))){try{var o=JSON.parse(localStorage.getItem('lc_last')||'null');if(o&&o.t&&Date.now()-o.ts<18e5){t=o.t;sessionStorage.setItem('lc_tab',t);}}catch(e){}}if(t&&t!=='home'&&!/[?&]tour=/.test(location.search)){var d=document.documentElement;d.classList.add('lc-boot');window.__lcBootOff=function(){d.classList.remove('lc-boot')};setTimeout(window.__lcBootOff,3500)}}catch(e){}})()</script>
+<script>(function(){try{if(/[?&](ch|tab|auth)=/.test(location.search)){window.__lcDeep=true;return;}var t=sessionStorage.getItem('lc_tab');if(!t&&!/[?&](tour|game|join)=/.test(location.search)&&(!location.hash||/^#tgWebApp/.test(location.hash))){try{var o=JSON.parse(localStorage.getItem('lc_last')||'null');if(o&&o.t&&Date.now()-o.ts<18e5){t=o.t;sessionStorage.setItem('lc_tab',t);}}catch(e){}}if(t&&t!=='home'&&!/[?&]tour=/.test(location.search)){var d=document.documentElement;d.classList.add('lc-boot');window.__lcBootOff=function(){d.classList.remove('lc-boot')};setTimeout(window.__lcBootOff,3500)}}catch(e){}})()</script>
 <style>html.lc-boot body{opacity:0}body{transition:opacity .15s}</style>
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22abg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231b2150%22/%3E%3Cstop offset=%221%22 stop-color=%22%230b1020%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214.08%22 fill=%22url%28%23abg%29%22/%3E%3Cg transform=%22translate%284.48%2C4.48%29 scale%280.45866666666666667%29%22%3E%3Cdefs%3E%0A%3ClinearGradient id=%22aring%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%236366f1%22/%3E%3Cstop offset=%221%22 stop-color=%22%23818cf8%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient id=%22agold%22 x1=%220%22 y1=%221%22 x2=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23d9a63c%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff1c1%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient id=%22abar%22 x1=%220%22 y1=%221%22 x2=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%236366f1%22/%3E%3Cstop offset=%221%22 stop-color=%22%23a5b4fc%22/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Cpath d=%22M93.64 28.63 A46 46 0 1 1 67.20 14.57%22 fill=%22none%22 stroke=%22url%28%23aring%29%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%0A%3Crect x=%2237%22 y=%2262%22 width=%2213%22 height=%2224%22 rx=%226.5%22 fill=%22url%28%23abar%29%22 opacity=%220.75%22/%3E%0A%3Crect x=%2256%22 y=%2242%22 width=%2213%22 height=%2244%22 rx=%226.5%22 fill=%22url%28%23abar%29%22/%3E%0A%3Crect x=%2275%22 y=%2212%22 width=%2213%22 height=%2274%22 rx=%226.5%22 fill=%22url%28%23agold%29%22/%3E%0A%3Ccircle cx=%2281.5%22 cy=%2210%22 r=%220%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E">
@@ -817,7 +817,7 @@
 #tab-pet button.pt-gm{padding:5px 12px;border-radius:20px}
 #tab-pet button.pt-gm:hover:not(:disabled){background:linear-gradient(135deg,#4a2488,#341a6c);border-color:#d8b4fe}
 #petModals .pt-prev{overflow:hidden}
-.nvi-pet{--u:url(assets/pet/ic-egg.ed86cdf0.webp)}
+.nvi-pet{--u:url(assets/pet/ic-egg.ed86cdf0.webp)}.nvi-horo{--u:url(goroskop/i/section.webp?v=1)}
 .pet-home-img{width:96px;height:96px;object-fit:contain;flex:none}
 #tab-pet .pt-bub{top:3%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:94%;font-size:.78rem;padding:5px 10px}
 #petModals .pt-sw{gap:7px}#petModals .pt-sw button{width:34px;height:34px}
@@ -1102,6 +1102,13 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
                     </div>
                 </section>
             </div>
+        <section style="margin-top:2rem;" id="horoHome"><div class="exp-hero" style="border-color:#e9b949; cursor:pointer;" onclick="lcHoroOpen()">
+            <img src="goroskop/i/section.webp?v=1" alt="" width="96" height="96" loading="lazy" style="filter:drop-shadow(0 0 14px rgba(245,200,76,.45))">
+            <div style="flex:1;min-width:0;">
+                <h3 style="margin:0 0 4px;">Гороскоп</h3>
+                <p style="color: var(--text-secondary); font-size:0.9rem; line-height:1.5;" id="horoHomeTxt" data-notr>Твой знак, натальная карта и энергия дня.</p>
+                <button class="btn btn-gold" style="width:auto; margin-top:8px;" onclick="event.stopPropagation();lcHoroOpen()">Открыть</button>
+            </div></div></section>
         <section style="margin-top:2rem;"><div class="exp-hero" style="border-color: #8b5cf6; cursor:pointer;" onclick="switchTab('pet')">
             <img class="pet-home-img" id="petHomeImg" alt="" width="96" height="96" src="assets/pet/pet-egg.34aa1b68.webp">
             <div style="flex:1;min-width:0;">
@@ -2184,6 +2191,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
             <button class="btn btn-outline nvi-letter" onclick="closeModal('moreModal'); switchTab('letter')">Письмо себе</button>
             <button class="btn btn-outline nvi-tree" onclick="closeModal('moreModal'); switchTab('tree')">Моё дерево</button>
             <button class="btn btn-outline nvi-pet" onclick="closeModal('moreModal'); switchTab('pet')">Мой дракон</button>
+            <button class="btn btn-outline nvi-horo" onclick="closeModal('moreModal'); lcHoroOpen()">Гороскоп</button>
             <button class="btn btn-outline nvi-games" onclick="closeModal('moreModal'); openModal('gamesModal')">Игры LifeChange</button>
             <button class="btn btn-gold nvi-inst" onclick="installApp()">Установить приложение</button>
         </div>
@@ -4454,7 +4462,7 @@ body.rehab-norandom .rnd{display:none!important}
 (function(){
   let saved = null; try { saved = sessionStorage.getItem('lc_tab'); } catch(e) {}
   function off(){ try { window.__lcBootOff && window.__lcBootOff(); } catch(e) {} }
-  if(!saved || saved === 'home' || /[?&]tour=/.test(location.search)) { off(); return; }
+  if(!saved || saved === 'home' || /[?&]tour=/.test(location.search) || window.__lcDeep) { off(); return; }
   const PUBLIC = ['challenges','community','feed','leaderboard','rewards','shop','wheel','partners','psychology','plans','letter','expander','about'];
   const PRIVATE = ['profile','admin','psycab','curator','tree','pet'];
   if(PUBLIC.indexOf(saved) < 0 && PRIVATE.indexOf(saved) < 0) { off(); return; }
@@ -6511,6 +6519,61 @@ async function dropChallenge(k) {
   window.installApp = installApp = function(){ try { closeModal('moreModal'); } catch(e) {} render(); openModal('installModal'); };
 })();
 </script>
+<script id="lcHoro">/* ===== Гороскоп: вход в раздел (меню «Разделы» и карточка на главной) ===== */
+try { Object.assign(UZ_EXACT, { "Гороскоп": "Munajjimnoma", "Открыть": "Ochish" }); } catch(e) {}
+window.lcHoroOpen = function(){ var l = 'ru'; try { l = (typeof currentLang !== 'undefined' && currentLang) || localStorage.getItem('lc_lang') || 'ru'; } catch(e) {} location.href = '/goroskop/?lang=' + (l === 'uz' ? 'uz' : 'ru'); };
+(function(){
+  var N = [["Овен","Qo'y"],["Телец","Buzoq"],["Близнецы","Egizaklar"],["Рак","Qisqichbaqa"],["Лев","Arslon"],["Дева","Parizod"],["Весы","Tarozi"],["Скорпион","Chayon"],["Стрелец","O'qotar"],["Козерог","Tog' echkisi"],["Водолей","Qovg'a"],["Рыбы","Baliqlar"]];
+  function line(){
+    var el = document.getElementById('horoHomeTxt'); if (!el) return;
+    var uz = false; try { uz = currentLang === 'uz'; } catch(e) {}
+    var p = null; try { p = JSON.parse(localStorage.getItem('lc_horo_v1') || 'null'); } catch(e) {}
+    if (p && p._sun >= 0 && p._sun < 12) el.innerHTML = (uz ? 'Burjing: <b style="color:#ffe08a">' : 'Твой знак: <b style="color:#ffe08a">') + N[p._sun][uz ? 1 : 0] + '</b>' + (uz ? ' · kun energiyasi tayyor' : ' · энергия дня готова');
+    else el.textContent = uz ? 'Burjing, natal karta va kun energiyasi.' : 'Твой знак, натальная карта и энергия дня.';
+  }
+  line(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) line(); });
+  { var _tg = window.toggleLanguage; if (typeof _tg === 'function') window.toggleLanguage = function(){ var r = _tg.apply(this, arguments); setTimeout(line, 180); return r; }; }
+  { var _sl = window.setLang; if (typeof _sl === 'function') window.setLang = function(){ var r = _sl.apply(this, arguments); setTimeout(line, 180); return r; }; }
+})();
+</script>
+<script>/* гороскоп: /?auth=goroskop → вход → обратно в гороскоп; /?ch=КЛЮЧ → открыть челлендж; /?tab=… → вкладка */
+(function(){ try {
+  var q = new URLSearchParams(location.search), lang = q.get('lang') === 'uz' ? 'uz' : 'ru';
+  var auth = q.get('auth'), ch = q.get('ch'), tab = q.get('tab');
+  if (auth !== 'goroskop' && !ch && !tab) return;
+  var clean = function(){ try { history.replaceState(null, '', location.pathname); } catch(e){} };
+  var n = 0, t = setInterval(function(){
+    n++; if (typeof sb === 'undefined' || !sb || !sb.auth || typeof openModal !== 'function' || typeof switchTab !== 'function') { if (n > 150) clearInterval(t); return; }
+    clearInterval(t);
+    if (auth === 'goroskop') {
+      var go = function(){ location.replace('/goroskop/?lang=' + lang); };
+      sb.auth.onAuthStateChange(function(ev, s){ if (s && s.user) go(); });
+      sb.auth.getSession().then(function(r){
+        if (r && r.data && r.data.session) return go();
+        try { var e = document.getElementById('authNotice'); e.textContent = lang === 'uz' ? "Yulduz turkumlaringizni yoqish uchun kiring yoki profil yarating." : 'Чтобы зажигать звёзды созвездий своими отчётами, войдите или создайте профиль.'; e.style.display = 'block'; } catch(_){}
+        openModal('authModal');
+      });
+      return;
+    }
+    if (tab && /^[a-z]+$/.test(tab)) { try { switchTab(tab); } catch(e){} clean(); }
+    if (ch && /^[a-z]+\d+_title$/.test(ch)) {
+      // ждём, пока группы челленджей дорисуются (они перерисовываются), раскрываем нужную группу, подсвечиваем карточку
+      var find = function(){ var x = document.querySelector('#tab-challenges [onclick*="openChallengeModal(\'' + ch + '\'"]'); return x ? (x.closest('.card') || x) : null; };
+      var t0 = Date.now(), lastEl = null, stableSince = 0, scrolled = 0, triedAll = false, switched = false;
+      var touched = false; ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function(ev){ window.addEventListener(ev, function(){ touched = true; }, { once: true, passive: true }); });
+      var w = setInterval(function(){
+        var c = find(); if (!c) { if (Date.now() - t0 > 12000) { clearInterval(w); clean(); } return; }
+        if (!switched) { try { switchTab('challenges'); } catch(e){} switched = true; }
+        var d = c.closest('details'); if (d && !d.open) d.open = true;
+        if (c.offsetParent === null) { if (!triedAll) { var all = document.querySelector('#tab-challenges [data-f="all"]'); if (all && !all.classList.contains('on')) all.click(); triedAll = true; } return; }
+        if (c !== lastEl) { lastEl = c; stableSince = Date.now(); c.classList.add('lc-hl'); setTimeout(function(){ c.classList.remove('lc-hl'); }, 4500); c.scrollIntoView({ block: 'center', behavior: 'smooth' }); scrolled++; return; }
+        if (!touched) { var r = c.getBoundingClientRect(); if (r.top < 60 || r.top > window.innerHeight - 160) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        if (Date.now() - stableSince > 4000 || Date.now() - t0 > 14000) { clearInterval(w); clean(); }
+      }, 250);
+    }
+  }, 100);
+} catch(e){} })();</script>
+<style>.lc-hl{animation:lcHl 1.1s ease-in-out 3;border-color:#f5c84c!important}@keyframes lcHl{50%{box-shadow:0 0 0 3px #f5c84c,0 0 26px rgba(245,200,76,.6)}}</style>
 <script>/* вход для тренажёра автотеста: /?auth=avtotest → окно входа → обратно в тренажёр */
 (function(){ try {
   var q = new URLSearchParams(location.search); if (q.get('auth') !== 'avtotest') return;
@@ -6587,7 +6650,7 @@ async function dropChallenge(k) {
   // вызывается из «Обновление страницы: остаёмся на той же вкладке» после возврата на вкладку
   window.lcRestorePlace = function(t){
     let o = null; try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
-    if(!o || o.t !== t || Date.now() - o.ts > TTL) return;
+    if(!o || o.t !== t || Date.now() - o.ts > TTL || window.__lcDeep) return;
     let touched = false; const stop = () => { touched = true; };
     ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, stop, { once: true, passive: true }));
     const apply = () => {
