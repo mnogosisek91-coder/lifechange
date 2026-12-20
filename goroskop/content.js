@@ -342,7 +342,7 @@ HC.THEME = HC.THEME.concat([["Сегодня хороший день, чтобы
  ["Сегодня ты особенно убедителен — хороший момент защитить свою идею.", "Bugun sen ayniqsa ishonarlisan — g'oyangni himoya qilish uchun yaxshi payt."],
  ["Сегодня день лёгкости в теле — разомнись и почувствуй разницу.", "Bugun tanadagi yengillik kuni — badanni qizdir va farqni his qil."],
  ["Сегодня хорошо даётся экономия — откажись от одной ненужной покупки.", "Bugun tejash yaxshi chiqadi — bitta keraksiz xariddan voz kech."],
- ["Сегодня твоя смелость на высоте — скажи «да» новому опыту.", "Bugun jasoratang yuqori — yangi tajribaga «ha» de."],
+ ["Сегодня твоя смелость на высоте — скажи «да» новому опыту.", "Bugun jasorating yuqori — yangi tajribaga «ha» de."],
  ["Сегодня день, когда стоит гордиться собой — вспомни, сколько уже прошёл.", "Bugun o'zing bilan faxrlanish kerak bo'lgan kun — qancha yo'l bosganingni esla."],
  ["Сегодня хорошо даются переговоры и встречи — подготовься чуть заранее.", "Bugun muzokara va uchrashuvlar yaxshi chiqadi — biroz oldindan tayyorlan."],
  ["Сегодня ты легко прощаешь — отпусти старую обиду.", "Bugun oson kechirasan — eski xafagarchilikni qo'yib yubor."],
