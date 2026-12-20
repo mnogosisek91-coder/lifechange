@@ -10,3 +10,4 @@
   После правки в `goroskop/*.js` или `cities.json` запусти `python3 tools/bump_goroskop.py` (обновит `?v=`).
   Вход в раздел: пункт «Гороскоп» в меню «Разделы» и карточка `#horoHome` на главной (скрипт `#lcHoro` в index.html).
   Ссылки с главной: `/?ch=КЛЮЧ_title` открывает челлендж, `/?tab=…` вкладку, `/?auth=goroskop` — вход и возврат в гороскоп.
+  SEO-страницы знаков (`goroskop/<знак>/`, `uz/goroskop/<знак>/`) и их записи в sitemap.xml генерирует `node tools/goroskop/gen_seo.js` — запускай после правок текстов в `goroskop/content.js` (и после bump_goroskop.py).
