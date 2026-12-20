@@ -3843,6 +3843,7 @@ window.lcTourMaybe = function(force) {
       try { history.pushState({lc:1, tab:cur, modal:1}, ''); } catch(e) {}
     } else if(!v && modalPushed) {
       modalPushed = false;
+      if(window.__lcLeaving) return; // уходим на другую страницу (например, гороскоп): history.back() отменил бы переход
       if(history.state && history.state.modal) { ignorePop = true; history.back(); }
     }
   }).observe(document.body, {subtree:true, attributes:true, attributeFilter:['style','class']});
@@ -6521,7 +6522,8 @@ async function dropChallenge(k) {
 </script>
 <script id="lcHoro">/* ===== Гороскоп: вход в раздел (меню «Разделы» и карточка на главной) ===== */
 try { Object.assign(UZ_EXACT, { "Гороскоп": "Munajjimnoma", "Открыть": "Ochish" }); } catch(e) {}
-window.lcHoroOpen = function(){ var l = 'ru'; try { l = (typeof currentLang !== 'undefined' && currentLang) || localStorage.getItem('lc_lang') || 'ru'; } catch(e) {} location.href = '/goroskop/?lang=' + (l === 'uz' ? 'uz' : 'ru'); };
+window.addEventListener('pageshow', function(){ window.__lcLeaving = false; });
+window.lcHoroOpen = function(){ window.__lcLeaving = true; var l = 'ru'; try { l = (typeof currentLang !== 'undefined' && currentLang) || localStorage.getItem('lc_lang') || 'ru'; } catch(e) {} location.href = '/goroskop/?lang=' + (l === 'uz' ? 'uz' : 'ru'); };
 (function(){
   var N = [["Овен","Qo'y"],["Телец","Buzoq"],["Близнецы","Egizaklar"],["Рак","Qisqichbaqa"],["Лев","Arslon"],["Дева","Parizod"],["Весы","Tarozi"],["Скорпион","Chayon"],["Стрелец","O'qotar"],["Козерог","Tog' echkisi"],["Водолей","Qovg'a"],["Рыбы","Baliqlar"]];
   function line(){
