@@ -2430,6 +2430,22 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         </div>
     </div>
 
+    <script>/* вход по Enter: имя → email → пароль → «Войти / Создать профиль» (как нажатие кнопки) */
+    (function(){ try {
+      var ids = ['regName', 'authEmail', 'authPass'];
+      function vis(el){ return !!(el && el.offsetParent !== null && !el.disabled); }
+      ids.forEach(function(id, i){
+        var el = document.getElementById(id); if (!el) return;
+        el.setAttribute('enterkeyhint', id === 'authPass' ? 'go' : 'next');
+        el.addEventListener('keydown', function(e){
+          if (e.key !== 'Enter' || e.isComposing) return;
+          e.preventDefault();
+          for (var j = i + 1; j < ids.length; j++) { var nx = document.getElementById(ids[j]); if (vis(nx) && !nx.value) { nx.focus(); return; } }
+          var b = document.getElementById('authSubmit'); if (b && !b.disabled) b.click();
+        });
+      });
+    } catch(e) {} })();
+    </script>
     <footer>
         <div class="footer-links"><a onclick="showLegal('offer')">Оферта</a><a onclick="showLegal('privacy')">Конфиденциальность</a><a onclick="showLegal('points')">Правила искр</a><a onclick="showLegal('warning')">Важная информация</a></div>
         <div>&copy; 2026 LifeChange App. <span data-i18n="footer">Все права защищены. Развивайся каждый день!</span></div>
