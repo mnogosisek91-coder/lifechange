@@ -24,7 +24,7 @@
   var CONST = [
     { s: [[12, 52], [38, 38], [62, 34], [86, 46]], e: [[0, 1], [1, 2], [2, 3]] },
     { s: [[8, 18], [30, 40], [44, 52], [56, 46], [70, 36], [92, 14], [50, 70], [36, 84]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7]] },
-    { s: [[22, 12], [30, 34], [34, 58], [28, 86], [66, 14], [64, 36], [68, 60], [76, 88], [30, 34]], e: [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7], [1, 5]] },
+    { s: [[22, 12], [30, 34], [34, 58], [28, 86], [66, 14], [64, 36], [68, 60], [76, 88], [12, 46]], e: [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7], [1, 5], [1, 8]] },
     { s: [[50, 40], [44, 62], [20, 84], [70, 82], [52, 14]], e: [[4, 0], [0, 1], [1, 2], [1, 3]] },
     { s: [[78, 20], [64, 14], [52, 22], [54, 38], [66, 46], [42, 58], [20, 66], [12, 84], [36, 80]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [5, 6], [6, 7], [5, 8]] },
     { s: [[12, 20], [28, 32], [42, 42], [56, 52], [72, 58], [88, 70], [46, 70], [60, 86], [30, 56]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [3, 6], [6, 7], [2, 8]] },
@@ -35,6 +35,9 @@
     { s: [[10, 34], [26, 44], [42, 34], [58, 44], [74, 34], [90, 44], [26, 70], [50, 76], [74, 70]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [6, 7], [7, 8]] },
     { s: [[14, 22], [26, 36], [36, 52], [48, 66], [60, 56], [74, 44], [88, 36], [80, 20], [92, 16]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8]] }
   ];
+
+  // главная звезда каждого созвездия (номер в s): крупнее остальных и загорается последней
+  var CMAIN = [1, 1, 4, 2, 4, 7, 0, 3, 5, 4, 2, 3];
 
   var CITIES = [
     ['Ташкент', 'Toshkent', 41.311, 69.279, 'Asia/Tashkent'], ['Самарканд', 'Samarqand', 39.654, 66.975, 'Asia/Samarkand'], ['Бухара', 'Buxoro', 39.775, 64.428, 'Asia/Samarkand'],
@@ -445,14 +448,16 @@
   }
 
   function constSvg(s, lit) {
-    var c = CONST[s], g = '<svg viewBox="0 0 100 100" class="cst" role="img" aria-label="constellation">';
+    var c = CONST[s], main = CMAIN[s], ord = [], on = {}, g = '<svg viewBox="0 0 100 100" class="cst" role="img" aria-label="constellation">';
+    c.s.forEach(function (p, i) { if (i !== main) ord.push(i); }); ord.push(main);
+    ord.forEach(function (i, k) { on[i] = k < lit; });
     c.e.forEach(function (e) {
-      var a = c.s[e[0]], b = c.s[e[1]], on = e[0] < lit && e[1] < lit;
-      g += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + (on ? '#f5c84c' : 'rgba(167,139,250,.28)') + '" stroke-width="' + (on ? 0.9 : 0.5) + '"/>';
+      var a = c.s[e[0]], b = c.s[e[1]], o = on[e[0]] && on[e[1]];
+      g += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + (o ? '#f5c84c' : 'rgba(167,139,250,.28)') + '" stroke-width="' + (o ? 0.8 : 0.5) + '"/>';
     });
-    c.s.forEach(function (p, i) {
-      var on = i < lit;
-      g += (on ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="rgba(245,200,76,.18)"/>' : '') + '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? 2.4 : 1.6) + '" fill="' + (on ? '#ffe08a' : 'rgba(200,190,255,.4)') + '"' + (on ? ' class="tw"' : '') + '/>';
+    ord.forEach(function (i, k) {
+      var p = c.s[i], o = on[i], m = i === main, z = m ? (o ? 25 : 17) : (o ? 16 : 10);
+      g += '<image href="i/st-' + (m ? (o ? 'main' : 'main-off') : (o ? 'on' : 'off')) + '.webp?v=1" data-k="' + k + '" x="' + (p[0] - z / 2) + '" y="' + (p[1] - z / 2) + '" width="' + z + '" height="' + z + '"' + (o ? ' class="tw"' : '') + '/>';
     });
     return g + '</svg>';
   }
@@ -505,7 +510,7 @@
       var P = starPath(s, k), add = Math.min(stars, P.N - P.lit, n - k), lit = P.lit + add;
       k += add;
       box.innerHTML = constSvg(P.cur, lit);
-      var c = box.querySelectorAll('circle.tw'); if (c.length) c[c.length - 1].setAttribute('class', 'tw pop');
+      var c = box.querySelector('[data-k="' + (lit - 1) + '"]'); if (c) c.setAttribute('class', 'tw pop');
       var b = document.getElementById('constLitN'); if (b) b.textContent = lit + ' / ' + P.N; b = document.getElementById('constLeftN'); if (b) b.textContent = P.N - lit;
       if (lit < P.N) { setTimeout(step, dt); return; }
       box.classList.add('full');
@@ -611,6 +616,7 @@
 
   /* ---------- карточка для сторис ---------- */
   var medalImg = null, storyImgs = {};
+  var STAR_IMG = {}; ['on', 'main'].forEach(function (k) { STAR_IMG[k] = new Image(); STAR_IMG[k].src = 'i/st-' + k + '.webp?v=1'; });
   function makeStory() {
     var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
     var x = cv.getContext('2d'), s = ch.sun, S = C.SIGN[s];
@@ -621,7 +627,10 @@
     // созвездие
     var c = CONST[s]; x.save(); x.translate(240, 210); x.scale(6, 6);
     x.strokeStyle = 'rgba(245,200,76,.55)'; x.lineWidth = 0.35; c.e.forEach(function (e) { x.beginPath(); x.moveTo(c.s[e[0]][0], c.s[e[0]][1]); x.lineTo(c.s[e[1]][0], c.s[e[1]][1]); x.stroke(); });
-    c.s.forEach(function (p) { x.fillStyle = 'rgba(245,200,76,.25)'; x.beginPath(); x.arc(p[0], p[1], 2.2, 0, 7); x.fill(); x.fillStyle = '#ffe08a'; x.beginPath(); x.arc(p[0], p[1], 1, 0, 7); x.fill(); });
+    c.s.forEach(function (p, i) {
+      var m = i === CMAIN[s], im = STAR_IMG[m ? 'main' : 'on'], z = m ? 22 : 14;
+      if (im.complete && im.naturalWidth) { x.drawImage(im, p[0] - z / 2, p[1] - z / 2, z, z); return; }
+      x.fillStyle = 'rgba(245,200,76,.25)'; x.beginPath(); x.arc(p[0], p[1], 2.2, 0, 7); x.fill(); x.fillStyle = '#ffe08a'; x.beginPath(); x.arc(p[0], p[1], 1, 0, 7); x.fill(); });
     x.restore();
     x.textAlign = 'center';
     x.font = '800 64px Inter, Arial, sans-serif'; x.textAlign = 'left'; var w1 = x.measureText('Life').width, w2 = x.measureText('Change').width, lx = 540 - (w1 + w2) / 2; x.fillStyle = '#ffffff'; x.fillText('Life', lx, 150); x.fillStyle = '#f5c84c'; x.fillText('Change', lx + w1, 150); x.textAlign = 'center';
@@ -635,7 +644,9 @@
     var y0 = 1475; rows.forEach(function (r, i) {
       x.fillStyle = 'rgba(255,255,255,.07)'; roundRect(x, 150, y0 + i * 74 - 50, 780, 66, 20); x.fill();
       var im = storyImgs[r[2]], tx = 185; if (im && im.complete && im.naturalWidth) { x.drawImage(im, 160, y0 + i * 74 - 47, 60, 60); tx = 232; }
-      x.textAlign = 'left'; x.fillStyle = '#b6a9f5'; x.font = '500 34px Inter, Arial, sans-serif'; x.fillText(r[0], tx, y0 + i * 74 - 6);
+      x.textAlign = 'left'; x.fillStyle = '#b6a9f5'; x.font = '700 36px Inter, Arial, sans-serif'; var room = 895 - tx - 24 - x.measureText(r[1]).width;
+      x.font = '500 34px Inter, Arial, sans-serif'; var lw = x.measureText(r[0]).width; if (lw > room) x.font = '500 ' + Math.max(20, Math.floor(34 * room / lw)) + 'px Inter, Arial, sans-serif';
+      x.fillText(r[0], tx, y0 + i * 74 - 6);
       x.textAlign = 'right'; x.fillStyle = '#ffe08a'; x.font = '700 36px Inter, Arial, sans-serif'; x.fillText(r[1], 895, y0 + i * 74 - 6);
     });
     x.textAlign = 'center'; x.fillStyle = '#f6dc9a'; x.font = 'italic 500 38px Inter, Arial, sans-serif'; x.fillText(t(C.MOTTO), 540, 1840);
