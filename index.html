@@ -2695,13 +2695,15 @@ UZ_PAT.unshift(
 // ---- личные уведомления
 window.GLOBAL_NOTIFS = window.GLOBAL_NOTIFS || NOTIFS.slice();
 let USER_NOTIFS = [];
+// объявления: перевод и кнопка-ссылка для личных уведомлений (в таблице хранится только русский текст)
+const NOTIF_X = { '✨ В LifeChange появился гороскоп': { title_uz: "✨ LifeChange'da munajjimnoma paydo bo'ldi", text_uz: "Burjingni, natal kartangni va kun energiyasini bil. Hisobot topshirgan kunlaring uchun esa burjing yulduzlari yonadi. Bir daqiqa ketadi. Menyu → Bo'limlar → Munajjimnoma.", link: 'https://lifechange.uz/goroskop/', linkText: 'Узнать свой знак', linkText_uz: 'Burjingni bil' } };
 window.mergeNotifs = function() { NOTIFS = USER_NOTIFS.concat(window.GLOBAL_NOTIFS); renderNotifs(false); };
 async function loadUserNotifs() {
   if(!sb || !sbUid) { USER_NOTIFS = []; window.mergeNotifs(); return; }
   try {
     const { data, error } = await sb.from('user_notifications').select('id,title,text,created_at').order('created_at', { ascending: false }).limit(20);
     if(error) return;
-    USER_NOTIFS = (data || []).map(r => ({ id: 'u' + r.id, title: r.title, text: r.text, date: String(r.created_at).slice(0, 10) }));
+    USER_NOTIFS = (data || []).map(r => Object.assign({ id: 'u' + r.id, title: r.title, text: r.text, date: String(r.created_at).slice(0, 10) }, NOTIF_X[r.title]));
     window.mergeNotifs();
     nLoad();
     if(!window.__nbase) window.__nbase = new Set(USER_NOTIFS.map(n => n.id)); // первая загрузка в сессии: старое не показываем всплывашкой
