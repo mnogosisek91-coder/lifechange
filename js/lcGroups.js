@@ -51,7 +51,10 @@
   function fixResultNote(){ const rb = document.getElementById('resultBox'); if(!rb) return; rb.querySelectorAll('small').forEach(sm => { if(/медицинск|tibbiy|medical|индивидуален|har xil|vary/i.test(sm.textContent)) { sm.setAttribute('data-notr', ''); sm.textContent = TR().resNote; } }); }
   function renderDay(){
     const k = currentChallenge; let box = document.getElementById('grDay');
-    if(!k || !ALL[k]) { if(box) box.style.display = 'none'; restoreNotice(); return; }
+    if(!k || !ALL[k]) { if(box) box.style.display = 'none'; restoreNotice();
+      const bk = /s[23]_title$/.test(k || '') ? k.replace(/s[23]_title$/, '_title') : ''; /* этапы 2–3: предупреждение своей группы вместо общего про питание */
+      if(bk && GOF[bk]) { const n = noticeEl(); if(n) { n.dataset.grOrig = n.innerHTML; n.setAttribute('data-notr', ''); n.textContent = GOF[bk].warn[li(lm())]; } }
+      return; }
     const tl = document.getElementById('taskList'); if(!tl) return;
     if(!box) { box = document.createElement('div'); box.id = 'grDay'; box.setAttribute('data-notr', ''); tl.parentNode.insertBefore(box, tl); }
     box.style.display = '';
