@@ -79,6 +79,7 @@
     constLit: ['Зажжено звёзд: ', 'Yoqilgan yulduzlar: '], constFull: ['Собрано созвездий: ', "Yig'ilgan turkumlar: "],
     pathT: ['Звёздный путь', "Yulduzli yo'l"], pathSub: ['Начинаешь со своего созвездия. Собрал его — открывается следующий знак. Пройди все 12 — и станешь Хранителем зодиака.', "O'z turkumingdan boshlaysan. Uni yig'sang — keyingi burj ochiladi. 12 tasini o't — Zodiak qo'riqchisiga aylanasan."],
     constCred: ['Твои дни с отчётами уже зачтены: ', "Hisobotli kunlaring allaqachon hisobga olingan: "], constCol: ['Собрано: ', "Yig'ilgan: "], constFin: ['{s}: созвездие собрано!', "{s}: turkum yig'ildi!"],
+    cvDone: ['Собрано', "Yig'ildi"], cvLock: ['Откроется через ', 'Ochilishiga: '], cvBack: ['К текущему созвездию', 'Joriy turkumga'], cvHint: ['Нажми на знак, чтобы посмотреть созвездие.', "Turkumni ko'rish uchun burjni bos."], cvPrev: ['Предыдущее созвездие', 'Oldingi turkum'], cvNext: ['Следующее созвездие', 'Keyingi turkum'],
     constOf: ['Созвездие: ', 'Turkum: '], constRew: ['+50 искр за каждое собранное созвездие', "Har bir yig'ilgan turkum uchun +50 uchqun"],
     pathDone: ['Звёздный путь пройден! Ты — Хранитель зодиака. Путь начинается заново, награды продолжаются.', "Yulduzli yo'l o'tildi! Sen — Zodiak qo'riqchisi. Yo'l qaytadan boshlanadi, mukofotlar davom etadi."],
     pathLeft: ['До следующего созвездия: ', 'Keyingi turkumgacha: '], days: [' дн. с отчётом', ' hisobotli kun'], round: ['Круг ', 'Aylana '],
@@ -475,16 +476,51 @@
   function pathHtml(s, P) {
     var seen = {}; P.done.forEach(function (x) { seen[x] = 1; });
     var row = '';
-    for (var k = 0; k < 12; k++) { var sg = (s + k) % 12, st = seen[sg] ? 'on' : (sg === P.cur ? 'cur' : 'off'); row += '<span class="pth ' + st + '" title="' + esc(t(C.SIGN[sg].n)) + '">' + icoImg(sg, 'pti') + '</span>'; }
+    for (var k = 0; k < 12; k++) { var sg = (s + k) % 12, st = seen[sg] ? 'on' : (sg === P.cur ? 'cur' : 'off'); row += '<button type="button" class="pth ' + st + '" data-sg="' + sg + '" aria-label="' + esc(t(C.SIGN[sg].n)) + '">' + icoImg(sg, 'pti') + '</button>'; }
     return '<div class="pathw"><div class="row-b"><b>' + si('cup') + esc(t(TX.pathT)) + '</b><span class="sub sm">' + (P.round > 1 ? esc(t(TX.round)) + P.round + ' · ' : '') + (P.total % 12) + ' / 12</span></div>'
-      + '<p class="sub sm">' + esc(t(TX.pathSub)) + '</p><div class="pthr">' + row + '</div>'
+      + '<p class="sub sm">' + esc(t(TX.pathSub)) + ' ' + esc(t(TX.cvHint)) + '</p><div class="pthr">' + row + '</div>'
       + (P.total >= 12 ? '<p class="acc">' + esc(t(TX.pathDone)) + '</p>' : '') + '<p class="sub sm">' + si('luck') + esc(t(TX.constRew)) + '</p></div>';
   }
+  /* просмотр созвездий: медальоны, стрелки, свайп. CV — что сейчас нарисовано, DAYS — даты отчётов (для «собрано 12.12.2026») */
+  var CV = null, DAYS = [], PLAYING = false;
+  function doneDate(s, n, sg) {
+    if (DAYS.length !== n) return ''; // get_state отдаёт не больше 120 дней — тогда дату не угадываем
+    var P = starPath(s, n), need = 0, at = 0;
+    P.done.forEach(function (x) { need += CONST[x].s.length; if (x === sg) at = need; });
+    var d = at && DAYS[at - 1]; return d ? d.slice(8, 10) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4) : '';
+  }
+  function headHtml(s, n, sg) {
+    var P = starPath(s, n), N = CONST[sg].s.length, txt;
+    if (sg === P.cur) txt = esc(t(TX.constLit)) + '<b id="constLitN">' + P.lit + ' / ' + P.N + '</b> · ' + esc(t(TX.pathLeft)) + '<b id="constLeftN">' + (P.N - P.lit) + '</b>' + esc(t(TX.days));
+    else if (P.done.indexOf(sg) >= 0) { var dd = doneDate(s, n, sg); txt = '<b>✓ ' + esc(t(TX.cvDone)) + (dd ? ' ' + dd : '') + '</b> · <span style="white-space:nowrap">' + N + ' / ' + N + ' ★</span>'; }
+    else { var w = P.N - P.lit; for (var q = (P.cur + 1) % 12; q !== sg; q = (q + 1) % 12) w += CONST[q].s.length; txt = esc(t(TX.cvLock)) + '<b>' + w + '</b>' + esc(t(TX.days)); }
+    return '<div class="cvh"><button type="button" class="cva" data-go="-1" aria-label="' + esc(t(TX.cvPrev)) + '">‹</button><b class="cname">' + esc(t(TX.constOf)) + esc(t(C.SIGN[sg].n)) + '</b><button type="button" class="cva" data-go="1" aria-label="' + esc(t(TX.cvNext)) + '">›</button></div><div class="cvt">' + txt + '</div>'
+      + (sg === P.cur ? '' : '<button type="button" class="linkb" data-sg="' + P.cur + '">' + esc(t(TX.cvBack)) + '</button>');
+  }
+  function viewConst(sg) {
+    if (!CV || PLAYING) return;
+    var P = starPath(CV.s, CV.n), info = document.getElementById('constInfo');
+    CV.sg = sg;
+    document.getElementById('constBox').innerHTML = constSvg(sg, sg === P.cur ? P.lit : (P.done.indexOf(sg) >= 0 ? CONST[sg].s.length : 0));
+    document.getElementById('constHead').innerHTML = headHtml(CV.s, CV.n, sg);
+    info.querySelectorAll('.pth').forEach(function (b) { var v = +b.dataset.sg === sg; b.classList.toggle('view', v); b.setAttribute('aria-pressed', v); });
+  }
+  function goConst(d) { if (CV) viewConst((CV.sg + d + 12) % 12); }
   function drawPath(s, n, extra) {
-    var P = starPath(s, n), info = document.getElementById('constInfo');
-    document.getElementById('constBox').innerHTML = constSvg(P.cur, P.lit);
-    info.innerHTML = '<b class="cname">' + esc(t(TX.constOf)) + esc(t(C.SIGN[P.cur].n)) + '</b><br>' + esc(t(TX.constLit)) + '<b id="constLitN">' + P.lit + ' / ' + P.N + '</b> · ' + esc(t(TX.pathLeft)) + '<b id="constLeftN">' + (P.N - P.lit) + '</b>' + esc(t(TX.days))
-      + credHtml(P, n) + pathHtml(s, P) + (extra || '');
+    var P = starPath(s, n), info = document.getElementById('constInfo'), box = document.getElementById('constBox'), x0 = null, y0 = 0;
+    var keep = CV && CV.s === s && CV.n === n && info.querySelector('#constHead') ? CV.sg : P.cur; // повторная отрисовка не сбивает просмотр
+    CV = { s: s, n: n, sg: P.cur };
+    info.innerHTML = '<div id="constHead"></div>' + credHtml(P, n) + pathHtml(s, P) + (extra || '');
+    box.innerHTML = constSvg(P.cur, P.lit); document.getElementById('constHead').innerHTML = headHtml(s, n, P.cur);
+    viewConst(keep);
+    info.onclick = function (e) {
+      var b = e.target.closest('[data-sg],[data-go]'); if (!b) return;
+      if (b.dataset.go) { goConst(+b.dataset.go); var a = info.querySelector('[data-go="' + b.dataset.go + '"]'); if (a) a.focus({ preventScroll: true }); return; }
+      viewConst(+b.dataset.sg);
+      if (b.classList.contains('pth')) { var r = box.getBoundingClientRect(); if (r.top < 0) box.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    };
+    box.ontouchstart = function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; };
+    box.ontouchend = function (e) { if (x0 == null) return; var q = e.changedTouches[0], dx = q.clientX - x0, dy = q.clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goConst(dx < 0 ? 1 : -1); };
   }
   // «дни уже зачтены»: объясняет, почему у давнего участника созвездия собраны сразу
   function credHtml(P, n) {
@@ -503,7 +539,7 @@
     var id = ++PLAY, box = document.getElementById('constBox'), k = 0, over = false, io;
     var stars = Math.max(1, Math.ceil(n / 90)), dt = Math.max(45, Math.min(260, 4500 / n)), hold = Math.max(350, Math.min(1100, 4500 / Math.max(1, starPath(s, n).total)));
     function alive() { return id === PLAY && document.body.contains(box); }
-    function finish() { if (over) return; over = true; box.onclick = null; if (io) io.disconnect(); if (!alive()) return; ls(seenKey(), 1); drawPath(s, n, extra); }
+    function finish() { if (over) return; over = true; if (id === PLAY) PLAYING = false; box.onclick = null; if (io) io.disconnect(); if (!alive()) return; ls(seenKey(), 1); drawPath(s, n, extra); }
     function step() {
       if (over || !alive()) return;
       if (k >= n) { finish(); return; }
@@ -515,9 +551,9 @@
       if (lit < P.N) { setTimeout(step, dt); return; }
       box.classList.add('full');
       box.insertAdjacentHTML('beforeend', '<span class="cfin">' + esc(t(TX.constFin).replace('{s}', t(C.SIGN[P.cur].n))) + '</span>');
-      setTimeout(function () { box.classList.remove('full'); if (over || !alive()) return; drawPath(s, k, extra); setTimeout(step, dt); }, hold);
+      setTimeout(function () { box.classList.remove('full'); if (over || !alive()) return; PLAYING = false; drawPath(s, k, extra); PLAYING = true; setTimeout(step, dt); }, hold);
     }
-    drawPath(s, 0, extra);
+    PLAYING = false; drawPath(s, 0, extra); PLAYING = true;
     io = new IntersectionObserver(function (es) {
       if (!es.some(function (e) { return e.isIntersecting; })) return;
       io.disconnect(); if (!alive()) return;
@@ -565,6 +601,7 @@
     if (DEMO) { // макет вне сайта: показываем, как выглядят зажжённые звёзды
       drawPath(s, CONST[s].s.length + CONST[(s + 1) % 12].s.length + 3); return;
     }
+    CV = null; PLAYING = false; PLAY++;
     if (!hasToken()) {
       info.innerHTML = esc(t(TX.constGuest)) + '<br><a class="btn" href="/?auth=goroskop&lang=' + L + '">' + esc(t(TX.login)) + '</a>';
       return;
@@ -573,6 +610,7 @@
       return sb.rpc('get_state').then(function (r) {
         if (r.error) throw r.error;
         var days = (r.data && r.data.days) || [], n = days.length;
+        DAYS = days.map(String).filter(function (d) { return /^\d{4}-\d\d-\d\d/.test(d); }).sort();
         try {
           var keys = [].concat((r.data && r.data.free_challenges) || [], (r.data && r.data.reported_today) || [], r.data && r.data.free_challenge ? [r.data.free_challenge] : []);
           USER_CH = keys.filter(function (k, i) { return k && keys.indexOf(k) === i; });
