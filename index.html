@@ -3241,12 +3241,6 @@ renderRef(); renderBadges();
 Object.assign(UZ_EXACT, {"🎁 Бокс": "🎁 Quti", "🎁 Подарок за 7 дней подряд": "🎁 Ketma-ket 7 kun uchun sovg'a", "Бесплатно": "Bepul", "Открываем подарок…": "Sovg'ani ochamiz…", "🎉 Подарок открыт!": "🎉 Sovg'a ochildi!", "Подарок": "Sovg'a",
  "7-й день: подарочный серебряный бокс. Выигрыш: 50 · 100 · 150 · 300 · 800 ⚡": "7-kun: sovg'a kumush quti. Yutuq: 50 · 100 · 150 · 300 · 800 ⚡"});
 const GIFT_BOX = { prizes: [{ p: 50, w: 45 }, { p: 100, w: 30 }, { p: 150, w: 15 }, { p: 300, w: 8 }, { p: 800, w: 2 }] };
-(function() {
-  const g = document.getElementById('dailyRewardsGrid'); if(!g || document.getElementById('giftNote')) return;
-  const p = document.createElement('p'); p.id = 'giftNote'; p.className = 'note'; p.style.marginTop = '8px';
-  p.textContent = '7-й день: подарочный серебряный бокс. Выигрыш: 50 · 100 · 150 · 300 · 800 ⚡';
-  g.parentNode.insertBefore(p, g.nextSibling);
-})();
 async function claimGiftBox() {
   if(boxBusy) return; boxBusy = true; lastBox = null;
   const $ = id => document.getElementById(id), b = GIFT_BOX;
@@ -4424,7 +4418,7 @@ window.addEventListener('load', function(){ try { if (typeof sbUid !== 'undefine
 <style>
 body.rehab-norandom .rnd{display:none!important}
 </style>
-<script src="js/main5.js?v=22525d60"></script>
+<script src="js/main5.js?v=9a4d7d41"></script>
 <script>
 // ===================== Обновление страницы: остаёмся на той же вкладке =====================
 (function(){
@@ -4764,7 +4758,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 <script id="lcAdmin" src="js/lcAdmin.js?v=b59cad1b"></script>
 <script id="lcBooks" src="js/lcBooks.js?v=12b7cee1"></script>
 <script id="lcAvatar" src="js/lcAvatar.js?v=fee325f7"></script>
-<script id="lcFeed" src="js/lcFeed.js?v=a1dc233a"></script>
+<script id="lcFeed" src="js/lcFeed.js?v=85c85341"></script>
 <script id="lcFreeLine">
 // ===================== Плашка «Все челленджи бесплатно» под заголовками 6 старых групп (только для бесплатного тарифа) =====================
 (function(){

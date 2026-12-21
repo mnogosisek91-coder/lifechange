@@ -75,7 +75,7 @@
     const q = s => document.querySelector(s);
     const w = q('[data-i18n="wheel_title"]');
     if(w) { w.classList.add('rnd'); if(w.nextElementSibling) w.nextElementSibling.classList.add('rnd'); const hr = w.previousElementSibling; if(hr && hr.tagName === 'HR') hr.classList.add('rnd'); }
-    ['.wheel-container', '#spinBtn', '#boxResult', '#giftNote'].forEach(s => { const e = q(s); if(e) e.classList.add('rnd'); });
+    ['.wheel-container', '#spinBtn', '#boxResult'].forEach(s => { const e = q(s); if(e) e.classList.add('rnd'); });
     const bc = q('.box-card'); if(bc) { const g = bc.closest('.grid'); if(g) { g.classList.add('rnd'); let p = g.previousElementSibling; for(let i = 0; i < 2 && p; i++) { p.classList.add('rnd'); p = p.previousElementSibling; } } }
   }
   // ---------- рекомендуемый путь на 90 дней ----------
