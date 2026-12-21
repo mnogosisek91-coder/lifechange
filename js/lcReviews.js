@@ -46,7 +46,7 @@
     '#lcRevBox .rv-av{flex:none;border-radius:50%;padding:2px;background:linear-gradient(135deg,#fde68a,#b45309,#7c3aed)}#lcRevBox .rv-av .lc-av{display:block}' +
     '.rv-stars{color:#fbbf24;letter-spacing:1px;font-size:.95rem}.rv-stars i{font-style:normal;color:rgba(255,255,255,.2)}' +
     '#lcRevBox .rv-text{color:#e5e7eb;font-size:.9rem;line-height:1.45;white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}#lcRevBox .rv-card.open .rv-text{-webkit-line-clamp:unset;display:block}' +
-    '#lcRevBox .rv-more{align-self:flex-start;background:none;border:none;color:#c4b5fd;font-size:.8rem;padding:0;cursor:pointer;width:auto}' +
+    '#lcRevBox .rv-list.has-open{align-items:flex-start}#lcRevBox .rv-more[hidden]{display:none}#lcRevBox .rv-more{align-self:flex-start;background:none;border:none;color:#c4b5fd;font-size:.8rem;padding:0;cursor:pointer;width:auto}' +
     '#lcRevBox .rv-empty{padding:4px 18px 10px;color:#ddd6fe;font-size:.9rem}#lcRevBox .rv-act{padding:6px 18px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#lcRevBox .rv-act .btn{width:auto;border-radius:12px}#lcRevBox .rv-mine{font-size:.8rem;color:#ddd6fe}' +
     '#lcRevModal .rv-pick{display:flex;gap:6px;justify-content:center;margin:12px 0}#lcRevModal .rv-pick button{background:none;border:none;font-size:2rem;line-height:1;color:rgba(255,255,255,.22);cursor:pointer;width:auto;padding:2px}#lcRevModal .rv-pick button.on{color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.6)}' +
     '#lcRevModal textarea{width:100%;min-height:120px;padding:10px 12px;border-radius:12px;background:rgba(10,8,32,.6);border:1px solid rgba(246,220,154,.45);color:#fff;font:inherit;font-size:.92rem;resize:vertical}#lcRevModal .rv-cnt{text-align:right;font-size:.75rem;color:var(--text-secondary);margin:4px 0 10px}' +
@@ -78,7 +78,7 @@
       h += '<div class="rv-list">' + L.map(r => {
         let av = ''; try { av = window.lcAvatar ? window.lcAvatar.circle(r.av, r.name, 40) : ''; } catch(e) {}
         return '<div class="rv-card"><div class="rv-who"><span class="rv-av">' + av + '</span><div><b>' + esc(r.name) + '</b><small>' + esc(t.days(r.days | 0)) + '</small></div></div>' +
-          stars(r.rating | 0) + '<div class="rv-text">' + esc(r.body) + '</div>' + (String(r.body || '').length > 220 ? '<button type="button" class="rv-more">' + esc(t.more) + '</button>' : '') + '</div>';
+          stars(r.rating | 0) + '<div class="rv-text">' + esc(r.body) + '</div>' + '<button type="button" class="rv-more" hidden>' + esc(t.more) + '</button>' + '</div>';
       }).join('') + '</div>';
     } else h += '<div class="rv-empty">' + esc(t.first) + '</div>';
     if(logged()) {
@@ -87,7 +87,12 @@
     }
     h += '</div>';
     el.innerHTML = h;
-    el.querySelectorAll('.rv-more').forEach(b => b.onclick = () => { const c = b.closest('.rv-card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? tr().less : tr().more; });
+    el.querySelectorAll('.rv-more').forEach(b => b.onclick = () => { const c = b.closest('.rv-card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? tr().less : tr().more; const l = c.parentElement; l.classList.toggle('has-open', !!l.querySelector('.rv-card.open')); });
+    // «ещё» показываем по факту: текст реально не влез в 6 строк (зависит от ширины экрана и шрифта, а не от числа букв)
+    const fit = x => { const c = x.closest('.rv-card'), b = c && c.querySelector('.rv-more'); if(b && x.clientHeight && !c.classList.contains('open')) b.hidden = x.scrollHeight <= x.clientHeight + 2; };
+    const texts = [...el.querySelectorAll('.rv-text')]; texts.forEach(fit);
+    if(el._ro) el._ro.disconnect();
+    if(window.ResizeObserver) { el._ro = new ResizeObserver(es => es.forEach(e => fit(e.target))); texts.forEach(x => el._ro.observe(x)); }
     const lb = el.querySelector('.rv-leave'); if(lb) lb.onclick = openForm;
   }
   async function load(){
