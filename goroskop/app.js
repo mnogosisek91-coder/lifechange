@@ -75,6 +75,7 @@
     constSub: ['Звёзды не решают — ты их зажигаешь. Каждый день с отчётом по челленджу зажигает одну звезду.', "Yulduzlar hal qilmaydi — ularni sen yoqasan. Chellenj bo'yicha hisobot bergan har bir kun bitta yulduzni yoqadi."],
     constLit: ['Зажжено звёзд: ', 'Yoqilgan yulduzlar: '], constFull: ['Собрано созвездий: ', "Yig'ilgan turkumlar: "],
     pathT: ['Звёздный путь', "Yulduzli yo'l"], pathSub: ['Начинаешь со своего созвездия. Собрал его — открывается следующий знак. Пройди все 12 — и станешь Хранителем зодиака.', "O'z turkumingdan boshlaysan. Uni yig'sang — keyingi burj ochiladi. 12 tasini o't — Zodiak qo'riqchisiga aylanasan."],
+    constCred: ['Твои дни с отчётами уже зачтены: ', "Hisobotli kunlaring allaqachon hisobga olingan: "], constCol: ['Собрано: ', "Yig'ilgan: "], constFin: ['{s}: созвездие собрано!', "{s}: turkum yig'ildi!"],
     constOf: ['Созвездие: ', 'Turkum: '], constRew: ['+50 искр за каждое собранное созвездие', "Har bir yig'ilgan turkum uchun +50 uchqun"],
     pathDone: ['Звёздный путь пройден! Ты — Хранитель зодиака. Путь начинается заново, награды продолжаются.', "Yulduzli yo'l o'tildi! Sen — Zodiak qo'riqchisi. Yo'l qaytadan boshlanadi, mukofotlar davom etadi."],
     pathLeft: ['До следующего созвездия: ', 'Keyingi turkumgacha: '], days: [' дн. с отчётом', ' hisobotli kun'], round: ['Круг ', 'Aylana '],
@@ -477,8 +478,47 @@
   function drawPath(s, n, extra) {
     var P = starPath(s, n), info = document.getElementById('constInfo');
     document.getElementById('constBox').innerHTML = constSvg(P.cur, P.lit);
-    info.innerHTML = '<b class="cname">' + esc(t(TX.constOf)) + esc(t(C.SIGN[P.cur].n)) + '</b><br>' + esc(t(TX.constLit)) + '<b>' + P.lit + ' / ' + P.N + '</b> · ' + esc(t(TX.pathLeft)) + '<b>' + (P.N - P.lit) + '</b>' + esc(t(TX.days))
-      + pathHtml(s, P) + (extra || '');
+    info.innerHTML = '<b class="cname">' + esc(t(TX.constOf)) + esc(t(C.SIGN[P.cur].n)) + '</b><br>' + esc(t(TX.constLit)) + '<b id="constLitN">' + P.lit + ' / ' + P.N + '</b> · ' + esc(t(TX.pathLeft)) + '<b id="constLeftN">' + (P.N - P.lit) + '</b>' + esc(t(TX.days))
+      + credHtml(P, n) + pathHtml(s, P) + (extra || '');
+  }
+  // «дни уже зачтены»: объясняет, почему у давнего участника созвездия собраны сразу
+  function credHtml(P, n) {
+    if (!n) return '';
+    var got = P.total > 12 ? String(P.total) : P.done.map(function (x) { return t(C.SIGN[x].n); }).join(', ');
+    return '<p class="cred">' + esc(t(TX.constCred)) + '<b>' + n + '</b>' + (got ? '. ' + esc(t(TX.constCol)) + '<b>' + esc(got) + '</b>' : '') + '</p>';
+  }
+  /* первый вход: звёзды загораются по одной за каждый прошлый день (один раз на аккаунт, тап по созвездию — пропустить) */
+  var PLAY = 0;
+  function seenKey() { try { var o = JSON.parse(localStorage.getItem(TOKEN_KEY)), u = o.user || (o.currentSession && o.currentSession.user); return 'lc_horo_path_' + ((u && u.id) || 'x'); } catch (e) { return 'lc_horo_path_x'; } }
+  function needPlay() {
+    if (ls(seenKey())) return false;
+    return !!window.IntersectionObserver && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function playPath(s, n, extra) {
+    var id = ++PLAY, box = document.getElementById('constBox'), k = 0, over = false, io;
+    var stars = Math.max(1, Math.ceil(n / 90)), dt = Math.max(45, Math.min(260, 4500 / n)), hold = Math.max(350, Math.min(1100, 4500 / Math.max(1, starPath(s, n).total)));
+    function alive() { return id === PLAY && document.body.contains(box); }
+    function finish() { if (over) return; over = true; box.onclick = null; if (io) io.disconnect(); if (!alive()) return; ls(seenKey(), 1); drawPath(s, n, extra); }
+    function step() {
+      if (over || !alive()) return;
+      if (k >= n) { finish(); return; }
+      var P = starPath(s, k), add = Math.min(stars, P.N - P.lit, n - k), lit = P.lit + add;
+      k += add;
+      box.innerHTML = constSvg(P.cur, lit);
+      var c = box.querySelectorAll('circle.tw'); if (c.length) c[c.length - 1].setAttribute('class', 'tw pop');
+      var b = document.getElementById('constLitN'); if (b) b.textContent = lit + ' / ' + P.N; b = document.getElementById('constLeftN'); if (b) b.textContent = P.N - lit;
+      if (lit < P.N) { setTimeout(step, dt); return; }
+      box.classList.add('full');
+      box.insertAdjacentHTML('beforeend', '<span class="cfin">' + esc(t(TX.constFin).replace('{s}', t(C.SIGN[P.cur].n))) + '</span>');
+      setTimeout(function () { box.classList.remove('full'); if (over || !alive()) return; drawPath(s, k, extra); setTimeout(step, dt); }, hold);
+    }
+    drawPath(s, 0, extra);
+    io = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect(); if (!alive()) return;
+      box.onclick = finish; setTimeout(step, 500);
+    }, { threshold: 0.6 });
+    io.observe(box);
   }
   var SBP = null, SRV = null, SAVE_AFTER = false; // SRV — ответ horo_state
   function getSb() { if (!SBP) SBP = loadScript('/js/supabase.js?v=a43eae34').then(function () { return window.supabase.createClient(SB_URL, SB_KEY); }); return SBP; }
@@ -535,11 +575,13 @@
           syncP.then(function () { if (SRV && SRV.profile) rpc('horo_set_ch', { p_ch: USER_CH.slice(0, 12) }).catch(function () {}); });
           if (USER_CH.length) { var ec = document.getElementById('energyCard'); if (ec) { ec.outerHTML = energyHtml(s); bindEnergy(); } }
         } catch (e) {}
-        var draw = function (nn) { drawPath(s, nn, '<a class="btn" href="/?tab=challenges&lang=' + L + '">' + esc(t(TX.toCh)) + '</a>'); };
-        draw(SRV && SRV.days != null ? SRV.days : n);
+        var btn = '<a class="btn" href="/?tab=challenges&lang=' + L + '">' + esc(t(TX.toCh)) + '</a>', first = needPlay();
+        var draw = function (nn) { drawPath(s, nn, btn); };
+        if (!first) draw(SRV && SRV.days != null ? SRV.days : n);
         // если созвездие собрано — сервер начислит +50 искр (один раз за каждое)
         syncP.then(function () {
-          if (SRV && SRV.days != null) draw(SRV.days);
+          var nn = SRV && SRV.days != null ? SRV.days : n;
+          if (first && nn > 0 && needPlay()) playPath(s, nn, btn); else { if (first) ls(seenKey(), 1); draw(nn); }
           if (!SRV || !SRV.profile) return;
           return rpc('horo_const_claim').then(function (r) { if (r && r.gain > 0) { toast(t(TX.constGot).replace('{n}', r.gain)); track('horo_const'); } });
         }).catch(function () {});
