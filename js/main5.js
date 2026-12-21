@@ -250,7 +250,7 @@
     const host = document.querySelector('#tab-admin .page-banner'); if(!host || $('admRehab')) return;
     const c = document.createElement('div'); c.className = 'pcard'; c.id = 'admRehab';
     c.innerHTML = '<h4>🌿 Реабилитационные центры (программа «Восстановление»)</h4><div class="rem-row"><input id="admRhName" type="text" autocomplete="off" name="adm_rehab_name" placeholder="Название реабилитационного центра" style="flex:1;min-width:160px"><input id="admRhCur" type="text" autocomplete="off" name="adm_rehab_cur" placeholder="Куратор: почта или @username" style="flex:1;min-width:160px"><button class="btn btn-gold" style="width:auto" onclick="admRehabCreate()">Создать</button></div><div id="admRhList" style="margin-top:10px"></div>';
-    const stats = host.querySelector('.pcard'); if(stats) stats.insertAdjacentElement('afterend', c); else host.appendChild(c);
+    const slot = $('admRehabSlot'), stats = host.querySelector('.pcard'); if(slot) { c.className = ''; const h = c.querySelector('h4'); if(h) h.remove(); slot.appendChild(c); } else if(stats) stats.insertAdjacentElement('afterend', c); else host.appendChild(c);
   })();
   window.admRehabList = async function(){
     const box = $('admRhList'); if(!box) return;

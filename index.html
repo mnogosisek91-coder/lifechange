@@ -1843,55 +1843,39 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         </div>
     </div></div>
     <div id="tab-admin" class="tab-content"><div class="page-banner">
-        <h2 style="text-align:center; margin-bottom:0.4rem;">🛠 Админ-панель</h2>
-        <p class="notice" id="adminWho" style="margin:0 auto 1.2rem;"></p>
-        <div class="pcard"><h4>📊 Сводка</h4><div id="adminStats" style="display:flex; gap:20px; flex-wrap:wrap;"></div></div>
-        <div class="pcard"><h4>🧪 Инструменты тестирования</h4>
-          <div class="rem-row">
-            <button class="btn btn-gold" style="width:auto" onclick="openPayModal('Тест Click (1 день)', 1000)">💳 Тест Click 1 000 сум</button>
-            <button class="btn btn-outline" style="width:auto" onclick="adminAddPoints(1000)">+1 000 искр</button>
-            <button class="btn btn-outline" style="width:auto" onclick="adminAddPoints(10000)">+10 000 искр</button>
-            <button class="btn btn-outline" style="width:auto" onclick="adminAddXp(300)">+300 опыта</button>
-            <button class="btn btn-outline" style="width:auto" onclick="adminAddXp(3000)">+3 000 опыта</button>
-            <button class="btn btn-outline" style="width:auto" onclick="adminAddXp(30000)">+30 000 опыта</button>
-            <button class="btn btn-outline" style="width:auto" onclick="adminPlan(30)">Включить PRO на 30 дней</button>
-            <button class="btn btn-outline" style="width:auto" onclick="adminPlan(0)">Снять PRO (бесплатный тариф)</button>
-            <button class="btn btn-outline" style="width:auto; border-color:#ef4444; color:#f87171" onclick="adminReset()">Сбросить мой прогресс</button>
-          </div>
-          <p class="note">Как администратор вы можете повторять отчёты, колесо, награду за вход и видео без дневных ограничений. Тариф включается и выключается кнопками выше, так можно проверять и PRO, и бесплатный режим.</p></div>
-        <div class="pcard"><h4>💎 Выдать тариф клиенту</h4>
-          <div class="rem-row"><input id="grantEmail" type="email" placeholder="Email клиента или @username" style="flex:1;min-width:200px"><select id="grantTier" style="padding:9px;background:var(--bg-color);border:1px solid var(--border-color);border-radius:8px;color:#fff"><option value="pro">PRO</option><option value="vip">VIP</option></select><select id="grantDays" style="padding:9px;background:var(--bg-color);border:1px solid var(--border-color);border-radius:8px;color:#fff"><option value="30">30 дней</option><option value="90">3 месяца</option><option value="365">12 месяцев</option><option value="3">3 дня (пробный)</option></select><button class="btn btn-gold" style="width:auto" onclick="adminGrant()">Выдать тариф</button><button class="btn btn-outline" style="width:auto; border-color:#ef4444; color:#f87171" onclick="adminRevoke()">Забрать тариф</button></div>
-          <div id="adminCodesBox" style="display:none">
-          <h4 style="margin-top:14px">🔑 Одноразовый код активации</h4>
-          <div class="rem-row"><button class="btn btn-outline" style="width:auto" onclick="adminCode(3)">3 дня</button><button class="btn btn-outline" style="width:auto" onclick="adminCode(30)">30 дней</button><button class="btn btn-outline" style="width:auto" onclick="adminCode(90)">3 месяца</button><button class="btn btn-outline" style="width:auto" onclick="adminCode(365)">12 месяцев</button></div>
-          <p class="note" id="adminCodeOut"></p>
-          </div>
-          <p class="note">Тариф (PRO или VIP) берётся из выбора выше. Клиента можно указать по email или @username. VIP на сайте открывает то же, что PRO, а куратора и разбор видеоотчётов вы выполняете вручную: список активных VIP-клиентов смотрите ниже.</p></div>
-        <div class="pcard" id="trAdminBox"><h4>🌳 Тест дерева (админ)</h4>
-          <p class="note">Капли и этапы только для проверки. Игры без лимита.</p>
-          <div class="rem-row"><button class="btn btn-gold" style="width:auto" onclick="treeAdmin('drops',10)">+10 капель</button><button class="btn btn-gold" style="width:auto" onclick="treeAdmin('drops',100)">+100</button><button class="btn btn-gold" style="width:auto" onclick="treeAdmin('drops',500)">+500</button><button class="btn btn-gold" style="width:auto" onclick="treeAdmin('drops',2000)">+2000</button></div>
-          <div class="rem-row"><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',1)">Этап 1</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',2)">Этап 2</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',3)">Этап 3</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',4)">Этап 4</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',5)">Этап 5</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',6)">Этап 6</button></div>
-          <div class="rem-row"><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('ripe',0)">Урожай готов</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('harvests',10)">10 урожаев собрано</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('wilt',3)">Увядание 3 дня</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('wilt',7)">Увядание 7 дней</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('wilt',0)">Без увядания</button><button class="btn btn-outline" style="width:auto; border-color:#ef4444; color:#f87171" onclick="treeAdmin('reset',0)">Сбросить дерево</button></div>
-          <p class="note" id="trAdmOut"></p></div>
-        <div class="pcard" id="psyAdminBox"><h4>👑 Назначить психолога</h4>
-              <p class="note" style="margin-bottom:8px">Человек должен сначала зарегистрироваться на сайте.</p>
+<h2 style="text-align:center; margin-bottom:0.4rem;">🛠 Админ-панель</h2>
+<p class="notice" id="adminWho" style="margin:0 auto 1rem;"></p>
+<div id="adminStats" class="adm-tiles"></div>
+<!-- Порядок разделов и их содержимое. Раздел «Выдать» рисует js/lcAdmin.js -->
+<details class="adm-sec" id="admS-give"><summary><span class="adm-ic">🎁</span><span class="adm-tt"><b>Выдать</b><small>искры, самоцветы, капли, тепло, опыт, тариф</small></span><span class="adm-bd" data-bd="admS-give" hidden></span><i class="adm-ch"></i></summary><div class="adm-body"><div id="admGive"></div></div></details>
+<details class="adm-sec" id="admS-inbox"><summary><span class="adm-ic">💬</span><span class="adm-tt"><b>Входящие</b><small>чат, заказы наград, отзывы</small></span><span class="adm-bd" data-bd="admS-inbox" hidden></span><i class="adm-ch"></i></summary><div class="adm-body">
+<details class="adm-sub" id="admChatBox"><summary><b>Чат поддержки</b> <span id="admChatBadge" class="adm-dot" style="display:none"></span><i class="adm-ch"></i></summary><div class="adm-sb"><p class="note" style="margin:8px 0">Сообщения пользователей приходят сюда и в Telegram. Ответ появится у человека сразу. <button class="btn btn-outline" style="width:auto;padding:4px 10px;font-size:.78rem;margin-left:6px" onclick="admChatTest()">Проверить Telegram</button> <span id="admChatTestRes" style="display:block;margin-top:6px;font-weight:700"></span></p>
+          <div id="admChatList" style="margin-top:8px"></div>
+          <div id="admChatConv" hidden>
+            <div style="display:flex;gap:8px;align-items:center;margin:8px 0"><button class="btn btn-outline" style="width:auto;padding:6px 12px" onclick="admChatBack()">← К списку</button><b id="admChatWho" style="flex:1;min-width:0"></b><button class="btn btn-outline" style="width:auto;padding:6px 12px" onclick="admChatClose()">Закрыть диалог</button></div>
+            <div id="admChatMsgs" style="display:flex;flex-direction:column;gap:8px;max-height:50vh;min-height:160px;overflow-y:auto;padding:4px 2px"></div>
+            <div style="display:flex;gap:8px;align-items:flex-end;margin-top:8px"><textarea id="admChatInput" rows="2" maxlength="1000" placeholder="Ответ пользователю..." oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,160)+'px'" style="flex:1;max-height:160px;padding:10px;background:var(--bg-color);border:1px solid var(--border-color);border-radius:10px;color:#fff;outline:none;font:inherit;resize:none" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();admChatSend()}"></textarea><button class="btn btn-gold" style="width:auto;padding:10px 16px" onclick="admChatSend()">Отправить</button></div>
+          </div></div></details>
+<details class="adm-sub" id="admOrd"><summary><b>Заказы наград</b> <span class="adm-dot" data-bd="orders" hidden></span><i class="adm-ch"></i></summary><div class="adm-sb"><div id="adminOrders"></div></div></details>
+<details class="adm-sub" id="admRev"><summary><b>Отзывы на проверку</b> <span class="adm-dot" data-bd="reviews" hidden></span><i class="adm-ch"></i></summary><div class="adm-sb"><div id="lcRevAdm" data-notr></div></div></details>
+<details class="adm-sub" id="admOld"><summary><b>Старые обращения (форма)</b><i class="adm-ch"></i></summary><div class="adm-sb"><div id="adminSupport"></div></div></details></div></details>
+<details class="adm-sec" id="admS-act"><summary><span class="adm-ic">📸</span><span class="adm-tt"><b>Активность людей</b><small>последние отчёты и интерес к направлениям</small></span><span class="adm-bd" data-bd="admS-act" hidden></span><i class="adm-ch"></i></summary><div class="adm-body">
+<details class="adm-sub" id="admRep"><summary><b>Последние отчёты</b><i class="adm-ch"></i></summary><div class="adm-sb"><div id="adminReports"></div></div></details>
+<details class="adm-sub" id="admInt"><summary><b>Кто нажал «Хочу первым» (ИИ)</b><i class="adm-ch"></i></summary><div class="adm-sb"><div id="adminInterest"></div></div></details></div></details>
+<details class="adm-sec" id="admS-ppl"><summary><span class="adm-ic">👥</span><span class="adm-tt"><b>VIP и роли</b><small>активные VIP-клиенты, психологи</small></span><span class="adm-bd" data-bd="admS-ppl" hidden></span><i class="adm-ch"></i></summary><div class="adm-body">
+<details class="adm-sub" id="admVip"><summary><b>Активные VIP-клиенты</b><i class="adm-ch"></i></summary><div class="adm-sb"><div id="adminVips"></div><p class="note">VIP на сайте открывает то же, что PRO. Куратора и разбор видеоотчётов ведёшь вручную.</p></div></details>
+<details class="adm-sub" id="psyAdminBox"><summary><b>Назначить психолога</b><i class="adm-ch"></i></summary><div class="adm-sb"><p class="note" style="margin-bottom:8px">Человек должен сначала зарегистрироваться на сайте.</p>
               <input id="psRoleEmail" class="sv" placeholder="Email или @username в Telegram">
-              <div class="rem-row"><button class="btn btn-gold" style="width:auto" onclick="psySetRole(true)">Назначить</button><button class="btn btn-outline" style="width:auto" onclick="psySetRole(false)">Снять роль</button></div></div>
-        <div class="pcard"><h4>🤝 Партнёры: статистика роликов</h4>
-          <div class="rem-row"><select id="pstDays" style="padding:9px;background:var(--bg-color);border:1px solid var(--border-color);color:#fff;border-radius:8px"><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option></select>
+              <div class="rem-row"><button class="btn btn-gold" style="width:auto" onclick="psySetRole(true)">Назначить</button><button class="btn btn-outline" style="width:auto" onclick="psySetRole(false)">Снять роль</button></div></div></details><div id="adminCodesBox" style="display:none">
+          <h4 style="margin-top:14px">🔑 Одноразовый код активации</h4>
+          <div class="rem-row"><select id="grantTier" style="padding:9px;background:var(--bg-color);border:1px solid var(--border-color);border-radius:8px;color:#fff"><option value="pro">PRO</option><option value="vip">VIP</option></select><button class="btn btn-outline" style="width:auto" onclick="adminCode(3)">3 дня</button><button class="btn btn-outline" style="width:auto" onclick="adminCode(30)">30 дней</button><button class="btn btn-outline" style="width:auto" onclick="adminCode(90)">3 месяца</button><button class="btn btn-outline" style="width:auto" onclick="adminCode(365)">12 месяцев</button></div>
+          <p class="note" id="adminCodeOut"></p></div></div></details>
+<details class="adm-sec" id="admS-part"><summary><span class="adm-ic">🤝</span><span class="adm-tt"><b>Партнёры</b><small>ролики, клиники, рехабы</small></span><span class="adm-bd" data-bd="admS-part" hidden></span><i class="adm-ch"></i></summary><div class="adm-body">
+<details class="adm-sub" id="admVid"><summary><b>Статистика роликов</b><i class="adm-ch"></i></summary><div class="adm-sb"><div class="rem-row"><select id="pstDays" style="padding:9px;background:var(--bg-color);border:1px solid var(--border-color);color:#fff;border-radius:8px"><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option></select>
             <input id="pstCpm" type="number" min="0" value="40000" style="width:130px" title="Цена за 1 000 просмотров, сум"><button class="btn btn-outline" style="width:auto" onclick="loadPartnerStats()">Показать</button><button class="btn btn-outline" style="width:auto" onclick="exportPartnerCsv()">⬇ CSV для партнёра</button></div>
           <p class="note">Считаются только досмотренные ролики (не чаще раза в день на ролик и источник). Поле справа — цена за 1 000 просмотров в сумах для оценки стоимости рекламы.</p>
-          <div id="pstOut"></div></div>
-        <div class="pcard"><h4>⭐ Активные VIP-клиенты</h4><div id="adminVips"></div></div>
-        <div class="pcard"><h4>💎 Самоцветы: начислить после оплаты</h4>
-          <div class="rem-row"><input id="gemEmail" placeholder="Email или @username" style="flex:1;min-width:160px"><input id="gemAmount" type="number" placeholder="Самоцветов" style="width:120px"><input id="gemNote" placeholder="Сумма чека / заметка" style="flex:1;min-width:140px"><button class="btn btn-gold" style="width:auto" onclick="adminGems()">Начислить</button></div>
-          <p class="note">Проверь чек в Telegram и начисли по пакету: 100 за 15 000, 330 за 45 000, 750 за 89 000, 1 600 за 179 000 сум. Ошиблись: впиши минус, например -330. Клиенту придёт уведомление.</p>
-          <button class="btn btn-outline" style="width:auto;margin-top:6px" onclick="adminGemHistory()">Последние операции</button><div id="gemHist" class="note" style="margin-top:8px"></div></div>
-        <div class="pcard"><h4>🎉 Начислить искры (розыгрыши)</h4>
-          <div class="rem-row"><input id="giftEmail" placeholder="Email или @username" style="flex:1;min-width:160px"><input id="giftPoints" type="number" min="1" placeholder="Искр" style="width:110px"><input id="giftNote" placeholder="За что (необязательно)" style="flex:1;min-width:140px"><button class="btn btn-gold" style="width:auto" onclick="adminGift()">Начислить</button></div>
-          <p class="note">Победителю придёт уведомление в колокольчик. Для розыгрышей в Telegram-канале.</p></div>
-        <div class="pcard"><details id="admClinicBox"><summary style="cursor:pointer;font-weight:700;font-size:1.05rem">Клиники-партнёры</summary>
-          <p class="note" style="margin:8px 0">Список для раздела «Партнёры → Клиники». Показываются только включённые. Цифры за 30 дней: сколько людей позвонили, открыли карту и показали код.</p>
+          <div id="pstOut"></div></div></details>
+<details class="adm-sub" id="admClinicBox"><summary><b>Клиники-партнёры</b><i class="adm-ch"></i></summary><div class="adm-sb"><p class="note" style="margin:8px 0">Список для раздела «Партнёры → Клиники». Показываются только включённые. Цифры за 30 дней: сколько людей позвонили, открыли карту и показали код.</p>
           <div id="clAdmList"></div>
           <h4 style="margin:14px 0 6px" id="clFormTitle">Добавить клинику</h4>
           <input type="hidden" id="clId">
@@ -1906,20 +1890,19 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
           <p class="note" id="clAdmMsg" style="font-weight:700"></p>
           <h4 style="margin:14px 0 6px">Проверить код пользователя</h4>
           <div class="rem-row"><input id="clCodeIn" placeholder="LC-XXXXXX" style="width:160px;text-transform:uppercase"><button class="btn btn-outline" style="width:auto" onclick="clAdmLookup()">Проверить</button></div>
-          <p class="note" id="clCodeRes" style="font-weight:700"></p>
-        </details></div>
-        <div class="pcard"><details id="admChatBox"><summary style="cursor:pointer;font-weight:700;font-size:1.05rem">💬 Чат поддержки <span id="admChatBadge" class="adm-dot" style="display:none;margin-left:6px"></span></summary>
-          <p class="note" style="margin:8px 0">Сообщения пользователей приходят сюда и в Telegram. Ответ появится у человека сразу. <button class="btn btn-outline" style="width:auto;padding:4px 10px;font-size:.78rem;margin-left:6px" onclick="admChatTest()">Проверить Telegram</button> <span id="admChatTestRes" style="display:block;margin-top:6px;font-weight:700"></span></p>
-          <div id="admChatList" style="margin-top:8px"></div>
-          <div id="admChatConv" hidden>
-            <div style="display:flex;gap:8px;align-items:center;margin:8px 0"><button class="btn btn-outline" style="width:auto;padding:6px 12px" onclick="admChatBack()">← К списку</button><b id="admChatWho" style="flex:1;min-width:0"></b><button class="btn btn-outline" style="width:auto;padding:6px 12px" onclick="admChatClose()">Закрыть диалог</button></div>
-            <div id="admChatMsgs" style="display:flex;flex-direction:column;gap:8px;max-height:50vh;min-height:160px;overflow-y:auto;padding:4px 2px"></div>
-            <div style="display:flex;gap:8px;align-items:flex-end;margin-top:8px"><textarea id="admChatInput" rows="2" maxlength="1000" placeholder="Ответ пользователю..." oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,160)+'px'" style="flex:1;max-height:160px;padding:10px;background:var(--bg-color);border:1px solid var(--border-color);border-radius:10px;color:#fff;outline:none;font:inherit;resize:none" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();admChatSend()}"></textarea><button class="btn btn-gold" style="width:auto;padding:10px 16px" onclick="admChatSend()">Отправить</button></div>
-          </div></details></div>
-        <div class="pcard"><details><summary style="cursor:pointer;font-weight:700;font-size:1.05rem">📨 Старые обращения (форма)</summary><div id="adminSupport" style="margin-top:10px"></div></details></div>
-        <div class="pcard"><h4>🎁 Заказы наград</h4><div id="adminOrders"></div></div>
-        <div class="pcard"><h4>📸 Последние отчёты</h4><div id="adminReports"></div></div>
-    </div></div>
+          <p class="note" id="clCodeRes" style="font-weight:700"></p></div></details>
+<details class="adm-sub" id="admRehabBox"><summary><b>Реабилитационные центры</b><i class="adm-ch"></i></summary><div class="adm-sb"><div id="admRehabSlot"></div></div></details></div></details>
+<details class="adm-sec" id="admS-test"><summary><span class="adm-ic">🧪</span><span class="adm-tt"><b>Проверка на себе</b><small>тестовые кнопки, людей не касаются</small></span><span class="adm-bd" data-bd="admS-test" hidden></span><i class="adm-ch"></i></summary><div class="adm-body">
+<details class="adm-sub" id="admT1"><summary><b>Тариф и оплата</b><i class="adm-ch"></i></summary><div class="adm-sb"><div class="rem-row"><button class="btn btn-gold" style="width:auto" onclick="openPayModal('Тест Click (1 день)', 1000)">💳 Тест Click 1 000 сум</button><button class="btn btn-outline" style="width:auto" onclick="adminPlan(30)">Включить мне PRO на 30 дней</button><button class="btn btn-outline" style="width:auto" onclick="adminPlan(0)">Снять мой PRO</button></div>
+<p class="note">Как администратор ты можешь повторять отчёты, колесо, награду за вход и видео без дневных лимитов.</p></div></details>
+<details class="adm-sub" id="trAdminBox"><summary><b>Моё дерево</b><i class="adm-ch"></i></summary><div class="adm-sb"><p class="note">Этапы и увядание твоего дерева, только для проверки. Капли выдаются в разделе «Выдать».</p>
+          
+          <div class="rem-row"><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',1)">Этап 1</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',2)">Этап 2</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',3)">Этап 3</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',4)">Этап 4</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',5)">Этап 5</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('stage',6)">Этап 6</button></div>
+          <div class="rem-row"><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('ripe',0)">Урожай готов</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('harvests',10)">10 урожаев собрано</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('wilt',3)">Увядание 3 дня</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('wilt',7)">Увядание 7 дней</button><button class="btn btn-outline" style="width:auto" onclick="treeAdmin('wilt',0)">Без увядания</button><button class="btn btn-outline" style="width:auto; border-color:#ef4444; color:#f87171" onclick="treeAdmin('reset',0)">Сбросить дерево</button></div>
+          <p class="note" id="trAdmOut"></p></div></details>
+<details class="adm-sub" id="admT3"><summary><b>Мой дракон</b><i class="adm-ch"></i></summary><div class="adm-sb"><p class="note" style="margin-top:0">Этапы, серия и сброс дракона живут на его странице, внизу: «Админ: проверка дракона».</p><button class="btn btn-outline" style="width:auto" onclick="switchTab('pet')">Открыть дракона</button></div></details>
+<details class="adm-sub" id="admT4"><summary><b>Опасное: сброс</b><i class="adm-ch"></i></summary><div class="adm-sb"><p class="note" style="margin-top:0">Обнулит твои искры, отчёты, заказы и тариф, как у нового пользователя.</p><button class="btn btn-outline" style="width:auto; border-color:#ef4444; color:#f87171" onclick="adminReset()">Сбросить мой прогресс</button></div></details></div></details>
+</div></div>
     <div id="tab-partners" class="tab-content"><div class="page-banner">
         <h2 style="text-align:center; margin-bottom:0.4rem;">🎬 Видео партнёров</h2>
         <p style="text-align:center; color: var(--text-secondary); margin-bottom:1.5rem;">Скоро: смотрите ролики наших партнёров и получайте искры.</p>
@@ -2545,7 +2528,8 @@ async function renderAdmin() {
   try {
     const o = await rpc('admin_overview');
     document.getElementById('adminWho').textContent = 'Вы вошли как администратор' + (accountEmail ? ': ' + accountEmail : '');
-    document.getElementById('adminStats').innerHTML = [['Пользователей', o.users], ['Отчётов сегодня', o.reports_today], ['Новых заказов', o.orders_new]].map(x => `<div><div style="font-size:1.6rem;font-weight:800;color:#f6dc9a">${x[1]}</div><div class="note" style="margin:0">${x[0]}</div></div>`).join('');
+    document.getElementById('adminStats').innerHTML = [['Пользователей', o.users, ''], ['Отчётов сегодня', o.reports_today, 'admRep'], ['Новых заказов', o.orders_new, 'admOrd'], ['Ждут ответа', '…', 'admChatBox'], ['Новых отзывов', '…', 'admRev']].map(x => `<button type="button" class="adm-tile" data-go="${x[2]}"><b>${x[1]}</b><small>${x[0]}</small></button>`).join('');
+    window.lcAdmOrders = o.orders_new;
     document.getElementById('adminOrders').innerHTML = o.orders.length ? o.orders.map(r => `<div class="notif-item ${r.status === 'new' ? 'new' : ''}" style="border-radius:8px;margin-bottom:6px;"><b>${esc(r.item)} · ${Number(r.price).toLocaleString('ru-RU')} ⚡</b><p>${esc(r.name || '')} ${esc(r.tg_username ? '@' + r.tg_username : (r.email || ''))} · ${fmtD(r.created_at)}</p>${r.status === 'new' ? `<button class="btn btn-gold" style="width:auto;padding:6px 14px;margin-top:6px" onclick="adminOrderDone(${r.id})">Выдано</button>` : '<small>✅ выдано</small>'}</div>`).join('') : '<p class="note">Заказов пока нет.</p>';
     document.getElementById('adminReports').innerHTML = adminReportsHtml(o.reports || []);
     document.getElementById('adminVips').innerHTML = (o.vips && o.vips.length) ? o.vips.map(v => `<div class="notif-item" style="border-radius:8px;margin-bottom:6px;"><b>${esc(v.name || '')} ${esc(v.tg_username ? '@' + v.tg_username : (v.email || ''))}</b><p>VIP до ${new Date(v.plan_until).toLocaleDateString('ru-RU')}</p></div>`).join('') : '<p class="note">Активных VIP-клиентов пока нет.</p>';
@@ -2589,12 +2573,6 @@ Object.assign(UZ_EXACT, {
   'Эта награда скоро появится.': "Bu sovrin tez orada paydo bo'ladi."
 });
 Object.assign(UZ_EXACT, {"🛡️ Пакет «Свобода»: онлайн": "🛡️ «Ozodlik» paketi: onlayn", "🛡️ Пакет «Свобода+»: личные встречи": "🛡️ «Ozodlik+» paketi: shaxsiy uchrashuvlar", "4 онлайн-сессии по 50 минут": "50 daqiqalik 4 ta onlayn sessiya", "4 личные встречи в Ташкенте": "Toshkentda 4 ta shaxsiy uchrashuv", "≈ 625 000 So'm за сессию вместо 800 000": "Sessiya uchun ≈ 625 000 So'm, 800 000 o'rniga", "≈ 775 000 So'm за встречу вместо 1 000 000": "Uchrashuv uchun ≈ 775 000 So'm, 1 000 000 o'rniga", "Ваша выгода — 500 000 So'm": "Sizning foydangiz — 500 000 So'm", "Пакет Свобода (онлайн)": "«Ozodlik» paketi (onlayn)", "Пакет Свобода+ (личные встречи)": "«Ozodlik+» paketi (shaxsiy uchrashuvlar)"});
-async function adminGrant() {
-  const email = document.getElementById('grantEmail').value.trim(), days = +document.getElementById('grantDays').value, tier = document.getElementById('grantTier').value;
-  if(!email) return alert('Введите email клиента.');
-  try { const r = await rpc('admin_grant_plan', { p_email: email, p_days: days, p_tier: tier }); alert('Готово. ' + tier.toUpperCase() + ' у клиента до ' + new Date(r).toLocaleDateString('ru-RU') + '.'); document.getElementById('grantEmail').value = ''; }
-  catch(e) { alert(errMsg(e)); }
-}
 async function adminCode(d) {
   try {
     const code = await rpc('admin_create_code', { p_days: d, p_tier: document.getElementById('grantTier').value });
@@ -2746,13 +2724,6 @@ function nLoad(){
 }
 setInterval(() => { if(sbUid && document.visibilityState === 'visible') loadUserNotifs(); }, 120000);
 { const _tn = toggleNotifs; toggleNotifs = function(e) { loadUserNotifs(); _tn(e); }; }
-async function adminRevoke() {
-  const email = document.getElementById('grantEmail').value.trim();
-  if(!email) return alert('Введите email клиента.');
-  if(!(await lcConfirm('Забрать платный тариф у ' + email + '?', { danger: true }))) return;
-  try { await rpc('admin_revoke_plan', { p_email: email }); alert('Тариф отключён.'); document.getElementById('grantEmail').value = ''; }
-  catch(e) { alert(errMsg(e)); }
-}
 // ---- статус тарифа во вкладке «Тарифы»
 function syncPlans() {
   const active = userPlan === 'pro' && planUntil > Date.now(), vip = active && planTier === 'vip';
@@ -2931,12 +2902,6 @@ async function claimChannelBonus() {
   if(channelBonus) return alert('Бонус за подписку уже получен.');
   if(!tgLinked) { openModal('tgLinkModal'); mountTgLink(); return; }
   await checkChannelSub();
-}
-async function adminGift() {
-  const email = document.getElementById('giftEmail').value.trim(), pts = +document.getElementById('giftPoints').value, note = document.getElementById('giftNote').value.trim();
-  if(!email || !pts) return alert('Укажите email или @username и количество искр.');
-  try { await rpc('admin_grant_points', { p_email: email, p_points: pts, p_note: note }); alert('Начислено ' + pts + ' искр.'); document.getElementById('giftPoints').value = ''; document.getElementById('giftNote').value = ''; }
-  catch(e) { alert(errMsg(e)); }
 }
 // имя выбранного файла (вместо системной русской подписи)
 function updateFileName() { const f = document.getElementById('reportFile').files[0]; document.getElementById('fileName').textContent = f ? f.name : 'Файл не выбран'; }
@@ -4457,7 +4422,7 @@ window.addEventListener('load', function(){ try { if (typeof sbUid !== 'undefine
 <style>
 body.rehab-norandom .rnd{display:none!important}
 </style>
-<script src="js/main5.js?v=33b9dd40"></script>
+<script src="js/main5.js?v=22525d60"></script>
 <script>
 // ===================== Обновление страницы: остаёмся на той же вкладке =====================
 (function(){
@@ -4794,7 +4759,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 <script id="lcDuo" src="js/lcDuo.js?v=8a932b0c"></script>
 <script id="lcClick" src="js/lcClick.js?v=02839cb3"></script>
 <script id="lcPayUi" src="js/lcPayUi.js?v=3387d82b"></script>
-<script id="lcAdmDrops" src="js/lcAdmDrops.js?v=1a6f13e5"></script>
+<script id="lcAdmin" src="js/lcAdmin.js?v=b59cad1b"></script>
 <script id="lcBooks" src="js/lcBooks.js?v=12b7cee1"></script>
 <script id="lcAvatar" src="js/lcAvatar.js?v=fee325f7"></script>
 <script id="lcFeed" src="js/lcFeed.js?v=a1dc233a"></script>
@@ -5587,13 +5552,6 @@ window.LC_WIN='assets/audio/win.11664b23.mp3';
 })();
 </script>
 <script id="lcGemsAdm">
-async function adminGems(){
-  const email=document.getElementById('gemEmail').value.trim(), n=parseInt(document.getElementById('gemAmount').value,10), note=document.getElementById('gemNote').value.trim();
-  if(!email||!n) return alert('Укажите email или @username и количество самоцветов.');
-  if(!confirm((n>0?'Начислить ':'Списать ')+Math.abs(n)+' самоцветов: '+email+'?')) return;
-  try{ const b=await rpc('admin_grant_gems',{p_email:email,p_gems:n,p_note:note}); alert('Готово. Баланс клиента: '+b+' самоцветов.'); document.getElementById('gemAmount').value=''; document.getElementById('gemNote').value=''; adminGemHistory(); }
-  catch(e){ alert(errMsg(e)); }
-}
 async function adminGemHistory(){
   const o=document.getElementById('gemHist'); if(!o) return;
   try{ const r=await rpc('admin_gem_history'); const K={payment:'оплата',correction:'исправление',buy:'покупка',admin:'тест'};
