@@ -4790,7 +4790,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 
 <script id="lcAI" src="js/lcAI.js?v=4cedc179"></script>
 <script id="lcMind" src="js/lcMind.js?v=41a26bb4"></script>
-<script id="lcGroups" src="js/lcGroups.js?v=2380fe9f"></script>
+<script id="lcGroups" src="js/lcGroups.js?v=e751184b"></script>
 <script id="lcDuo" src="js/lcDuo.js?v=8a932b0c"></script>
 <script id="lcClick" src="js/lcClick.js?v=02839cb3"></script>
 <script id="lcPayUi" src="js/lcPayUi.js?v=3387d82b"></script>
@@ -4875,7 +4875,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
     const k = m[1] + '_title', p = m[1].replace(/\d+$/, '');
     if(p === 'r') return 'health';
     if(p === 'a' || p === 'd' || p === 'b' || p === 'j' || p === 'p' || p === 'o' || p === 'k') return 'work'; // k — «Криптограмотность»
-    if(p === 'm' || p === 'l' || p === 'ie' || p === 'ms') return 'dev';
+    if(p === 'm' || p === 'l' || p === 'ie' || p === 'ms' || p === 't') return 'dev'; // t — «Актёр в жизни»
     let g = null; try { g = chalGroup(k); } catch(e) {}
     if(g === 'B' || g === 'D' || g === 'E') return 'health';
     if(g === 'A' || g === 'C' || g === 'F') return 'dev';
