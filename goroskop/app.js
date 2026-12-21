@@ -230,7 +230,8 @@
   }
 
   /* ---------- профиль ---------- */
-  var ch;
+  var ch, GO = null; // ?go=compat: открыть сразу на совместимости (кнопка в группе «Вдвоём»)
+  try { GO = new URLSearchParams(location.search).get('go'); } catch (e) {}
   function renderProfile() {
     var p = prof;
     ch = H.chart({ y: p.y, m: p.m, d: p.d, hh: p.hh, mm: p.mm, place: placeOf(p) });
@@ -238,6 +239,10 @@
     document.body.dataset.el = el;
     if (SAVE_AFTER) { SAVE_AFTER = false; setTimeout(saveRemote, 0); }
     if (p._sun !== s) { p._sun = s; ls(LS, p); saveRemote(); }
+    // число из C.daily (hseed): по нему главная страница показывает ту же фразу дня в приветствии, не загружая расчёты
+    var hs = ((p.y || 0) * 37 + (p.m || 0) * 31 + (p.d || 0) * 7 + (ch.moon || 0) * 5 + (ch.asc != null ? ch.asc : 6)) % 997;
+    if (p._hs !== hs) { p._hs = hs; ls(LS, p); }
+    if (GO === 'compat') { GO = null; setTimeout(function () { var c = document.getElementById('compCard'); if (c) c.scrollIntoView({ block: 'start' }); }, 350); }
     var nm = p.name ? esc(p.name) + ', ' : '';
     var html = '';
     // герой

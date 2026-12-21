@@ -119,6 +119,10 @@
   #lcGreetCard .lg-live{font-size:.9rem;line-height:1.4;margin:0 0 8px}
   #lcGreetCard .lg-live b{color:#fde68a}
   #lcGreetCard .lg-q{font-size:.84rem;font-style:italic;opacity:.82;border-left:3px solid rgba(255,255,255,.35);padding-left:9px;margin:0}
+  #lcGreetCard .lg-h{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:7px 10px;border:1px solid rgba(255,224,138,.45);border-radius:11px;background:rgba(15,23,42,.28);color:#fff;font:inherit;font-size:.86rem;line-height:1.35;text-align:left;cursor:pointer;min-height:0}
+  #lcGreetCard .lg-h span{flex:1;min-width:0}
+  #lcGreetCard .lg-h b{color:#fde68a}
+  #lcGreetCard .lg-h i{font-style:normal;font-size:1.2rem;opacity:.8}
   #lcGreetCard .lg-act{display:flex;gap:8px;margin-top:11px}
   #lcGreetCard .lg-act button{flex:1;border:0;border-radius:11px;padding:9px 6px;font-weight:700;font-size:.85rem;background:rgba(255,255,255,.95);color:#1e1b4b;cursor:pointer;font-family:inherit;min-height:0}
   #lcGreetCard .lg-act button.o{background:rgba(255,255,255,.16);color:#fff}
@@ -128,6 +132,26 @@
   #lcGreetCard.lg-min b{color:#fde68a}
   @media (min-width:900px){#lcGreetCard{max-width:760px;margin-left:auto;margin-right:auto}}`;
   document.head.appendChild(css);
+
+  // ---- строка гороскопа вместо цитаты дня (тап открывает раздел). Фраза та же, что в «Гороскопе» и в утреннем боте.
+  const SG = [['♈', 'Овен', "Qo'y"], ['♉', 'Телец', 'Buzoq'], ['♊', 'Близнецы', 'Egizaklar'], ['♋', 'Рак', 'Qisqichbaqa'], ['♌', 'Лев', 'Arslon'], ['♍', 'Дева', 'Parizod'], ['♎', 'Весы', 'Tarozi'], ['♏', 'Скорпион', 'Chayon'], ['♐', 'Стрелец', "O'qotar"], ['♑', 'Козерог', "Tog' echkisi"], ['♒', 'Водолей', "Qovg'a"], ['♓', 'Рыбы', 'Baliqlar']];
+  let TH = null, thAsk = 0, srvAsk = 0;
+  const ls = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e) { return null; } };
+  function horoLine(k) {
+    if(k === 'risk' || k === 'away' || L() === 'en') return ''; // серия горит или долго не был: ничего лишнего; раздел есть на русском и узбекском
+    const uz = L() === 'uz', n = Math.floor((Date.now() + 5 * 3600000) / 864e5), p = ls('lc_horo_v1'), sv = ls('lc_horo_srv');
+    const own = p && p._sun >= 0 && p._sun < 12, sun = own ? p._sun : (sv && sv.u === sbUid && sv.s >= 0 ? sv.s : -1);
+    if(sun < 0) {
+      // знак могли ввести на другом устройстве: раз в неделю спрашиваем сервер
+      if(!srvAsk && sbUid && !(sv && sv.u === sbUid && n - sv.n < 7)) { srvAsk = 1; const u = sbUid; rpc('horo_state').then(r => { const s = r && r.profile ? r.profile._sun : null; localStorage.setItem('lc_horo_srv', JSON.stringify({ u: u, n: n, s: s == null ? -1 : s })); render(); }).catch(() => {}); return ''; }
+      return n % 3 === 0 ? '✨ ' + (uz ? 'Burjing va kun energiyasini bil' : 'Узнай свой знак и энергию дня') : '';
+    }
+    const S = SG[sun], head = S[0] + '\uFE0E <b>' + (uz ? S[2] : S[1]) + '</b>', soft = head + (uz ? ': kun energiyasi tayyor' : ': энергия дня готова');
+    if(!own || p._hs == null) return soft;
+    if(!TH) { if(!thAsk) { thAsk = 1; fetch('assets/horo-th.1df5b096.json').then(r => r.ok ? r.json() : null).then(a => { if(a) { TH = a; render(); } }).catch(() => {}); } return soft; }
+    const x = TH[(n * 7 + sun * 11 + p._hs * 3) % TH.length][uz ? 1 : 0]; // формула из HC.daily (goroskop/content.js)
+    return head + ': ' + esc(x.charAt(0).toLowerCase() + x.slice(1));
+  }
 
   const box = document.createElement('div'); box.id = 'lcGreetCard'; box.setAttribute('data-notr', '');
   function mount() {
@@ -169,8 +193,10 @@
     const m = hello.match(/^([\s\S]*?)([!?])?$/);
     const head = (hol && hol.nn) ? hello : m[1] + (nm && m[1].indexOf(',') < 0 ? ', ' + nm : '') + (m[2] || '!');
     const ph = PH[((dn % PH.length) + PH.length) % PH.length];
+    const hl = horoLine(info.k);
     const btns = info.btn.map((a, i) => '<button type="button" data-a="' + a + '"' + (i ? ' class="o"' : '') + '>' + pick(TX[a]) + '</button>').join('');
-    box.innerHTML = '<button type="button" class="lg-x" aria-label="' + pick(TX.close) + '" title="' + pick(TX.close) + '">✕</button><h2>' + head + '</h2><p class="lg-live">' + info.t + '</p><p class="lg-q">«' + esc(pick(ph)) + '»</p><div class="lg-act">' + btns + '</div>';
+    box.innerHTML = '<button type="button" class="lg-x" aria-label="' + pick(TX.close) + '" title="' + pick(TX.close) + '">✕</button><h2>' + head + '</h2><p class="lg-live">' + info.t + '</p>' + (hl ? '<button type="button" class="lg-h"><span>' + hl + '</span><i>›</i></button>' : '<p class="lg-q">«' + esc(pick(ph)) + '»</p>') + '<div class="lg-act">' + btns + '</div>';
+    { const hb = box.querySelector('.lg-h'); if(hb) hb.onclick = () => { try { if(window.ym) ym(window.YM_ID || 0, 'reachGoal', 'horo_greet'); } catch(e) {} lcHoroOpen(); }; }
     box.querySelector('.lg-x').onclick = e => { e.stopPropagation(); hide(); render(); };
     box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a, info));
   }

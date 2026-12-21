@@ -2447,7 +2447,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 
     <script src="js/main0.js?v=1597de14"></script>
 <script src="js/supabase.js?v=a43eae34"></script>
-<script src="js/main1.js?v=4df50367"></script>
+<script src="js/main1.js?v=9af67788"></script>
 
 <script src="js/main2.js?v=1373ef38"></script>
 <script>
@@ -4756,7 +4756,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 <script id="lcAI" src="js/lcAI.js?v=4cedc179"></script>
 <script id="lcMind" src="js/lcMind.js?v=41a26bb4"></script>
 <script id="lcGroups" src="js/lcGroups.js?v=18d19e3e"></script>
-<script id="lcDuo" src="js/lcDuo.js?v=8a932b0c"></script>
+<script id="lcDuo" src="js/lcDuo.js?v=de85c169"></script>
 <script id="lcClick" src="js/lcClick.js?v=02839cb3"></script>
 <script id="lcPayUi" src="js/lcPayUi.js?v=3387d82b"></script>
 <script id="lcAdmin" src="js/lcAdmin.js?v=b59cad1b"></script>
@@ -4768,7 +4768,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 (function(){
   const T = { ru: '🎁 Этап 1 любого челленджа бесплатно · этапы 2 и 3 в PRO', uz: "🎁 Har qanday chellenjning 1-bosqichi bepul · 2 va 3-bosqichlar PRO'da", en: '🎁 Stage 1 of every challenge is free · stages 2 and 3 in PRO' };
   const GR = ['A', 'B', 'C', 'D', 'E', 'F'];
-  const IDS = ['grpX', 'grpAI', 'grpMind', 'grp_actor', 'grp_money', 'grp_biz', 'grp_job', 'grp_pro', 'grp_office', 'grpL'];
+  const IDS = ['grpX', 'grpAI', 'grpMind', 'grp_actor', 'grp_duo', 'grp_duo18', 'grp_money', 'grp_biz', 'grp_job', 'grp_pro', 'grp_office', 'grpL'];
   const TL = { ru: '🎁 Уровень 1 любого языка бесплатно · уровни 2 и 3 в PRO', uz: "🎁 Har qanday tilning 1-darajasi bepul · 2 va 3-darajalar PRO'da", en: '🎁 Level 1 of every language is free · levels 2 and 3 in PRO' };
   const lm = () => { try { return langMode(); } catch(e) { return 'ru'; } };
   function grpEl(g){
@@ -5053,7 +5053,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 })();
 </script>
 
-<script id="lcGreet" src="js/lcGreet.js?v=bd3f30ed"></script>
+<script id="lcGreet" src="js/lcGreet.js?v=609f24a4"></script>
 
 <script id="lcUpd">
 // ===== Обновление главной: свежая версия пришла в фоне (sw.js v5) =====
@@ -6174,7 +6174,7 @@ async function dropChallenge(k) {
 <script id="lcStages">
 // ===================== Этапы 2 и 3 для всех челленджей: этап 1 бесплатно, этапы 2–3 в PRO, следующий этап после прохождения предыдущего =====================
 (function(){
-  const FILES = ["assets/stages/stg-c-aware.8ee29d27.json", "assets/stages/stg-c-conf.ee1c5a91.json", "assets/stages/stg-c-disc.c1763286.json", "assets/stages/stg-c-health.091c3f22.json", "assets/stages/stg-c-intel.e8c1612e.json", "assets/stages/stg-c-strength.064d3207.json", "assets/stages/stg-g-biz.f7f11fa9.json", "assets/stages/stg-g-biz2.da129806.json", "assets/stages/stg-g-job.0f745b96.json", "assets/stages/stg-g-job2.dc86340d.json", "assets/stages/stg-g-mind.ddeeb9ff.json", "assets/stages/stg-g-mind2.a5ade687.json", "assets/stages/stg-g-money.88adfd45.json", "assets/stages/stg-g-money2.9ae08b90.json", "assets/stages/stg-g-office.b1b52ba4.json", "assets/stages/stg-g-pro.24fa64a7.json", "assets/stages/stg-g-crypto.eceb3472.json", "assets/stages/stg-g-actor.e0014d9f.json", "assets/stages/stg-g-actor2.7fe35f29.json"];
+  const FILES = ["assets/stages/stg-c-aware.8ee29d27.json", "assets/stages/stg-c-conf.ee1c5a91.json", "assets/stages/stg-c-disc.c1763286.json", "assets/stages/stg-c-health.091c3f22.json", "assets/stages/stg-c-intel.e8c1612e.json", "assets/stages/stg-c-strength.064d3207.json", "assets/stages/stg-g-biz.f7f11fa9.json", "assets/stages/stg-g-biz2.da129806.json", "assets/stages/stg-g-job.0f745b96.json", "assets/stages/stg-g-job2.dc86340d.json", "assets/stages/stg-g-mind.ddeeb9ff.json", "assets/stages/stg-g-mind2.a5ade687.json", "assets/stages/stg-g-money.88adfd45.json", "assets/stages/stg-g-money2.9ae08b90.json", "assets/stages/stg-g-office.b1b52ba4.json", "assets/stages/stg-g-pro.24fa64a7.json", "assets/stages/stg-g-crypto.eceb3472.json", "assets/stages/stg-g-actor.e0014d9f.json", "assets/stages/stg-g-actor2.7fe35f29.json", "assets/stages/stg-g-duo.b204596c.json", "assets/stages/stg-g-duo2.a40d4123.json", "assets/stages/stg-g-duo18.40c22c88.json"];
   const ST = {}, BY = {}; // ST[stageKey] = data; BY[baseKey] = [stage2Key, stage3Key]
   const lm = () => { try { return langMode(); } catch(e) { return 'ru'; } };
   const li = m => ({ ru: 0, uz: 1, en: 2 })[m] || 0;
@@ -6251,6 +6251,7 @@ async function dropChallenge(k) {
       if(box.dataset.h !== html) { box.dataset.h = html; box.innerHTML = html; }
     });
   }
+  window.lcStgInject = inject; // группы, которые перерисовывают карточки (lcDuo.js), сразу возвращают полоску этапов
   window.lcStageOpen = function(k){
     const t = TR();
     if(CH_OF[k]) { const c = CH_OF[k], n = c.indexOf(k) + 1;
@@ -6491,6 +6492,16 @@ window.lcHoroOpen = function(){ window.__lcLeaving = true; var l = 'ru'; try { l
     if (p && p._sun >= 0 && p._sun < 12) el.innerHTML = (uz ? 'Burjing: <b style="color:#ffe08a">' : 'Твой знак: <b style="color:#ffe08a">') + N[p._sun][uz ? 1 : 0] + '</b>' + (uz ? ' · kun energiyasi tayyor' : ' · энергия дня готова');
     else el.textContent = uz ? 'Burjing, natal karta va kun energiyasi.' : 'Твой знак, натальная карта и энергия дня.';
   }
+  // гость не видит карточку приветствия, поэтому для него «Гороскоп» стоит выше: сразу под кнопками, перед «Первыми шагами»
+  try { var st = document.createElement('style'); st.textContent = '#horoHome.horo-g{margin:1.2rem 0!important;text-align:left}#horoHome.horo-g .exp-hero{padding:14px;gap:12px;margin:0;flex-wrap:nowrap}#horoHome.horo-g img{width:68px;height:68px;flex:none}#horoHome.horo-g p{margin:0!important;max-width:none}#horoHome.horo-g .btn{padding:8px 16px;min-height:0}'; document.head.appendChild(st); } catch(e) {}
+  var sec = document.getElementById('horoHome'), mark = null;
+  function place(){
+    var onb = document.getElementById('onbCard'); if (!sec || !onb) return;
+    var guest = true; try { guest = !user && !Object.keys(localStorage).some(function(k){ return /^sb-.*-auth-token$/.test(k); }); } catch(e) {}
+    if (guest && !mark) { mark = document.createComment('horoHome'); sec.parentNode.insertBefore(mark, sec); onb.parentNode.insertBefore(sec, onb); sec.classList.add('horo-g'); }
+    else if (!guest && mark) { mark.parentNode.insertBefore(sec, mark); mark.remove(); mark = null; sec.classList.remove('horo-g'); }
+  }
+  place(); setInterval(place, 2000);
   line(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) line(); });
   { var _tg = window.toggleLanguage; if (typeof _tg === 'function') window.toggleLanguage = function(){ var r = _tg.apply(this, arguments); setTimeout(line, 180); return r; }; }
   { var _sl = window.setLang; if (typeof _sl === 'function') window.setLang = function(){ var r = _sl.apply(this, arguments); setTimeout(line, 180); return r; }; }
