@@ -89,7 +89,6 @@
     else if(b.ready){bo.innerHTML='<button type="button" class="pt-g pt-gold pt-pulse" onclick="petBonus()">'+IC('gift')+' Забрать бонус +'+b.amount+' '+IC('bolt')+'</button>'}
     else{bo.innerHTML='<p class="pt-note">Сдай отчёт сегодня, и дракон подарит +'+b.amount+' '+IC('bolt')+'</p>'}
     // имя
-    $('petRenRow').style.display=hatched?'flex':'none';
     if(hatched){$('petRenBtn').disabled=false;$('petRenN').textContent=(typeof isAdmin!=='undefined'&&isAdmin)?'':'Стоит 1000 самоцветов'}
     // реплика
     var msg;
@@ -108,18 +107,21 @@
 
   var heatSel=null;
   function heatPacks(){var st=S,left=st.heat_cap-st.heat,p=[25,100,300].filter(function(n){return n<left});p.push(left);return p}
-  /* Аккордеон «Купить тепло за самоцветы». Виден всегда, пока есть дракон: взрослому (тепло на потолке) вместо пачек показываем пояснение, а не прячем раздел. */
+  /* Кнопка «Купить тепло» стоит рядом со «Сменить имя», пачки раскрываются под ней. Взрослому дракону (тепло на потолке) кнопку не прячем, а поясняем внутри. */
+  var heatOpen=false;
+  window.petHeatToggle=function(){heatOpen=!heatOpen;renderHeatBuy()};
   function renderHeatBuy(){
-    var el=$('petHeat');if(!el)return;
-    var st=S;if(!st||!isUser()||st.heat==null||st.heat_cap==null||!st.heat_price){el.style.display='none';el.innerHTML='';return}
-    el.style.display='';
-    if(!$('petHeatAcc'))el.innerHTML='<details class="pt-hacc" id="petHeatAcc"><summary><span class="pt-hico">'+HI+'</span><span class="pt-htt"><b>Купить тепло</b><small id="petHeatSub"></small></span><i class="pt-hch" aria-hidden="true"></i></summary><div class="pt-hbody" id="petHeatBody"></div></details>';
+    var el=$('petHeat'),btn=$('petHeatBtn');if(!el||!btn)return;
+    var st=S,can=!!(st&&isUser()&&st.heat!=null&&st.heat_cap!=null&&st.heat_price),hat=!!(st&&st.hatched);
+    btn.style.display=can?'':'none';$('petRenBtn').style.display=hat?'':'none';$('petRenN').style.display=hat?'block':'none';
+    $('petMiniRow').style.display=can||hat?'':'none';
+    if(!can)heatOpen=false;
+    btn.setAttribute('aria-expanded',heatOpen);el.style.display=heatOpen?'':'none';
+    if(!can){el.innerHTML='';return}
     if(st.heat>=st.heat_cap){
-      $('petHeatSub').textContent='Дракон уже взрослый';
-      $('petHeatBody').innerHTML='<p class="pt-note">'+(st.stage>=6?'Дракон легендарный: тепло ему больше не нужно.':'Тепла дракону уже хватает, покупать больше не нужно. До «Легендарного» его ведут дни с отчётами.')+'</p>';
+      el.innerHTML='<div class="pt-hbody"><p class="pt-note">'+(st.stage>=6?'Дракон легендарный: тепло ему больше не нужно.':'Тепла дракону уже хватает, покупать больше не нужно. До «Легендарного» его ведут дни с отчётами.')+'</p></div>';
       return}
-    $('petHeatSub').textContent='За самоцветы';
-    if(!$('petHeatList'))$('petHeatBody').innerHTML='<div class="pt-hinfo"><div id="petHeatRate" class="pt-hrate"></div><div id="petHeatBal" class="pt-note"></div></div><div id="petHeatList" class="pt-hgrid"></div><div id="petHeatSum" class="pt-hsum"></div><button type="button" class="pt-g pt-gold" id="petHeatGo">Купить</button><button type="button" class="pt-g pt-gold" id="petHeatMore" style="display:none" onclick="petGemsInfo()">Пополнить самоцветы</button><p class="pt-note">Тепло ускоряет рост дракона. Облики открываются у взрослого дракона.</p>';
+    if(!$('petHeatList'))el.innerHTML='<div class="pt-hbody"><div class="pt-hinfo"><div id="petHeatRate" class="pt-hrate"></div><div id="petHeatBal" class="pt-note"></div></div><div id="petHeatList" class="pt-hgrid"></div><button type="button" class="pt-g pt-gold" id="petHeatGo">Купить</button><button type="button" class="pt-g pt-gold" id="petHeatMore" style="display:none" onclick="petGemsInfo()">Пополнить самоцветы</button></div>';
     fillHeat();
   }
   var heatBusy=false;
@@ -131,13 +133,12 @@
     var L=$('petHeatList');L.innerHTML='';
     packs.forEach(function(n){var cost=n*pr,poor=cost>gems,b=document.createElement('button');b.type='button';
       b.className='pt-hopt pt-htile'+(heatSel===n?' pt-hsel':'')+(poor?' pt-hpoor':'');b.setAttribute('aria-pressed',heatSel===n);
-      b.innerHTML='<span class="pt-hln pt-hbig"><b>+'+fmt(n)+'</b>'+HI+'</span><span class="pt-hln">'+GEM+'<span>'+fmt(cost)+'</span></span>'+(poor?'<small>Не хватает</small>':n===left?'<small>До взрослого</small>':'');
+      b.innerHTML='<b>+'+fmt(n)+'</b><span class="pt-hln">'+GEM+'<span>'+fmt(cost)+'</span></span>';
       b.onclick=function(){if(heatBusy)return;if(poor){toast('Не хватает самоцветов.');return}heatSel=n;fillHeat()};
       L.appendChild(b)});
     var go=$('petHeatGo'),more=$('petHeatMore');
-    if(heatSel==null){go.style.display='none';more.style.display='';$('petHeatSum').innerHTML=''}
+    if(heatSel==null){go.style.display='none';more.style.display='';}
     else{go.style.display='';more.style.display='none';go.disabled=heatBusy;
-      $('petHeatSum').innerHTML='<span class="pt-hln">'+fmt(st.heat)+HI+'</span><span>→</span><span class="pt-hln">'+fmt(st.heat+heatSel)+' / '+fmt(st.heat_cap)+'</span>';
       go.innerHTML='<span>Купить</span> · '+GEM+' '+fmt(heatSel*pr);
       go.onclick=function(){var n=heatSel,was=S.heat;if(n==null||heatBusy)return;heatBusy=true;go.disabled=true;
         rpc('pet_buy_heat',{p_n:n}).then(function(r){heatSel=null;setTimeout(function(){heatBusy=false;if($('petHeatGo'))$('petHeatGo').disabled=false},1500); /* пауза: второй тап подряд не купит ещё одну пачку */
@@ -312,8 +313,8 @@ try{(function(){
   Object.assign(UZ_EXACT,UZX);Object.assign(EN_EXACT,ENX);
   Object.assign(UZ_EXACT,{"Мои активные челленджи":"Mening faol chellenjlarim","🏆 Пройден":"🏆 Yakunlangan","Мои челленджи":"Mening chellenjlarim","Пока нет активных челленджей. Выбери один — и дракон будет расти быстрее.":"Hozircha faol chellenjlar yo'q. Birini tanla — ajdaho tezroq o'sadi.","Выбрать челлендж":"Chellenj tanlash","Все челленджи":"Barcha chellenjlar","Сдать отчёт":"Hisobot topshirish","✅ Отчёт сдан":"✅ Hisobot topshirilgan","Зелья для дракона":"Ajdaho uchun eliksirlar","Хранитель привычек":"Odatlar qo'riqchisi","Защищай логово и расти вместе с драконом":"Uyani himoya qil va ajdaho bilan birga o'sib bor","Откроется, когда дракон вылупится":"Ajdaho tuxumdan chiqqanda ochiladi","Игра откроется, когда дракон вылупится":"O'yin ajdaho tuxumdan chiqqanda ochiladi"});
   Object.assign(EN_EXACT,{"Мои активные челленджи":"My active challenges","🏆 Пройден":"🏆 Completed","Мои челленджи":"My challenges","Пока нет активных челленджей. Выбери один — и дракон будет расти быстрее.":"No active challenges yet. Pick one and your dragon will grow faster.","Выбрать челлендж":"Choose a challenge","Все челленджи":"All challenges","Сдать отчёт":"Submit report","✅ Отчёт сдан":"✅ Report submitted","Хранитель привычек":"Habit Guardian","Защищай логово и расти вместе с драконом":"Defend the lair and grow with your dragon","Откроется, когда дракон вылупится":"Opens when your dragon hatches","Игра откроется, когда дракон вылупится":"The game opens when your dragon hatches"});
-  Object.assign(UZ_EXACT,{"За самоцветы":"Marjonlar evaziga","Дракон уже взрослый":"Ajdaho allaqachon katta","Облики открываются у взрослого дракона.":"Ko'rinishlar katta ajdahoda ochiladi.","Дракон легендарный: тепло ему больше не нужно.":"Ajdaho afsonaviy: unga endi iliqlik kerak emas.","Тепла дракону уже хватает, покупать больше не нужно. До «Легендарного» его ведут дни с отчётами.":"Ajdahoga iliqlik yetarli, boshqa sotib olish shart emas. «Afsonaviy» bosqichiga hisobotli kunlar olib boradi."});
-  Object.assign(EN_EXACT,{"За самоцветы":"With gems","Дракон уже взрослый":"Your dragon is an adult","Облики открываются у взрослого дракона.":"Looks unlock when the dragon is an adult.","Дракон легендарный: тепло ему больше не нужно.":"Your dragon is legendary: it needs no more warmth.","Тепла дракону уже хватает, покупать больше не нужно. До «Легендарного» его ведут дни с отчётами.":"Your dragon has enough warmth, no need to buy more. Days with reports lead it to “Legendary”."});
+  Object.assign(UZ_EXACT,{"Дракон уже взрослый":"Ajdaho allaqachon katta","Облики открываются у взрослого дракона.":"Ko'rinishlar katta ajdahoda ochiladi.","Дракон легендарный: тепло ему больше не нужно.":"Ajdaho afsonaviy: unga endi iliqlik kerak emas.","Тепла дракону уже хватает, покупать больше не нужно. До «Легендарного» его ведут дни с отчётами.":"Ajdahoga iliqlik yetarli, boshqa sotib olish shart emas. «Afsonaviy» bosqichiga hisobotli kunlar olib boradi."});
+  Object.assign(EN_EXACT,{"Дракон уже взрослый":"Your dragon is an adult","Облики открываются у взрослого дракона.":"Looks unlock when the dragon is an adult.","Дракон легендарный: тепло ему больше не нужно.":"Your dragon is legendary: it needs no more warmth.","Тепла дракону уже хватает, покупать больше не нужно. До «Легендарного» его ведут дни с отчётами.":"Your dragon has enough warmth, no need to buy more. Days with reports lead it to “Legendary”."});
   function L(){return (typeof langMode==='function')?langMode():'ru'}
   function T(s){var m=L()==='uz'?UZX:ENX;return m[s]||s}
   var MOEN={'января':'January','февраля':'February','марта':'March','апреля':'April','мая':'May','июня':'June','июля':'July','августа':'August','сентября':'September','октября':'October','ноября':'November','декабря':'December'};

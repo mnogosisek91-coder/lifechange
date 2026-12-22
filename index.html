@@ -774,26 +774,25 @@
 :is(#tab-pet,#petModals) .pt-grid.pt-big .pt-item .pt-pv img.pt-flp{width:auto;height:100%;max-height:100%;object-fit:contain}
 :is(#tab-pet,#petModals) .pt-grid.pt-big .pt-item .pt-pv:has(.pt-flp){aspect-ratio:16/6;background:radial-gradient(ellipse at 50% 60%,#2a2870,#0f172a);border-radius:10px}
 :is(#tab-pet,#petModals) .pt-modal{position:fixed;inset:0;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:200100;backdrop-filter:blur(3px)}
-#tab-pet .pt-hacc{border:1.5px solid rgba(245,184,46,.55);border-radius:14px;background:linear-gradient(135deg,rgba(44,32,98,.75),rgba(33,24,80,.75));overflow:hidden}
-#tab-pet .pt-hacc[open]{border-color:#f5b82e;box-shadow:0 0 18px rgba(245,184,46,.14)}
-#tab-pet .pt-hacc>summary{list-style:none;display:flex;align-items:center;gap:11px;padding:11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#tab-pet .pt-hacc>summary::-webkit-details-marker{display:none}
-#tab-pet .pt-hico{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(245,184,46,.14);border:1px solid rgba(245,184,46,.4)}
-#tab-pet .pt-hico .pt-heat{height:22px;margin:0}
-#tab-pet .pt-htt{flex:1;min-width:0}
-#tab-pet .pt-htt b{display:block;color:#fcd98a;font-size:.95rem;line-height:1.25}
-#tab-pet .pt-htt small{display:block;color:var(--pmut);font-size:.76rem;margin-top:2px}
-#tab-pet .pt-hch{flex:none;width:9px;height:9px;margin:0 4px 4px 0;border-right:2.5px solid #fcd98a;border-bottom:2.5px solid #fcd98a;transform:rotate(45deg);transition:transform .2s}
-#tab-pet .pt-hacc[open] .pt-hch{transform:rotate(225deg);margin:4px 4px 0 0}
-#tab-pet .pt-hbody{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid rgba(245,184,46,.22)}
-#tab-pet .pt-hgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#tab-pet .pt-hopt.pt-htile{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:11px 8px;text-align:center;min-height:82px}
-#tab-pet .pt-htile:last-child:nth-child(odd){grid-column:1/-1}
-#tab-pet .pt-htile .pt-hbig b{font-size:1.15rem;color:#fcd98a}
-#tab-pet .pt-htile small{margin:0}
-#tab-pet button.pt-htile.pt-hsel:hover:not(:disabled){border-color:#f5b82e;background:linear-gradient(135deg,#3a1c6e,#2a1457)}
-#tab-pet .pt-hrate .pt-heat{margin:0}
-#tab-pet .pt-hbody>.pt-gold{width:100%}
+#tab-pet .pt-mini{display:flex;gap:6px;margin-top:8px}
+#tab-pet .pt-mini button{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:7px 4px;font-size:.74rem;line-height:1.15}
+#tab-pet .pt-mini .ic,#tab-pet .pt-mini .pt-heat{width:auto;height:15px;margin:0;flex:none}
+#tab-pet .pt-hch{flex:none;width:6px;height:6px;margin:-3px 0 0 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+#tab-pet [aria-expanded=true] .pt-hch{transform:rotate(225deg);margin-top:3px}
+#tab-pet #petHeat{margin-top:6px;padding:8px;border:1px solid rgba(245,184,46,.35);border-radius:10px;background:rgba(33,24,80,.45)}
+#tab-pet .pt-hbody{display:flex;flex-direction:column;gap:6px}
+#tab-pet .pt-hbody .pt-hinfo{font-size:.74rem;color:var(--pmut);flex-wrap:nowrap}
+#tab-pet .pt-hbody .pt-hrate{padding:0;border:0;background:none;font-size:.74rem;gap:4px}
+#tab-pet .pt-hbody .pt-note{font-size:.74rem}
+#tab-pet #petHeat .pt-heat,#tab-pet #petHeat .ic{width:auto;height:13px;margin:0;vertical-align:-2px}
+#tab-pet .pt-hgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#tab-pet button.pt-htile{padding:6px 7px;border-width:1px;border-radius:8px;font-size:.76rem;gap:4px;min-width:0}
+#tab-pet button.pt-htile .pt-hln{gap:3px}
+#tab-pet button.pt-htile b{font-size:.8rem;color:#fcd98a}
+#tab-pet button.pt-htile.pt-hsel,#tab-pet button.pt-htile.pt-hsel:hover:not(:disabled){border-color:#f5b82e;background:linear-gradient(135deg,#3a1c6e,#2a1457);box-shadow:none}
+#tab-pet .pt-hbody>.pt-gold{width:100%;padding:7px 8px;font-size:.8rem}
+@media (max-width:370px){#tab-pet .pt-mini button{font-size:.68rem;gap:3px;padding:7px 2px}#tab-pet button.pt-htile{padding:6px 4px;font-size:.68rem;gap:2px}#tab-pet button.pt-htile b{font-size:.72rem}}
+@media (max-width:340px){#tab-pet .pt-hgrid{grid-template-columns:1fr}}
 :is(#tab-pet,#petModals) .pt-hinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 :is(#tab-pet,#petModals) .pt-hrate{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(245,184,46,.1);border:1px solid rgba(245,184,46,.35);color:#fcd98a;font-weight:700;font-size:.85rem}
 :is(#tab-pet,#petModals) .pt-hlist{display:flex;flex-direction:column;gap:8px}
@@ -2024,14 +2023,14 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
                     <div class="pt-note" id="petStg"></div>
                     <div class="pt-bar"><i id="petBarI"></i></div>
                     <div class="pt-note" id="petBarT"></div>
-                    <div class="pt-note" id="petToday" style="margin-top:4px"></div><div id="petHeat" style="display:none;margin-top:10px"></div>
+                    <div class="pt-note" id="petToday" style="margin-top:4px"></div>
                     <div class="pt-row" style="margin-top:10px">
                         <button class="pt-g pt-gold pt-pulse" id="petHatchBtn" type="button" style="display:none" onclick="petOpenHatch()"><img class="ic" src="assets/pet/ic-egg.ed86cdf0.webp" alt=""> Вылупить!</button>
                         <button class="pt-g" id="petRepBtn" type="button" onclick="switchTab('challenges')"><img class="ic" src="assets/pet/ic-pencil.7298fdb5.webp" alt=""> Сдать отчёт</button>
                         <button class="pt-a" id="petChkBtn" type="button" onclick="petCheckin()"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Чек-ин</button>
                     </div>
                     <div id="petBonus" style="margin-top:10px"></div>
-                    <div class="pt-row" id="petRenRow" style="margin-top:8px;align-items:center;display:none"><button type="button" id="petRenBtn" style="padding:6px 10px;font-size:.8rem" onclick="petOpenRename()"><img class="ic" src="assets/pet/ic-pencil.7298fdb5.webp" alt=""> Сменить имя</button><span class="pt-note" id="petRenN"></span></div>
+                    <div class="pt-mini" id="petMiniRow" style="display:none"><button type="button" id="petHeatBtn" aria-expanded="false" aria-controls="petHeat" onclick="petHeatToggle()"><img class="pt-heat" src="assets/pet/pet-heat.caa69889.webp" alt=""><span>Купить тепло</span><i class="pt-hch" aria-hidden="true"></i></button><button type="button" id="petRenBtn" onclick="petOpenRename()"><img class="ic" src="assets/pet/ic-pencil.7298fdb5.webp" alt=""><span>Сменить имя</span></button></div><span class="pt-note" id="petRenN" style="display:block;margin-top:4px;text-align:right;font-size:.72rem"></span><div id="petHeat" style="display:none"></div>
                 </div>
                 <div class="pt-card pt-gamec pt-g2"><img src="game/flask.webp" alt="" width="46" height="46" style="flex:none;border-radius:12px"><div style="flex:1"><h4 class="pt-h4">Зелья для дракона</h4><p class="pt-note" id="petGameSub">Сегодня: <img class="pt-heat" src="assets/pet/pet-heat.caa69889.webp" alt="Тепло"> 0/3 &nbsp;<img class="ic" src="assets/pet/ic-gem.3cc672d8.webp" alt="Самоцветы"> 0/3</p></div><button class="pt-g pt-gold" id="petGameBtn" type="button" onclick="petGameOpen()">Играть</button></div>
                 <div class="pt-card pt-gamec pt-g2" id="petGuardCard"><img src="game/logo.webp" alt="" width="46" height="46" style="flex:none;border-radius:12px"><div style="flex:1"><h4 class="pt-h4">Хранитель привычек</h4><p class="pt-note" id="petGuardSub" style="white-space:normal;line-height:1.25">Защищай логово и расти вместе с драконом</p></div><button class="pt-g pt-gold" id="petGuardBtn" type="button" onclick="petGuardOpen()">Играть</button></div>
@@ -5562,7 +5561,7 @@ async function adminGemHistory(){
   }catch(e){ o.textContent=errMsg(e); }
 }
 </script>
-<script id="lcPet" src="js/lcPet.js?v=d394cba1"></script>
+<script id="lcPet" src="js/lcPet.js?v=a888b82a"></script>
 <script id="lcFunAchv">
 (function(){
   var A=[["dr_hatch", "🥚", "Вылупился!", "Вылупите своего дракона", "hatched", 1, 20], ["dr_st4", "🐉", "Подросший дракон", "Вырастите дракона до этапа «Подросток»", "dstage", 4, 30], ["dr_st5", "🔥", "Взрослый дракон", "Вырастите дракона до взрослого", "dstage", 5, 80], ["dr_st6", "👑", "Легендарный дракон", "Вырастите легендарного дракона", "dstage", 6, 500], ["dr_bonus7", "🎁", "Щедрый дракон", "Заберите бонус дракона 7 раз", "bonus", 7, 40], ["dr_bonus30", "💝", "Друг дракона", "Заберите бонус дракона 30 раз", "bonus", 30, 150], ["dr_buy1", "🧣", "Первая обновка", "Купите первую вещь для дракона", "buys", 1, 20], ["dr_skin1", "👘", "Новый облик", "Купите облик для легендарного дракона", "skins", 1, 100], ["js_run1", "🚀", "Первый прыжок", "Сыграйте в «Искрамэн: вверх!» первый раз", "runs", 1, 10], ["js_run20", "🌌", "Космический прыгун", "Сыграйте в «Искрамэн: вверх!» 20 раз", "runs", 20, 30], ["js_run100", "🛰️", "Покоритель орбиты", "Сыграйте в «Искрамэн: вверх!» 100 раз", "runs", 100, 100], ["js_spark100", "⚡", "Сборщик искр", "Соберите 100 искр в «Искрамэн»", "jsparks", 100, 20], ["js_spark1000", "🌟", "Искровой магнат", "Соберите 1000 искр в «Искрамэн»", "jsparks", 1000, 120], ["js_h1000", "🪐", "Выше облаков", "Наберите 1000 очков за одну игру в «Искрамэн»", "jbest", 1000, 40], ["js_h3000", "☄️", "К звёздам", "Наберите 3000 очков за одну игру в «Искрамэн»", "jbest", 3000, 150], ["js_days7", "📅", "Постоянный игрок", "Играйте в «Искрамэн» 7 разных дней", "jdays", 7, 50], ["gm_first", "🧪", "Первое зелье", "Пройдите первый этап «Зелий для дракона»", "gtotal", 1, 10], ["gm_day3", "⚗️", "Алхимик дня", "Пройдите все три этапа обычного режима за один день", "gday3", 1, 30], ["gm_exp", "🔮", "Мастер зелий", "Пройдите все три этапа эксперта за один день", "gexp", 1, 80], ["gm_s7", "📅", "Неделя у котла", "Проходите этапы «Зелий для дракона» 7 дней подряд", "gstreak", 7, 50], ["gm_s30", "🏆", "Месяц алхимии", "Проходите этапы «Зелий для дракона» 30 дней подряд", "gstreak", 30, 200], ["gm_100", "🧙", "Сто зелий", "Пройдите 100 этапов в «Зельях для дракона»", "gtotal", 100, 150]], S=null, busy=false, tmr=null;
