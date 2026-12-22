@@ -774,9 +774,26 @@
 :is(#tab-pet,#petModals) .pt-grid.pt-big .pt-item .pt-pv img.pt-flp{width:auto;height:100%;max-height:100%;object-fit:contain}
 :is(#tab-pet,#petModals) .pt-grid.pt-big .pt-item .pt-pv:has(.pt-flp){aspect-ratio:16/6;background:radial-gradient(ellipse at 50% 60%,#2a2870,#0f172a);border-radius:10px}
 :is(#tab-pet,#petModals) .pt-modal{position:fixed;inset:0;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:200100;backdrop-filter:blur(3px)}
-:is(#tab-pet,#petModals) .pt-heatpill{display:inline-flex;align-items:center;gap:6px;margin:0 auto;padding:7px 14px;border-radius:999px;border:1.5px solid #f5b82e;background:linear-gradient(135deg,#2c2062,#211850);color:#fcd98a;font-weight:700;font-size:.88rem;cursor:pointer}
-:is(#tab-pet,#petModals) #petHeat{text-align:center}
-:is(#tab-pet,#petModals) .pt-heatpill .pt-heat{width:16px;height:auto}
+#tab-pet .pt-hacc{border:1.5px solid rgba(245,184,46,.55);border-radius:14px;background:linear-gradient(135deg,rgba(44,32,98,.75),rgba(33,24,80,.75));overflow:hidden}
+#tab-pet .pt-hacc[open]{border-color:#f5b82e;box-shadow:0 0 18px rgba(245,184,46,.14)}
+#tab-pet .pt-hacc>summary{list-style:none;display:flex;align-items:center;gap:11px;padding:11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tab-pet .pt-hacc>summary::-webkit-details-marker{display:none}
+#tab-pet .pt-hico{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(245,184,46,.14);border:1px solid rgba(245,184,46,.4)}
+#tab-pet .pt-hico .pt-heat{height:22px;margin:0}
+#tab-pet .pt-htt{flex:1;min-width:0}
+#tab-pet .pt-htt b{display:block;color:#fcd98a;font-size:.95rem;line-height:1.25}
+#tab-pet .pt-htt small{display:block;color:var(--pmut);font-size:.76rem;margin-top:2px}
+#tab-pet .pt-hch{flex:none;width:9px;height:9px;margin:0 4px 4px 0;border-right:2.5px solid #fcd98a;border-bottom:2.5px solid #fcd98a;transform:rotate(45deg);transition:transform .2s}
+#tab-pet .pt-hacc[open] .pt-hch{transform:rotate(225deg);margin:4px 4px 0 0}
+#tab-pet .pt-hbody{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid rgba(245,184,46,.22)}
+#tab-pet .pt-hgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tab-pet .pt-hopt.pt-htile{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:11px 8px;text-align:center;min-height:82px}
+#tab-pet .pt-htile:last-child:nth-child(odd){grid-column:1/-1}
+#tab-pet .pt-htile .pt-hbig b{font-size:1.15rem;color:#fcd98a}
+#tab-pet .pt-htile small{margin:0}
+#tab-pet button.pt-htile.pt-hsel:hover:not(:disabled){border-color:#f5b82e;background:linear-gradient(135deg,#3a1c6e,#2a1457)}
+#tab-pet .pt-hrate .pt-heat{margin:0}
+#tab-pet .pt-hbody>.pt-gold{width:100%}
 :is(#tab-pet,#petModals) .pt-hinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 :is(#tab-pet,#petModals) .pt-hrate{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(245,184,46,.1);border:1px solid rgba(245,184,46,.35);color:#fcd98a;font-weight:700;font-size:.85rem}
 :is(#tab-pet,#petModals) .pt-hlist{display:flex;flex-direction:column;gap:8px}
@@ -2030,7 +2047,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
                         <li><svg class="ic" aria-hidden="true"><use href="#i-fire"/></svg><span>Серия 7+ дней: +1 в день, 30+ дней: +2 в день</span></li>
                         <li><svg class="ic" aria-hidden="true"><use href="#i-fire"/></svg><span>Мини-игра «Зелья для дракона»: +1 за каждый из трёх этапов</span></li>
                     </ul>
-                    <p class="pt-note">Максимум 15 тепла в день (10 за дела, 3 за мини-игру и 2 за «Хранитель привычек»). Дракон никогда не болеет и не откатывается назад: если долго не заходить, он только заскучает. Легендарным он становится, когда наберётся 300 дней с отчётами (не обязательно подряд).</p>
+                    <p class="pt-note">Максимум 13 тепла в день (10 за дела и 3 за мини-игру «Зелья для дракона»). Дракон никогда не болеет и не откатывается назад: если долго не заходить, он только заскучает. Легендарным он становится, когда наберётся 300 дней с отчётами (не обязательно подряд).</p>
                 </div>
                 <details class="pt-card" id="petAdm" style="display:none"><summary>Админ: проверка дракона</summary>
                     <p class="pt-note" style="margin:10px 0 6px">Этап:</p>
@@ -2203,16 +2220,6 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
             <div class="pt-prev" id="petBuyPv"></div>
             <p class="pt-note" id="petBuyN"></p>
             <div class="pt-row"><button type="button" class="pt-g pt-gold" style="flex:1" id="petBuyGo">Купить</button><button type="button" onclick="petCloseM('petBuyM')">Отмена</button></div>
-        </div></div>
-        <div class="pt-modal" id="petHeatM"><div class="pt-mbox pt-heatbox">
-            <h2>Купить тепло</h2>
-            <p class="pt-note">Тепло ускоряет рост дракона. Облики открываются у взрослого дракона.</p>
-            <div class="pt-hinfo"><div id="petHeatRate" class="pt-hrate"></div><div id="petHeatBal" class="pt-note"></div></div>
-            <div id="petHeatList" class="pt-hlist"></div>
-            <div id="petHeatSum" class="pt-hsum"></div>
-            <button type="button" class="pt-g pt-gold" id="petHeatGo" style="width:100%">Купить</button>
-            <button type="button" class="pt-g pt-gold" id="petHeatMore" style="width:100%;display:none" onclick="petCloseM('petHeatM');petGemsInfo()">Пополнить самоцветы</button>
-            <button type="button" onclick="petCloseM('petHeatM')">Отмена</button>
         </div></div>
         <div class="pt-modal" id="petGemM"><div class="pt-mbox">
             <h2>Самоцветы <img class="ic" src="assets/pet/ic-gem.3cc672d8.webp" alt=""></h2>
@@ -5555,7 +5562,7 @@ async function adminGemHistory(){
   }catch(e){ o.textContent=errMsg(e); }
 }
 </script>
-<script id="lcPet" src="js/lcPet.js?v=dff14468"></script>
+<script id="lcPet" src="js/lcPet.js?v=d394cba1"></script>
 <script id="lcFunAchv">
 (function(){
   var A=[["dr_hatch", "🥚", "Вылупился!", "Вылупите своего дракона", "hatched", 1, 20], ["dr_st4", "🐉", "Подросший дракон", "Вырастите дракона до этапа «Подросток»", "dstage", 4, 30], ["dr_st5", "🔥", "Взрослый дракон", "Вырастите дракона до взрослого", "dstage", 5, 80], ["dr_st6", "👑", "Легендарный дракон", "Вырастите легендарного дракона", "dstage", 6, 500], ["dr_bonus7", "🎁", "Щедрый дракон", "Заберите бонус дракона 7 раз", "bonus", 7, 40], ["dr_bonus30", "💝", "Друг дракона", "Заберите бонус дракона 30 раз", "bonus", 30, 150], ["dr_buy1", "🧣", "Первая обновка", "Купите первую вещь для дракона", "buys", 1, 20], ["dr_skin1", "👘", "Новый облик", "Купите облик для легендарного дракона", "skins", 1, 100], ["js_run1", "🚀", "Первый прыжок", "Сыграйте в «Искрамэн: вверх!» первый раз", "runs", 1, 10], ["js_run20", "🌌", "Космический прыгун", "Сыграйте в «Искрамэн: вверх!» 20 раз", "runs", 20, 30], ["js_run100", "🛰️", "Покоритель орбиты", "Сыграйте в «Искрамэн: вверх!» 100 раз", "runs", 100, 100], ["js_spark100", "⚡", "Сборщик искр", "Соберите 100 искр в «Искрамэн»", "jsparks", 100, 20], ["js_spark1000", "🌟", "Искровой магнат", "Соберите 1000 искр в «Искрамэн»", "jsparks", 1000, 120], ["js_h1000", "🪐", "Выше облаков", "Наберите 1000 очков за одну игру в «Искрамэн»", "jbest", 1000, 40], ["js_h3000", "☄️", "К звёздам", "Наберите 3000 очков за одну игру в «Искрамэн»", "jbest", 3000, 150], ["js_days7", "📅", "Постоянный игрок", "Играйте в «Искрамэн» 7 разных дней", "jdays", 7, 50], ["gm_first", "🧪", "Первое зелье", "Пройдите первый этап «Зелий для дракона»", "gtotal", 1, 10], ["gm_day3", "⚗️", "Алхимик дня", "Пройдите все три этапа обычного режима за один день", "gday3", 1, 30], ["gm_exp", "🔮", "Мастер зелий", "Пройдите все три этапа эксперта за один день", "gexp", 1, 80], ["gm_s7", "📅", "Неделя у котла", "Проходите этапы «Зелий для дракона» 7 дней подряд", "gstreak", 7, 50], ["gm_s30", "🏆", "Месяц алхимии", "Проходите этапы «Зелий для дракона» 30 дней подряд", "gstreak", 30, 200], ["gm_100", "🧙", "Сто зелий", "Пройдите 100 этапов в «Зельях для дракона»", "gtotal", 100, 150]], S=null, busy=false, tmr=null;
