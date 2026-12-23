@@ -45,21 +45,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #fbbf24;outline-offset:2p
     uz: { load: 'Sertifikat tekshirilmoqda…', ok: '✓ Sertifikat haqiqiy', by: function(n, d){ return (n ? n + ', ' : '') + d + ' kuni berilgan'; }, no: "Bunday sertifikat yo'q", noS: 'Havolani tekshiring yoki QR-kodni qayta skanerlang.', err: "Tekshirib bo'lmadi", errS: "Server bilan aloqa yo'q. Sahifani yangilang.", go: "Shu chellenjdan o'tish", go2: "LifeChange'ni ochish", n: "Sertifikat chellenjning barcha hisobotlari lifechange.uz saytida topshirilgan va qabul qilinganini tasdiqlaydi. Bu ta'lim to'g'risidagi hujjat emas." },
     en: { load: 'Checking the certificate…', ok: '✓ This certificate is genuine', by: function(n, d){ return (n ? n + ', ' : '') + 'issued ' + d; }, no: 'No such certificate', noS: 'Check the link or scan the QR code again.', err: 'Could not check', errS: 'No connection to the server. Refresh the page.', go: 'Take the same challenge', go2: 'Open LifeChange', n: 'The certificate confirms that every report of the challenge was submitted and accepted on lifechange.uz. It is not an education document.' }
   };
-  var q = new URLSearchParams(location.search), code = (q.get('c') || '').toLowerCase(), lang = q.get('lang'), st = 'load', C = null, TT = {}, run = 0;
+  var q = new URLSearchParams(location.search), full = (q.get('c') || '').toLowerCase(), code = full.slice(0, 16), ref = /^[0-9a-f]{24}$/.test(full) ? full.slice(16) : '', lang = q.get('lang'), st = 'load', C = null, TT = {}, run = 0;
   if(!T[lang]) lang = /^uz/i.test(navigator.language) ? 'uz' : /^(ru|be|kk|ky|tg|uk)/i.test(navigator.language) ? 'ru' : /^en/i.test(navigator.language) ? 'en' : 'ru';
   var $ = function(i){ return document.getElementById(i); };
   function show(){
     var t = T[lang], my = ++run; document.documentElement.lang = lang; document.querySelectorAll('nav button').forEach(function(b){ b.className = b.dataset.l === lang ? 'on' : ''; });
     $('h').textContent = t[st]; $('h').className = st === 'ok' ? 'ok' : ''; $('n').textContent = st === 'ok' ? t.n : '';
     $('s').textContent = st === 'ok' ? t.by(C.name, C.on.split('-').reverse().join('.')) : st === 'no' ? t.noS : st === 'err' ? t.errS : '';
-    $('go').hidden = st === 'load'; $('go').textContent = C && C.k ? t.go : t.go2; $('go').href = C && C.k ? '/?ch=' + C.k.replace(/s[23]_title$/, '_title') : '/';
+    $('go').hidden = st === 'load'; $('go').textContent = C && C.k ? t.go : t.go2; $('go').href = '/?' + (C && C.k ? 'ch=' + C.k.replace(/s[23]_title$/, '_title') + '&' : '') + (ref ? 'ref=' + ref + '&' : '') + 'src=cert';
     if(st !== 'ok') { $('pic').hidden = true; return; }
     var ti = C.k ? ((TT[C.t === 'k' ? C.k + '*' : C.k] || [])[{ ru: 0, uz: 1, en: 2 }[lang]] || '') : '';
-    lcCertDraw.draw({ t: C.t, name: C.name || ' ', title: ti, d: C.d, p: C.p, on: C.on, no: C.no, code: code }, { lang: lang, scale: 1.25 }).then(function(cv){ if(my !== run) return; $('pic').src = cv.toDataURL('image/png'); $('pic').alt = t.ok; $('pic').hidden = false; }).catch(function(){});
+    lcCertDraw.draw({ t: C.t, name: C.name || ' ', title: ti, d: C.d, p: C.p, on: C.on, no: C.no, code: full }, { lang: lang, scale: 1.25 }).then(function(cv){ if(my !== run) return; $('pic').src = cv.toDataURL('image/png'); $('pic').alt = t.ok; $('pic').hidden = false; }).catch(function(){});
   }
   document.querySelector('nav').onclick = function(e){ if(e.target.dataset.l) { lang = e.target.dataset.l; show(); } };
   show();
-  if(!/^[0-9a-f]{16}$/.test(code)) { st = 'no'; show(); return; }
+  if(!/^[0-9a-f]{16}([0-9a-f]{8})?$/.test(full)) { st = 'no'; show(); return; }
   Promise.all([fetch(URL_, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }) }).then(function(r){ if(!r.ok) throw 0; return r.json(); }), fetch(TITLES).then(function(r){ return r.json(); }).catch(function(){ return {}; })])
     .then(function(r){ C = r[0]; TT = r[1]; st = C ? 'ok' : 'no'; show(); }).catch(function(){ st = 'err'; show(); });
 })();

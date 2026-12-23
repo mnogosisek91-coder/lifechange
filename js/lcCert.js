@@ -33,7 +33,9 @@
     return s;
   }
   // на самом сертификате «Восстановление» и 18+ подписываются нейтрально
-  const data = c => ({ t: c.t, name: S && S.name, title: priv(c.k) ? '' : title(c.k, c.t), d: c.d, p: c.p, on: c.on, no: c.no, code: c.c });
+  // код в ссылке: 16 знаков сертификата + 8 знаков реферального кода владельца (кроме «Восстановления» и 18+): за друга, пришедшего по QR, искры идут владельцу
+  const link = c => { let r = ''; try { r = !priv(c.k) && user && /^[a-f0-9]{8}$/.test(user.code) ? user.code : ''; } catch(e) {} return c.c + r; };
+  const data = c => ({ t: c.t, name: S && S.name, title: priv(c.k) ? '' : title(c.k, c.t), d: c.d, p: c.p, on: c.on, no: c.no, code: link(c) });
 
   try { const st = document.createElement('style'); st.textContent =
     '#ctProg{display:flex;gap:12px;align-items:center;width:100%;margin:0 0 14px;padding:10px 12px;border:1px solid rgba(251,191,36,.35);border-radius:14px;background:rgba(251,191,36,.06);color:inherit;font:inherit;text-align:left;cursor:pointer}' +
@@ -84,7 +86,7 @@
       const save = () => { const a = document.createElement('a'); a.href = v.url; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); };
       dl.onclick = save;
       sh.onclick = async () => { const file = new File([v.blob], fn, { type: 'image/png' });
-        if(navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: t.txt + ': https://lifechange.uz/sertifikat/?c=' + c.c }); } catch(e) { if(!e || e.name !== 'AbortError') save(); } } else save(); };
+        if(navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: t.txt + ': https://lifechange.uz/sertifikat/?c=' + link(c) }); } catch(e) { if(!e || e.name !== 'AbortError') save(); } } else save(); };
       paint(v, data(c));
     };
     if(S.name) return buttons();
