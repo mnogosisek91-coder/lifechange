@@ -7,11 +7,11 @@ window.lcCertDraw = (function(){
               g: ['#fff3c4', '#ecc25a', '#b8862b', '#5a3c08', 1031], k: ['#fff3c4', '#e5b84e', '#a87a24', '#543806', 1028] };
   const dRu = (n, a) => { const x = n % 10, y = n % 100; return a[(x === 1 && y !== 11) ? 0 : (x >= 2 && x <= 4 && (y < 12 || y > 14)) ? 1 : 2]; };
   const T = {
-    ru: { h: 'СЕРТИФИКАТ', h2: 'ДИСЦИПЛИНЫ', to: 'Награждается', for: 'за полное прохождение челленджа', neutral: 'Личная победа', you: 'Твоё имя', lv: { b: 'БРОНЗОВЫЙ УРОВЕНЬ', s: 'СЕРЕБРЯНЫЙ УРОВЕНЬ', g: 'ЗОЛОТОЙ УРОВЕНЬ', k: 'ЧЁРНЫЙ УРОВЕНЬ · ВЫСШИЙ' },
+    ru: { h: 'СЕРТИФИКАТ', h2: 'ДИСЦИПЛИНЫ', to: 'Награждается', for: 'за полное прохождение челленджа', neutral: 'Личная победа', you: 'Твоё имя', lv: { b: 'КОГОТЬ ДРАКОНА', s: 'ВЗГЛЯД ДРАКОНА', g: 'ЛИК ДРАКОНА', k: 'ДРАКОН' },
           line: n => n + ' ' + dRu(n, ['день', 'дня', 'дней']) + ', ' + n + ' ' + dRu(n, ['отчёт', 'отчёта', 'отчётов']) + ' из ' + n, all: n => 'Все 3 этапа, ' + n + ' ' + dRu(n, ['день', 'дня', 'дней']), day: n => dRu(n, ['ДЕНЬ', 'ДНЯ', 'ДНЕЙ']), date: 'Дата', chk: 'Проверить', pf: ['БЕЗ ЕДИНОГО', 'ПРОПУСКА'] },
-    uz: { h: 'SERTIFIKAT', h2: 'INTIZOM', to: 'Taqdim etiladi', for: "chellenjni to'liq yakunlagani uchun", neutral: "Shaxsiy g'alaba", you: 'Ismingiz', lv: { b: 'BRONZA DARAJA', s: 'KUMUSH DARAJA', g: 'OLTIN DARAJA', k: 'QORA DARAJA · ENG YUQORI' },
+    uz: { h: 'SERTIFIKAT', h2: 'INTIZOM', to: 'Taqdim etiladi', for: "chellenjni to'liq yakunlagani uchun", neutral: "Shaxsiy g'alaba", you: 'Ismingiz', lv: { b: "AJDAHO TIRNOG'I", s: 'AJDAHO NIGOHI', g: 'AJDAHO CHEHRASI', k: 'AJDAHO' },
           line: n => n + ' kun, ' + n + ' ta hisobot', all: n => 'Barcha 3 bosqich, ' + n + ' kun', day: () => 'KUN', date: 'Sana', chk: 'Tekshirish', pf: ['BIROR KUN', 'QOLDIRMAY'] },
-    en: { h: 'CERTIFICATE', h2: 'OF DISCIPLINE', to: 'Awarded to', for: 'for completing the challenge', neutral: 'A personal victory', you: 'Your name', lv: { b: 'BRONZE LEVEL', s: 'SILVER LEVEL', g: 'GOLD LEVEL', k: 'BLACK LEVEL · HIGHEST' },
+    en: { h: 'CERTIFICATE', h2: 'OF DISCIPLINE', to: 'Awarded to', for: 'for completing the challenge', neutral: 'A personal victory', you: 'Your name', lv: { b: "DRAGON'S CLAW", s: "DRAGON'S GAZE", g: "DRAGON'S FACE", k: 'THE DRAGON' },
           line: n => n + ' days, ' + n + ' of ' + n + ' reports', all: n => 'All 3 stages, ' + n + ' days', day: () => 'DAYS', date: 'Date', chk: 'Verify', pf: ['WITHOUT', 'A MISS'] }
   };
   const tier = d => d >= 30 ? 'g' : d >= 21 ? 's' : 'b';

@@ -5,15 +5,15 @@
   const pl = (n, a) => { const x = n % 10, y = n % 100; return a[(x === 1 && y !== 11) ? 0 : (x >= 2 && x <= 4 && (y < 12 || y > 14)) ? 1 : 2]; };
   const T = {
     ru: { shelf: 'Мои сертификаты', cnt: n => n + ' ' + pl(n, ['сертификат', 'сертификата', 'сертификатов']), empty: 'Пройди любой челлендж до конца и получи именной сертификат.', first: 'Получи первый', of: (a, b) => a + ' из ' + b, all3: 'все 3 этапа',
-          lv: { b: 'бронзовый', s: 'серебряный', g: 'золотой', k: 'чёрный' }, hint: (n, l) => 'За ' + n + ' ' + pl(n, ['день', 'дня', 'дней']) + ': ' + l + ' сертификат', got: 'Сертификат получен', open: 'Открыть',
+          lv: { b: 'Коготь дракона', s: 'Взгляд дракона', g: 'Лик дракона', k: 'Дракон' }, mt: { b: 'бронза', s: 'серебро', g: 'золото', k: 'чёрный' }, hint: (n, l, m) => 'За ' + n + ' ' + pl(n, ['день', 'дня', 'дней']) + ': сертификат «' + l + '», ' + m, got: 'Сертификат получен', open: 'Открыть',
           left: n => 'До сертификата ' + n + ' ' + pl(n, ['отчёт', 'отчёта', 'отчётов']), sub: 'С каждым отчётом он ярче. Нажми, чтобы рассмотреть.', done: 'Сертификат твой!', newT: 'Твой сертификат!', newM: n => 'И ещё ' + n + ' на полке в профиле', pvT: 'Так он будет выглядеть', pvS: n => 'Осталось ' + n + ' ' + pl(n, ['отчёт', 'отчёта', 'отчётов']),
           nameL: 'Как написать имя в сертификате?', nameP: 'Имя и фамилия', nameH: 'Вписывается один раз, потом не меняется. Имя увидит тот, кому ты покажешь сертификат. Можно указать псевдоним.', nameB: 'Вписать имя', nameQ: n => 'Вписать «' + n + '»? Поменять потом нельзя.', nameE: 'Только буквы, от 2 до 32 символов, без мата и слов «админ», «LifeChange».', dl: 'Скачать', sh: 'Поделиться', close: 'Закрыть', err: 'Не получилось. Проверь интернет и попробуй ещё раз.', txt: 'Мой сертификат дисциплины LifeChange', wait: 'Готовим сертификат…' },
     uz: { shelf: 'Sertifikatlarim', cnt: n => n + ' ta sertifikat', empty: "Istalgan chellenjni oxirigacha o'ting va nomingizga sertifikat oling.", first: 'Birinchisini oling', of: (a, b) => b + ' dan ' + a, all3: 'barcha 3 bosqich',
-          lv: { b: 'bronza', s: 'kumush', g: 'oltin', k: 'qora' }, hint: (n, l) => n + ' kun uchun: ' + l + ' sertifikat', got: 'Sertifikat olindi', open: 'Ochish',
+          lv: { b: "Ajdaho tirnog'i", s: 'Ajdaho nigohi', g: 'Ajdaho chehrasi', k: 'Ajdaho' }, mt: { b: 'bronza', s: 'kumush', g: 'oltin', k: 'qora' }, hint: (n, l, m) => n + ' kun uchun: «' + l + '» sertifikati, ' + m, got: 'Sertifikat olindi', open: 'Ochish',
           left: n => 'Sertifikatgacha ' + n + ' ta hisobot', sub: "Har bir hisobot bilan u yorqinroq bo'ladi. Ko'rish uchun bosing.", done: 'Sertifikat sizniki!', newT: 'Sizning sertifikatingiz!', newM: n => 'Profildagi javonda yana ' + n + ' ta', pvT: "U shunday ko'rinadi", pvS: n => n + ' ta hisobot qoldi',
           nameL: 'Sertifikatda ismingiz qanday yozilsin?', nameP: 'Ism va familiya', nameH: "Bir marta yoziladi, keyin o'zgarmaydi. Ismni sertifikatni ko'rsatgan odamingiz ko'radi. Taxallus ham mumkin.", nameB: 'Ismni yozish', nameQ: n => '«' + n + "» deb yozilsinmi? Keyin o'zgartirib bo'lmaydi.", nameE: "Faqat harflar, 2 dan 32 belgigacha, so'kinishsiz va «admin», «LifeChange» so'zlarisiz.", dl: 'Yuklab olish', sh: 'Ulashish', close: 'Yopish', err: "Bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.", txt: 'LifeChange intizom sertifikatim', wait: 'Sertifikat tayyorlanmoqda…' },
     en: { shelf: 'My certificates', cnt: n => n + (n === 1 ? ' certificate' : ' certificates'), empty: 'Finish any challenge and get a certificate with your name.', first: 'Get your first', of: (a, b) => a + ' of ' + b, all3: 'all 3 stages',
-          lv: { b: 'bronze', s: 'silver', g: 'gold', k: 'black' }, hint: (n, l) => n + ' days: ' + l + ' certificate', got: 'Certificate earned', open: 'Open',
+          lv: { b: "Dragon's Claw", s: "Dragon's Gaze", g: "Dragon's Face", k: 'The Dragon' }, mt: { b: 'bronze', s: 'silver', g: 'gold', k: 'black' }, hint: (n, l, m) => n + ' days: «' + l + '» certificate, ' + m, got: 'Certificate earned', open: 'Open',
           left: n => n + (n === 1 ? ' report' : ' reports') + ' to your certificate', sub: 'It gets brighter with every report. Tap to take a look.', done: 'The certificate is yours!', newT: 'Your certificate!', newM: n => 'And ' + n + ' more on your profile shelf', pvT: 'This is how it will look', pvS: n => n + (n === 1 ? ' report' : ' reports') + ' to go',
           nameL: 'What name goes on the certificate?', nameP: 'First and last name', nameH: 'You can enter it once, it cannot be changed later. Anyone you show the certificate to will see it. A nickname is fine.', nameB: 'Add my name', nameQ: n => 'Use «' + n + '»? It cannot be changed later.', nameE: 'Letters only, 2 to 32 characters, no swearing and no «admin», «LifeChange».', dl: 'Download', sh: 'Share', close: 'Close', err: 'That did not work. Check your connection and try again.', txt: 'My LifeChange certificate of discipline', wait: 'Preparing the certificate…' }
   };
@@ -75,7 +75,7 @@
     document.body.appendChild(el); document.addEventListener('keydown', onKey); return V = { el, n: 0, url: null, blob: null, form: false };
   }
   function openCert(c, o){
-    o = o || {}; const t = TR(), v = shell(o.fresh ? t.newT : (priv(c.k) ? D.T[lm()].neutral : title(c.k, c.t)), o.more ? t.newM(o.more) : t.lv[c.t] + ', ' + (c.t === 'k' ? t.all3 : t.of(c.d, c.d)), o.fresh ? 'new' : '');
+    o = o || {}; const t = TR(), v = shell(o.fresh ? t.newT : (priv(c.k) ? D.T[lm()].neutral : title(c.k, c.t)), o.more ? t.newM(o.more) : t.lv[c.t] + ', ' + t.mt[c.t] + ', ' + (c.t === 'k' ? t.all3 : t.of(c.d, c.d)), o.fresh ? 'new' : '');
     const f = v.el.querySelector('.ct-f');
     const buttons = () => {
       v.form = false; v.el.classList.remove('name');
@@ -118,7 +118,7 @@
     let b = document.getElementById('ctProg'); if(!k || !CHALLENGES[k]) { if(b) b.style.display = 'none'; return; }
     if(!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'ctProg'; b.setAttribute('data-notr', ''); b.setAttribute('data-noic', ''); b.onclick = () => window.lcCertTap(currentChallenge); h.insertAdjacentElement('afterend', b); }
     const t = TR(), N = daysOf(k), n = rep(k), q = n / N, tr = D.tier(N);
-    b.style.display = ''; b.innerHTML = pic(tr, q) + '<span><b>' + esc(q >= 1 ? t.done : t.left(N - n)) + '</b><small>' + esc(q >= 1 ? t.open : t.hint(N, t.lv[tr]) + '. ' + t.sub) + '</small><span class="ct-bar" style="display:block"><i style="width:' + Math.round(q * 100) + '%"></i></span></span>';
+    b.style.display = ''; b.innerHTML = pic(tr, q) + '<span><b>' + esc(q >= 1 ? t.done : t.left(N - n)) + '</b><small>' + esc(q >= 1 ? t.open : t.hint(N, t.lv[tr], t.mt[tr]) + '. ' + t.sub) + '</small><span class="ct-bar" style="display:block"><i style="width:' + Math.round(q * 100) + '%"></i></span></span>';
   }
   try { const _o = openChallengeModal; openChallengeModal = function(){ const r = _o.apply(this, arguments); strip(); return r; }; } catch(e) {}
 
@@ -131,7 +131,7 @@
     tab.querySelectorAll('details.grp[open] .card').forEach(card => {
       const b = card.querySelector('[onclick*="openChallengeModal("]'), f = card.querySelector('[data-stk]'), m = b ? /openChallengeModal\('([a-z0-9_]+)'\)/.exec(b.getAttribute('onclick') || '') : (f ? [0, f.getAttribute('data-stk')] : null);
       if(!m || !m[1] || !CHALLENGES[m[1]]) return; const k = m[1], N = daysOf(k), tr = D.tier(N), c = own(k);
-      const html = '<img src="' + D.thumb(tr) + '" alt="" loading="lazy"><span>' + esc(c ? t.got : t.hint(N, t.lv[tr])) + '</span>', key = k + (c ? 1 : 0) + html;
+      const html = '<img src="' + D.thumb(tr) + '" alt="" loading="lazy"><span>' + esc(c ? t.got : t.hint(N, t.lv[tr], t.mt[tr])) + '</span>', key = k + (c ? 1 : 0) + html;
       let e = card.querySelector(':scope > .ct-hint'); if(!e) { e = document.createElement('div'); e.setAttribute('data-notr', ''); e.setAttribute('data-noic', ''); const st = card.querySelector(':scope > .lc-stg'); card.insertBefore(e, st || null); }
       if(e.dataset.h !== key) { e.dataset.h = key; e.className = 'ct-hint' + (c ? ' on' : ''); e.innerHTML = html; e.onclick = c ? (ev => { ev.stopPropagation(); window.lcCertTap(k); }) : null; }
     });
@@ -148,7 +148,7 @@
     const name = k => title(k) || D.T[lm()].neutral;
     el.style.display = '';
     el.innerHTML = '<h4>' + esc(t.shelf) + (certs.length ? ' <span class="note">' + certs.length + '</span>' : '') + '</h4>' +
-      (certs.length || act.length ? '<div class="ct-row">' + certs.map(c => '<button type="button" class="ct-it" onclick="lcCertOpen(' + c.no + ')">' + pic(c.t, 1, c.d) + '<span class="ct-t">' + esc(title(c.k, c.t) || name(c.k)) + '</span><span class="ct-s">' + esc(c.t === 'k' ? t.all3 : t.lv[c.t]) + '</span></button>').join('') +
+      (certs.length || act.length ? '<div class="ct-row">' + certs.map(c => '<button type="button" class="ct-it" onclick="lcCertOpen(' + c.no + ')">' + pic(c.t, 1, c.d) + '<span class="ct-t">' + esc(title(c.k, c.t) || name(c.k)) + '</span><span class="ct-s">' + esc(t.lv[c.t]) + '</span></button>').join('') +
         act.map(k => { const N = daysOf(k), n = rep(k); return '<button type="button" class="ct-it off" onclick="lcCertTap(\'' + k + '\')">' + pic(D.tier(N), n / N * .85) + '<span class="ct-t">' + esc(name(k)) + '</span><span class="ct-s">' + esc(t.of(n, N)) + '</span></button>'; }).join('') + '</div>'
       : '<div class="ct-none">' + pic('b', 0) + '<div><p class="note" style="margin:0 0 10px">' + esc(t.empty) + '</p><button type="button" class="btn btn-gold" style="width:auto" onclick="switchTab(\'challenges\')">' + esc(t.first) + '</button></div></div>');
   }

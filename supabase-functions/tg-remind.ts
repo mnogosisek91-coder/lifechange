@@ -26,9 +26,9 @@ function db(path: string, init: RequestInit = {}) {
 }
 
 type Cert = { user_id: string; tg_id: number; cert_left: number; tier: 'b' | 's' | 'g'; done_today: boolean }
-const CERT_RU = { b: 'бронзового', s: 'серебряного', g: 'золотого' }, CERT_UZ = { b: 'Bronza', s: 'Kumush', g: 'Oltin' }
-const certRu = (c: Cert) => `📜 До ${CERT_RU[c.tier]} сертификата: <b>${c.cert_left} ${c.cert_left === 1 ? 'отчёт' : 'отчёта'}</b>.`
-const certUz = (c: Cert) => `📜 ${CERT_UZ[c.tier]} sertifikatgacha: <b>${c.cert_left} ta hisobot</b>.`
+const CERT_RU = { b: 'Коготь дракона', s: 'Взгляд дракона', g: 'Лик дракона' }, CERT_UZ = { b: 'Ajdaho tirnog\'i', s: 'Ajdaho nigohi', g: 'Ajdaho chehrasi' }
+const certRu = (c: Cert) => `📜 До сертификата «${CERT_RU[c.tier]}»: <b>${c.cert_left} ${c.cert_left === 1 ? 'отчёт' : 'отчёта'}</b>.`
+const certUz = (c: Cert) => `📜 «${CERT_UZ[c.tier]}» sertifikatigacha: <b>${c.cert_left} ta hisobot</b>.`
 
 // отчёт сегодня уже сдан, а до сертификата осталось ровно 3: одно радостное сообщение
 function certText(c: Cert) {
