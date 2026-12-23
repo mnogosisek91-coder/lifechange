@@ -1146,6 +1146,13 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
                 <p style="color: var(--text-secondary); font-size:0.9rem; line-height:1.5;">Выше только звёзды. До 40 искр в день.</p>
                 <button class="btn lc-gold3d" style="width:auto; margin-top:8px;" onclick="event.stopPropagation();switchTab('jumper')">Играть</button>
             </div></div></section>
+        <section style="margin-top:2rem;" id="durakHome"><div class="exp-hero" style="border-color:#a855f7; cursor:pointer;" onclick="lcDurakOpen()">
+            <img src="durak/icon.webp?v=1" alt="" width="96" height="96" loading="lazy" style="border-radius:20px">
+            <div style="flex:1;min-width:0;">
+                <h3 style="margin:0 0 4px;">Дурак против Лени</h3>
+                <p style="color: var(--text-secondary); font-size:0.9rem; line-height:1.5;">Обыграй ленивца в карты. Проигравший отжимается.</p>
+                <button class="btn btn-gold" style="width:auto; margin-top:8px;" onclick="event.stopPropagation();lcDurakOpen()">Играть</button>
+            </div></div></section>
         <section style="margin-top:2rem;"><div class="exp-hero" style="border-color: var(--gold-color);">
             <img class="exp-img" alt="Кистевой эспандер LifeChange">
             <div>
@@ -1171,13 +1178,6 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
                     <a class="btn btn-outline" style="width:auto; text-decoration:none; display:inline-flex; align-items:center; gap:8px;" href="https://www.youtube.com/@lifechange_uz" target="_blank" rel="noopener" onclick="try{track('youtube_click')}catch(e){}"><svg width="20" height="18" viewBox="0 0 28 20" aria-hidden="true" style="flex:none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.8-4.5z" fill="#fff"/></svg>YouTube: @lifechange_uz</a>
                     <a class="btn btn-outline" style="width:auto; text-decoration:none; display:inline-flex; align-items:center; gap:8px;" href="mailto:lifechangee@mail.ru"><svg class="ic" style="width:22px;height:22px" aria-hidden="true"><use href="#i-mail"/></svg>lifechangee@mail.ru</a>
                 </div>
-            </div></div></section>
-        <section style="margin-top:2rem;" id="durakHome"><div class="exp-hero" style="border-color:#a855f7; cursor:pointer;" onclick="lcDurakOpen()">
-            <img src="durak/icon.webp?v=1" alt="" width="96" height="96" loading="lazy" style="border-radius:20px">
-            <div style="flex:1;min-width:0;">
-                <h3 style="margin:0 0 4px;">Дурак против Лени</h3>
-                <p style="color: var(--text-secondary); font-size:0.9rem; line-height:1.5;">Обыграй ленивца в карты. Проигравший отжимается.</p>
-                <button class="btn btn-gold" style="width:auto; margin-top:8px;" onclick="event.stopPropagation();lcDurakOpen()">Играть</button>
             </div></div></section>
         </div>
 
@@ -2180,11 +2180,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <span class="close-modal" onclick="closeModal('gamesModal')">&times;</span>
         <h3 style="margin-bottom:1rem;">Игры LifeChange</h3>
         <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="gm-row" onclick="lcDurakOpen()"><img class="gm-ic" src="durak/icon.webp?v=1" alt="" width="48" height="48" loading="lazy"><span class="gm-t"><b>Дурак против Лени</b><span>Проигравший отжимается</span></span><span class="gm-go">▶</span></button>
-            <button class="gm-row" onclick="closeModal('gamesModal'); switchTab('jumper')"><span class="gm-ic jm nvi-game"></span><span class="gm-t"><b>Искрамэн</b><span>Прыгай и собирай искры</span></span><span class="gm-go">▶</span></button>
-            <button class="gm-row" onclick="closeModal('gamesModal'); petGameOpen()"><img class="gm-ic" src="game/flask.webp" alt="" width="48" height="48"><span class="gm-t"><b>Зелья для дракона</b><span>Вари зелья и грей дракона</span></span><span class="gm-go">▶</span></button>
-            <button class="gm-row" onclick="closeModal('gamesModal'); openMatch3()"><span class="gm-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="gm-t"><b>Собери искры</b><span>Три в ряд: капли для дерева</span></span><span class="gm-go">▶</span></button>
             <button class="gm-row" onclick="petGuardOpen()"><img class="gm-ic" src="game/logo.webp" alt="" width="48" height="48"><span class="gm-t"><b>Хранитель привычек</b><span>Защищай логово, расти с драконом</span></span><span class="gm-go">▶</span></button>
+            <button class="gm-row" onclick="closeModal('gamesModal'); openMatch3()"><span class="gm-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="gm-t"><b>Собери искры</b><span>Три в ряд: капли для дерева</span></span><span class="gm-go">▶</span></button>
+            <button class="gm-row" onclick="closeModal('gamesModal'); petGameOpen()"><img class="gm-ic" src="game/flask.webp" alt="" width="48" height="48"><span class="gm-t"><b>Зелья для дракона</b><span>Вари зелья и грей дракона</span></span><span class="gm-go">▶</span></button>
+            <button class="gm-row" onclick="closeModal('gamesModal'); switchTab('jumper')"><span class="gm-ic jm nvi-game"></span><span class="gm-t"><b>Искрамэн</b><span>Прыгай и собирай искры</span></span><span class="gm-go">▶</span></button>
+            <button class="gm-row" onclick="lcDurakOpen()"><img class="gm-ic" src="durak/icon.webp?v=1" alt="" width="48" height="48" loading="lazy"><span class="gm-t"><b>Дурак против Лени</b><span>Проигравший отжимается</span></span><span class="gm-go">▶</span></button>
         </div>
     </div></div>
     <div class="modal" id="moreModal"><div class="modal-content" style="max-width:380px;">
