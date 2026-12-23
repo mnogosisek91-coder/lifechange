@@ -58,5 +58,13 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  e.waitUntil(clients.matchAll({ type: 'window' }).then(list => { for (const c of list) { if ('focus' in c) return c.focus(); } return clients.openWindow((e.notification.data && e.notification.data.url) || './'); }));
+  const url = (e.notification.data && e.notification.data.url) || './', deep = url !== './'; // deep: зов в игру, открываем именно эту страницу
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(async list => {
+    for (const c of list) {
+      if (!('focus' in c)) continue;
+      if (!deep) return c.focus();
+      try { const f = await c.focus(); const n = await (f || c).navigate(url); if (n) return n; } catch (x) {}
+    }
+    return clients.openWindow(url);
+  }));
 });
