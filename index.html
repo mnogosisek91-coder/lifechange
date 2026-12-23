@@ -1125,6 +1125,13 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
                 <p style="color: var(--text-secondary); font-size:0.9rem; line-height:1.5;" id="horoHomeTxt" data-notr>Твой знак, натальная карта и энергия дня.</p>
                 <button class="btn btn-gold" style="width:auto; margin-top:8px;" onclick="event.stopPropagation();lcHoroOpen()">Открыть</button>
             </div></div></section>
+        <section style="margin-top:2rem;" id="durakHome"><div class="exp-hero" style="border-color:#a855f7; cursor:pointer;" onclick="lcDurakOpen()">
+            <img src="durak/icon.webp?v=1" alt="" width="96" height="96" loading="lazy" style="border-radius:20px">
+            <div style="flex:1;min-width:0;">
+                <h3 style="margin:0 0 4px;">Дурак против Лени</h3>
+                <p style="color: var(--text-secondary); font-size:0.9rem; line-height:1.5;">Обыграй ленивца в карты. Проигравший отжимается.</p>
+                <button class="btn btn-gold" style="width:auto; margin-top:8px;" onclick="event.stopPropagation();lcDurakOpen()">Играть</button>
+            </div></div></section>
         <section style="margin-top:2rem;"><div class="exp-hero" style="border-color: #8b5cf6; cursor:pointer;" onclick="switchTab('pet')">
             <img class="pet-home-img" id="petHomeImg" alt="" width="96" height="96" src="assets/pet/pet-egg.34aa1b68.webp">
             <div style="flex:1;min-width:0;">
@@ -2173,6 +2180,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <span class="close-modal" onclick="closeModal('gamesModal')">&times;</span>
         <h3 style="margin-bottom:1rem;">Игры LifeChange</h3>
         <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="gm-row" onclick="lcDurakOpen()"><img class="gm-ic" src="durak/icon.webp?v=1" alt="" width="48" height="48" loading="lazy"><span class="gm-t"><b>Дурак против Лени</b><span>Проигравший отжимается</span></span><span class="gm-go">▶</span></button>
             <button class="gm-row" onclick="closeModal('gamesModal'); switchTab('jumper')"><span class="gm-ic jm nvi-game"></span><span class="gm-t"><b>Искрамэн</b><span>Прыгай и собирай искры</span></span><span class="gm-go">▶</span></button>
             <button class="gm-row" onclick="closeModal('gamesModal'); petGameOpen()"><img class="gm-ic" src="game/flask.webp" alt="" width="48" height="48"><span class="gm-t"><b>Зелья для дракона</b><span>Вари зелья и грей дракона</span></span><span class="gm-go">▶</span></button>
             <button class="gm-row" onclick="closeModal('gamesModal'); openMatch3()"><span class="gm-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="gm-t"><b>Собери искры</b><span>Три в ряд: капли для дерева</span></span><span class="gm-go">▶</span></button>
@@ -6481,6 +6489,11 @@ async function dropChallenge(k) {
   window.lcInstallNow = function(){ try { if(deferredInstall) { deferredInstall.prompt(); deferredInstall = null; try { track('pwa_install'); } catch(e) {} } } catch(e) {} try { closeModal('installModal'); } catch(e) {} };
   window.installApp = installApp = function(){ try { closeModal('moreModal'); } catch(e) {} render(); openModal('installModal'); };
 })();
+</script>
+<script id="lcDurakLink">/* ===== Игра «Дурак против Лени»: отдельная страница /durak/ ===== */
+try { Object.assign(UZ_EXACT, { "Дурак против Лени": "Durak: Dangasaga qarshi", "Проигравший отжимается": "Yutqazgan otjimaniye qiladi", "Обыграй ленивца в карты. Проигравший отжимается.": "Dangasani kartada yut. Yutqazgan otjimaniye qiladi.", "Играть": "O'ynash" }); } catch(e) {}
+try { if (window.EN_EXACT) Object.assign(window.EN_EXACT, { "Дурак против Лени": "Durak against Lazy", "Проигравший отжимается": "The loser does push-ups", "Обыграй ленивца в карты. Проигравший отжимается.": "Beat the sloth at cards. The loser does push-ups.", "Играть": "Play" }); } catch(e) {}
+window.lcDurakOpen = function(){ window.__lcLeaving = true; var l = 'ru'; try { l = currentLang === 'uz' ? 'uz' : (window.UI_EN ? 'en' : 'ru'); } catch(e) {} location.href = '/durak/?l=' + l; };
 </script>
 <script id="lcHoro">/* ===== Гороскоп: вход в раздел (меню «Разделы» и карточка на главной) ===== */
 try { Object.assign(UZ_EXACT, { "Гороскоп": "Munajjimnoma", "Открыть": "Ochish" }); } catch(e) {}
