@@ -15,4 +15,10 @@ def rep(m):
     return 'src="js/%s.js?v=%s"' % (name, new)
 s = re.sub(r'src="js/([A-Za-z0-9_]+)\.js\?v=([0-9a-f]+)"', rep, s)
 open(p, 'w', encoding='utf-8').write(s)
+# страница проверки сертификата использует ту же рисовалку
+q = os.path.join(root, 'sertifikat', 'index.html')
+if os.path.exists(q):
+    t = open(q, encoding='utf-8').read()
+    t = re.sub(r'src="/js/([A-Za-z0-9_]+)\.js\?v=([0-9a-f]+)"', lambda m: rep(m).replace('src="js/', 'src="/js/'), t)
+    open(q, 'w', encoding='utf-8').write(t)
 print('обновлено:', ', '.join(changed) if changed else 'ничего, всё актуально')

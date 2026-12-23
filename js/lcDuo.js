@@ -17,6 +17,7 @@
   const ALL = {}, GOF = {};
   D.groups.forEach(g => Object.keys(g.items).forEach(k => { ALL[k] = g.items[k]; GOF[k] = g; }));
   const KEYS = Object.keys(ALL);
+  window.lcDuoTitle = (k, i) => ALL[k] && ALL[k].title[i]; // название на нужном языке для сертификата (js/lcCert.js)
   KEYS.forEach(k => { const c = ALL[k]; CHALLENGES[k] = { title: c.title[0], days: N, desc: c.desc[0], proof: c.proof[0], tasks: GOF[k].tasks.map(x => ({ t: x[0][0], h: x[1][0] })) }; RESULTS[k] = c.rs.map(x => x[0]); });
   CH_GROUPS.GV = D.groups[0] ? Object.keys(D.groups[0].items) : []; CH_GROUPS.GW = D.groups[1] ? Object.keys(D.groups[1].items) : [];
   { const _gt = groupTaken; groupTaken = k => ALL[k] ? false : _gt(k); }

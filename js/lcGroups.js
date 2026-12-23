@@ -16,6 +16,7 @@
   const ALL = {}, GOF = {};
   GD.forEach(g => Object.keys(g.items).forEach(k => { ALL[k] = g.items[k]; GOF[k] = g; }));
   const KEYS = Object.keys(ALL);
+  window.lcGrpTitle = (k, i) => ALL[k] && ALL[k].title[i]; // название на нужном языке для сертификата (js/lcCert.js)
   // «Актёр в жизни»: переводы берём прямо из данных группы
   try { const g = GD.find(x => x.id === 'actor'), add = x => { UZ_EXACT[x[0]] = x[1]; if(window.EN_EXACT) window.EN_EXACT[x[0]] = x[2]; };
     add(g.grp); g.tasks.forEach(x => { add(x[0]); add(x[1]); });

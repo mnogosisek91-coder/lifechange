@@ -13,3 +13,5 @@
   SEO-страницы знаков (`goroskop/<знак>/`, `uz/goroskop/<знак>/`) и их записи в sitemap.xml генерирует `node tools/goroskop/gen_seo.js` — запускай после правок текстов в `goroskop/content.js` (и после bump_goroskop.py).
 - Строка гороскопа в приветствии (`js/lcGreet.js`, `horoLine`) повторяет формулу `th` из `HC.daily` и берёт фразы из `assets/horo-th.ХЕШ.json`; файл создаёт `bump_goroskop.py`, после него запусти `bump_versions.py`. Меняешь формулу в `content.js` — поменяй и там.
 - Парные челленджи (`js/lcDuo.js`): пара хранится по ключу этапа 1 и действует на этапы 2 и 3 (`v1s2_title` → `v1_title`), на сервере то же делает `duo_base()`.
+- Сертификаты: `js/lcCertDraw.js` (рисование на canvas) и `js/lcCert.js` (полка в профиле, проявление в окне челленджа, выдача). Сервер — `tools/cert/*.sql`, картинки и шрифты — `assets/cert/`, страница проверки по QR — `sertifikat/`.
+  Добавил или переименовал челлендж — запусти `python3 tools/cert/build_titles.py` (названия для страницы проверки) и проверь, что его длина есть в серверной таблице `challenge_days`: по ней выдаётся сертификат.

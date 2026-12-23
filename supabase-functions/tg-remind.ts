@@ -1,6 +1,7 @@
 // LifeChange: вечернее напоминание в Telegram «стрик под угрозой». Supabase -> Edge Functions -> tg-remind -> файл index.ts
 // Запускается cron-задачей tg-remind (21:00 по Ташкенту). Пишет тем, у кого есть Telegram, идёт стрик (вчера отчёт или заморозка),
 // а сегодня отчёта ещё нет. Не чаще одного раза в день (таблица tg_remind_log). Выключается командой /stop в боте.
+// Плюс сертификаты (tg_cert_due): строка «до сертификата N отчётов» в напоминании, а если отчёт сдан и осталось 3, отдельное сообщение.
 // Доступ: заголовок x-cron-secret = push_cfg.cron_secret (тот же секрет, что у push-send).
 // Проверка без отправки: POST ?dry=1 с тем же заголовком.
 
@@ -24,9 +25,24 @@ function db(path: string, init: RequestInit = {}) {
   })
 }
 
+type Cert = { user_id: string; tg_id: number; cert_left: number; tier: 'b' | 's' | 'g'; done_today: boolean }
+const CERT_RU = { b: 'бронзового', s: 'серебряного', g: 'золотого' }, CERT_UZ = { b: 'Bronza', s: 'Kumush', g: 'Oltin' }
+const certRu = (c: Cert) => `📜 До ${CERT_RU[c.tier]} сертификата: <b>${c.cert_left} ${c.cert_left === 1 ? 'отчёт' : 'отчёта'}</b>.`
+const certUz = (c: Cert) => `📜 ${CERT_UZ[c.tier]} sertifikatgacha: <b>${c.cert_left} ta hisobot</b>.`
+
+// отчёт сегодня уже сдан, а до сертификата осталось ровно 3: одно радостное сообщение
+function certText(c: Cert) {
+  return (
+    certRu(c) + '\nПечать уже греется. Финиш совсем близко, не бросай!' +
+    '\n\n— — —\n\n' +
+    certUz(c) + '\nMuhr tayyor. Marra juda yaqin, tashlab qo\'ymang!' +
+    '\n\n<i>Выключить напоминания · O\'chirish: /stop</i>'
+  )
+}
+
 type Due = { user_id: string; tg_id: number; streak: number; pro: boolean; freeze_left: boolean }
 
-function text(d: Due) {
+function text(d: Due, c?: Cert) {
   const n = d.streak
   let fr = '', fu = ''
   if (d.pro && d.freeze_left) {
@@ -41,10 +57,10 @@ function text(d: Due) {
   }
   return (
     `🔥 Твой стрик: <b>${n} дн.</b>\n` +
-    'Сегодня отчёта ещё нет — сдай до полуночи, чтобы серия не сгорела.' + fr +
+    'Сегодня отчёта ещё нет — сдай до полуночи, чтобы серия не сгорела.' + fr + (c ? '\n' + certRu(c) : '') +
     '\n\n— — —\n\n' +
     `🔥 Seriyangiz: <b>${n} kun</b>\n` +
-    'Bugun hali hisobot yo\'q — seriya yonib ketmasligi uchun yarim tungacha topshiring.' + fu +
+    'Bugun hali hisobot yo\'q — seriya yonib ketmasligi uchun yarim tungacha topshiring.' + fu + (c ? '\n' + certUz(c) : '') +
     '\n\n<i>Выключить напоминания · O\'chirish: /stop</i>'
   )
 }
@@ -61,29 +77,37 @@ Deno.serve(async (req) => {
     const dry = new URL(req.url).searchParams.get('dry') === '1'
     const due: Due[] = await db('rpc/tg_remind_due', { method: 'POST', body: '{}' }).then((r) => r.json())
     if (!Array.isArray(due)) return new Response(JSON.stringify({ error: due }), { status: 500 })
-    if (dry) return new Response(JSON.stringify({ dry: true, count: due.length, due: due.map((d) => ({ streak: d.streak, pro: d.pro, freeze_left: d.freeze_left, text: text(d) })) }), { headers: { 'Content-Type': 'application/json' } })
+    // сертификаты: если функции ещё нет или она ответила ошибкой, обычные напоминания всё равно уходят
+    const cr = await db('rpc/tg_cert_due', { method: 'POST', body: '{}' }).then((r) => r.json()).catch(() => [])
+    const certs: Cert[] = Array.isArray(cr) ? cr : []
+    const byUser = new Map(certs.map((c) => [c.user_id, c]))
+    const jobs = [
+      ...due.map((d) => ({ user_id: d.user_id, tg_id: d.tg_id, kind: 'streak', text: text(d, byUser.get(d.user_id)), btn: '✅ Сдать отчёт · Hisobot topshirish' })),
+      ...certs.filter((c) => c.done_today && c.cert_left === 3).map((c) => ({ user_id: c.user_id, tg_id: c.tg_id, kind: 'cert', text: certText(c), btn: '📜 Открыть LifeChange · Ochish' })),
+    ]
+    if (dry) return new Response(JSON.stringify({ dry: true, count: jobs.length, jobs: jobs.map((j) => ({ kind: j.kind, text: j.text })) }), { headers: { 'Content-Type': 'application/json' } })
 
     const today = new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10) // Ташкент
     let sent = 0, failed = 0
-    for (const d of due) {
+    for (const d of jobs) {
       // сначала пишем в журнал: если запись уже есть (повторный запуск), второй раз не шлём
       const ins = await db('tg_remind_log?on_conflict=user_id,day', {
         method: 'POST',
         headers: { Prefer: 'resolution=ignore-duplicates,return=representation' },
-        body: JSON.stringify({ user_id: d.user_id, day: today, kind: 'streak' }),
+        body: JSON.stringify({ user_id: d.user_id, day: today, kind: d.kind }),
       }).then((r) => r.json()).catch(() => [])
       if (!Array.isArray(ins) || ins.length === 0) continue
       const r = await tg(token, 'sendMessage', {
         chat_id: d.tg_id,
-        text: text(d),
+        text: d.text,
         parse_mode: 'HTML',
-        reply_markup: { inline_keyboard: [[{ text: '✅ Сдать отчёт · Hisobot topshirish', web_app: { url: SITE } }]] },
+        reply_markup: { inline_keyboard: [[{ text: d.btn, web_app: { url: SITE } }]] },
       })
       if (r.ok) sent++; else failed++
       await db(`tg_remind_log?user_id=eq.${d.user_id}&day=eq.${today}`, { method: 'PATCH', body: JSON.stringify({ ok: !!r.ok }) })
       await new Promise((res) => setTimeout(res, 60)) // не упираемся в лимиты Telegram
     }
-    return new Response(JSON.stringify({ due: due.length, sent, failed }), { headers: { 'Content-Type': 'application/json' } })
+    return new Response(JSON.stringify({ due: jobs.length, sent, failed }), { headers: { 'Content-Type': 'application/json' } })
   } catch (e) {
     return new Response(JSON.stringify({ error: String((e as Error).message || e) }), { status: 500 })
   }
