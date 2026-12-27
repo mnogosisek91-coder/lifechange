@@ -2452,9 +2452,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="legal-note">Персональные данные пользователей (в том числе цели, привычки и обращения к специалисту) хранятся только в системе LifeChange и не публикуются и не раскрываются публично.</div>
     </footer>
 
-    <script src="js/main0.js?v=1597de14"></script>
+    <script src="js/main0.js?v=2b24f757"></script>
 <script src="js/supabase.js?v=a43eae34"></script>
-<script src="js/main1.js?v=9af67788"></script>
+<script src="js/main1.js?v=a79ab85b"></script>
 
 <script src="js/main2.js?v=1373ef38"></script>
 <script>
@@ -2669,6 +2669,20 @@ try { if(window.EN_EXACT) Object.assign(window.EN_EXACT, {"👋 Добро по�
   { const _cm = closeModal; closeModal = function(id){ const r = _cm.apply(this, arguments); if(id === 'onbModal' && showing) { showing = false; mark(); setTimeout(() => { try { window.lcTourMaybe && window.lcTourMaybe(true); } catch(e) {} }, 350); } return r; }; }
   // после каждой загрузки состояния аккаунта (вход, перезагрузка страницы)
   { const _h = hydrate; hydrate = async function(){ const r = await _h.apply(this, arguments); setTimeout(() => { try { window.lcOnbCheck(); } catch(e) {} }, 400); return r; }; }
+
+  // ---------- цель «регистрация»: почта, Google и Telegram одинаково, один раз на аккаунт ----------
+  async function lcRegTrack(){
+    try {
+      if(!sb) return;
+      const { data } = await sb.auth.getSession(), u = data && data.session && data.session.user;
+      if(!u || !u.created_at || Math.abs(Date.now() - Date.parse(u.created_at)) > 30 * 60000) return;
+      const k = 'lc_reg_' + u.id;
+      if(localStorage.getItem(k)) return;
+      localStorage.setItem(k, '1'); track('register');
+    } catch(e) {}
+  }
+  { const _h = hydrate; hydrate = async function(){ const r = await _h.apply(this, arguments); lcRegTrack(); return r; }; }
+  setTimeout(lcRegTrack, 3000);
 
   // ---------- Google ----------
   window.lcGoogleLogin = async function(){

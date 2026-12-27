@@ -740,8 +740,10 @@ function paintLb() {
             document.getElementById('proofHint').textContent = 'Что приложить: ' + c.proof + '.';
             document.getElementById('reportFile').value = '';
             document.getElementById('aiScanner').style.display = 'none';
-            openModal('challengeModal');
+            openModal('challengeModal'); track('challenge_open');
         }
+        // первое отмеченное задание за визит: человек реально начал
+        { let sent = false; document.addEventListener('change', e => { if(!sent && e.target && e.target.checked && e.target.closest && e.target.closest('#taskList')) { sent = true; track('challenge_task'); } }); }
         async function sha(t) {
             const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
             return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('');

@@ -115,7 +115,7 @@ async function processRegistration() {
       const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name, src: (function(){ try { return localStorage.getItem('lc_src') || ''; } catch(e) { return ''; } })() } } });
       if(error) return alert(errMsg(error));
       if(!data.session) { alert('Мы отправили письмо для подтверждения. Подтвердите email и войдите.'); setAuthMode('login'); return; }
-      sbUid = data.session.user.id; await hydrate(); track('register');
+      sbUid = data.session.user.id; await hydrate(); /* цель register шлёт lcRegTrack в index.html, для всех способов входа */
       closeModal('authModal'); document.getElementById('authNotice').style.display = 'none'; playSound('win');
       try { toast('🎉 Добро пожаловать, ' + name + '!'); } catch(e) {}
       try { window.lcOnbCheck && window.lcOnbCheck(true); } catch(e) {}
