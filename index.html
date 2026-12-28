@@ -2725,7 +2725,8 @@ UZ_PAT.unshift(
 window.GLOBAL_NOTIFS = window.GLOBAL_NOTIFS || NOTIFS.slice();
 let USER_NOTIFS = [];
 // объявления: перевод и кнопка-ссылка для личных уведомлений (в таблице хранится только русский текст)
-const NOTIF_X = { '✨ В LifeChange появился гороскоп': { title_uz: "✨ LifeChange'da munajjimnoma paydo bo'ldi", text_uz: "Burjingni, natal kartangni va kun energiyasini bil. Hisobot topshirgan kunlaring uchun esa burjing yulduzlari yonadi. Bir daqiqa ketadi. Menyu → Bo'limlar → Munajjimnoma.", link: 'https://lifechange.uz/goroskop/', linkText: 'Узнать свой знак', linkText_uz: 'Burjingni bil' } };
+const NOTIF_X = { '✨ В LifeChange появился гороскоп': { title_uz: "✨ LifeChange'da munajjimnoma paydo bo'ldi", text_uz: "Burjingni, natal kartangni va kun energiyasini bil. Hisobot topshirgan kunlaring uchun esa burjing yulduzlari yonadi. Bir daqiqa ketadi. Menyu → Bo'limlar → Munajjimnoma.", link: 'https://lifechange.uz/goroskop/', linkText: 'Узнать свой знак', linkText_uz: 'Burjingni bil' },
+  '🐲 Дракон копит тебе скидку': { title_uz: "🐲 Ajdaho sizga chegirma yig'adi", text: 'Теперь каждый день с отчётом приносит монету в клад. 7 монет дают −10% на месяц PRO, 14 дают −15%, 21 даёт −20%. Загляни в «Мой дракон» и нажми на сундук.', text_uz: "Endi hisobot topshirilgan har bir kun xazinaga bitta tanga olib keladi. 7 tanga bir oylik PRO uchun −10%, 14 tanga −15%, 21 tanga −20% beradi. «Mening ajdahom» bo'limiga kiring va sandiqni bosing.", tab: 'pet' } }; // в базе текст на двух языках, показываем один
 window.mergeNotifs = function() { NOTIFS = USER_NOTIFS.concat(window.GLOBAL_NOTIFS); renderNotifs(false); };
 async function loadUserNotifs() {
   if(!sb || !sbUid) { USER_NOTIFS = []; window.mergeNotifs(); return; }
@@ -2734,7 +2735,7 @@ async function loadUserNotifs() {
     let { data, error } = await q('id,title,text,created_at,can_reply');
     if(error) ({ data, error } = await q('id,title,text,created_at'));
     if(error) return;
-    USER_NOTIFS = (data || []).map(r => Object.assign({ id: 'u' + r.id, title: r.title, text: r.text, reply: !!r.can_reply, at: r.created_at, date: String(r.created_at).slice(0, 10) }, NOTIF_X[r.title]));
+    USER_NOTIFS = (data || []).filter(r => !(/^🐲 Дракон копит/.test(r.title) && document.documentElement.classList.contains('lc-android'))).map(r => Object.assign({ id: 'u' + r.id, title: r.title, text: r.text, reply: !!r.can_reply, at: r.created_at, date: String(r.created_at).slice(0, 10) }, NOTIF_X[r.title]));
     window.mergeNotifs();
     nLoad();
     if(!window.__nbase) window.__nbase = new Set(USER_NOTIFS.map(n => n.id)); // первая загрузка в сессии: старое не показываем всплывашкой
@@ -4766,7 +4767,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
  document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.tagName==='TEXTAREA'&&!t.value){t.scrollTop=0;var v=t.placeholder;t.placeholder='';void t.offsetHeight;t.placeholder=v}},true);
 })();
 </script>
-<script id="lcEnglish" src="js/lcEnglish.js?v=c52e7c41"></script>
+<script id="lcEnglish" src="js/lcEnglish.js?v=1444fa2b"></script>
 <style id="lcLangCss">
 #langMenu{position:fixed;z-index:100050;width:160px;background:#161a33;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.55);display:none}
 #langMenu.open{display:block}
@@ -5588,7 +5589,7 @@ async function adminGemHistory(){
   }catch(e){ o.textContent=errMsg(e); }
 }
 </script>
-<script id="lcPet" src="js/lcPet.js?v=a888b82a"></script>
+<script id="lcPet" src="js/lcPet.js?v=f551cf97"></script>
 <script id="lcFunAchv">
 (function(){
   var A=[["dr_hatch", "🥚", "Вылупился!", "Вылупите своего дракона", "hatched", 1, 20], ["dr_st4", "🐉", "Подросший дракон", "Вырастите дракона до этапа «Подросток»", "dstage", 4, 30], ["dr_st5", "🔥", "Взрослый дракон", "Вырастите дракона до взрослого", "dstage", 5, 80], ["dr_st6", "👑", "Легендарный дракон", "Вырастите легендарного дракона", "dstage", 6, 500], ["dr_bonus7", "🎁", "Щедрый дракон", "Заберите бонус дракона 7 раз", "bonus", 7, 40], ["dr_bonus30", "💝", "Друг дракона", "Заберите бонус дракона 30 раз", "bonus", 30, 150], ["dr_buy1", "🧣", "Первая обновка", "Купите первую вещь для дракона", "buys", 1, 20], ["dr_skin1", "👘", "Новый облик", "Купите облик для легендарного дракона", "skins", 1, 100], ["js_run1", "🚀", "Первый прыжок", "Сыграйте в «Искрамэн: вверх!» первый раз", "runs", 1, 10], ["js_run20", "🌌", "Космический прыгун", "Сыграйте в «Искрамэн: вверх!» 20 раз", "runs", 20, 30], ["js_run100", "🛰️", "Покоритель орбиты", "Сыграйте в «Искрамэн: вверх!» 100 раз", "runs", 100, 100], ["js_spark100", "⚡", "Сборщик искр", "Соберите 100 искр в «Искрамэн»", "jsparks", 100, 20], ["js_spark1000", "🌟", "Искровой магнат", "Соберите 1000 искр в «Искрамэн»", "jsparks", 1000, 120], ["js_h1000", "🪐", "Выше облаков", "Наберите 1000 очков за одну игру в «Искрамэн»", "jbest", 1000, 40], ["js_h3000", "☄️", "К звёздам", "Наберите 3000 очков за одну игру в «Искрамэн»", "jbest", 3000, 150], ["js_days7", "📅", "Постоянный игрок", "Играйте в «Искрамэн» 7 разных дней", "jdays", 7, 50], ["gm_first", "🧪", "Первое зелье", "Пройдите первый этап «Зелий для дракона»", "gtotal", 1, 10], ["gm_day3", "⚗️", "Алхимик дня", "Пройдите все три этапа обычного режима за один день", "gday3", 1, 30], ["gm_exp", "🔮", "Мастер зелий", "Пройдите все три этапа эксперта за один день", "gexp", 1, 80], ["gm_s7", "📅", "Неделя у котла", "Проходите этапы «Зелий для дракона» 7 дней подряд", "gstreak", 7, 50], ["gm_s30", "🏆", "Месяц алхимии", "Проходите этапы «Зелий для дракона» 30 дней подряд", "gstreak", 30, 200], ["gm_100", "🧙", "Сто зелий", "Пройдите 100 этапов в «Зельях для дракона»", "gtotal", 100, 150]], S=null, busy=false, tmr=null;
