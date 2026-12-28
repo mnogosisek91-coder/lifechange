@@ -742,8 +742,11 @@ function campOpen(ch,lv){P.camp=P.camp||{};if(ch===1&&lv===1)return true;if(lv>1
 function campNext(){for(var c=1;c<=CAMP.length;c++)for(var l=1;l<=10;l++){if(campOpen(c,l)&&!((P.camp[c]||[])[l-1]))return [c,l]}return [CAMP.length,10]}
 function campFirstRw(ch,lv){var r={gold:40+12*lv+60*(ch-1)};if(lv===10){r.gold=Math.round(r.gold*2.5);r.sparks=4;r.gems=2}return r}
 function campBossCap(ch){return Math.round(3700*Math.pow((10+ch)/12,1.05)*(1.5+ch/50)/100)*100}
-function campEasy(ch){return ch<=10?.55+.05*(ch-1):1}
-function startCamp(ch,lv){hideScreen();startRound();st.cfg=campCfg(ch,lv);st.hpm=st.cfg.hpm;st.camp={ch:ch,lv:lv};st.cu={};st.campNew=!(P.camp&&P.camp[ch]&&P.camp[ch][lv-1]);duelInit({ch:ch,lv:lv,waves:ch===1?3:3+Math.floor((lv-1)/3),boss:lv===10});var ez=campEasy(ch);st.hpm*=ez;st.cfg.edm*=ez;st.cbk=ch===1?.24:.35;
+/* Главы 2-4 для новичков: [уровень 1, уровень 9, босс]. campMercy: каждый проигрыш подряд на том же уровне ослабляет врагов на 6%, не больше 30% */
+var EZC={2:[.54,.45,.42],3:[.54,.46,.4],4:[.6,.58,.54]};
+function campEasy(ch,lv){var q=EZC[ch];if(q)return lv===10?q[2]:q[0]+(q[1]-q[0])*(lv-1)/8;return ch<=10?.55+.05*(ch-1):1}
+function campMercy(ch,lv){var l=P.lossN;return EZC[ch]&&l&&l.k===ch+'-'+lv?1-Math.min(.3,.06*l.n):1}
+function startCamp(ch,lv){hideScreen();startRound();st.cfg=campCfg(ch,lv);st.hpm=st.cfg.hpm;st.camp={ch:ch,lv:lv};st.cu={};st.campNew=!(P.camp&&P.camp[ch]&&P.camp[ch][lv-1]);duelInit({ch:ch,lv:lv,waves:ch===1?3:3+Math.floor((lv-1)/3),boss:lv===10});var ez=campEasy(ch,lv)*campMercy(ch,lv);st.hpm*=ez;st.cfg.edm*=ez;st.cbk=ch===1?.24:.35;
   st.fx=[{x:W/2,y:H*.3,t:0,txt:lv===10?'Босс: '+CAMP[ch-1].bn:'Уровень '+lv,col:lv===10?'#ff6b6b':'#ffd166',big:1}];hud()}
 function campDone(){return ((P.camp&&P.camp[CAMP.length]||[])[9]||0)>0}
 function campEnd(win){var cp=st.camp,rw={},lk=cp.ch+'-'+cp.lv;st.giftCh=null;
