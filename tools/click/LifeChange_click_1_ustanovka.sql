@@ -33,9 +33,9 @@ language sql stable set search_path = public as $$
   select t.tier, t.days, t.amount from (values
     ('trial3', 'pro', 3, 33000::numeric),
     ('intro1', 'pro', 30, 99000::numeric),
-    ('pro1', 'pro', 30, 399000::numeric),
-    ('pro3', 'pro', 90, 1077000::numeric),
-    ('pro12', 'pro', 365, 3830000::numeric),
+    ('pro1', 'pro', 30, 299000::numeric),
+    ('pro3', 'pro', 90, 807000::numeric),
+    ('pro12', 'pro', 365, 2870000::numeric),
     ('vip1', 'vip', 30, 999000::numeric),
     ('test1k', 'pro', 1, 1000::numeric)  -- тест 1000 сум, только для админа
   ) t(code, tier, days, amount) where t.code = p_plan
