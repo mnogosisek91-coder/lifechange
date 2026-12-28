@@ -90,17 +90,20 @@
   }
   function grow(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 150) + 'px'; }
   const hhmm = t => { try { return new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch(e) { return ''; } };
+  // личное письмо из колокольчика (кнопка «Ответить»): в чате показываем его вместо приветствия помощника
+  let letter = null;
+  const LT = { ru: ['Султан · LifeChange', 'Отвечу лично, как только увижу сообщение'], uz: ['Sultan · LifeChange', "Xabaringizni ko'rishim bilan shaxsan javob beraman"], en: ['Sultan · LifeChange', "I'll reply personally as soon as I see your message"] };
   function render() {
-    const t = T(), box = document.getElementById('scMsgs'); if(!box) return;
-    document.getElementById('chTitle').textContent = '🎧 ' + t.title; document.getElementById('chSub').textContent = '🟢 ' + t.online;
+    const t = T(), box = document.getElementById('scMsgs'); if(!box) return; const lt = LT[lang()] || LT.ru;
+    document.getElementById('chTitle').textContent = '🎧 ' + t.title; document.getElementById('chSub').textContent = letter ? lt[1] : '🟢 ' + t.online;
     const inp = document.getElementById('scInput'); inp.placeholder = t.ph; document.getElementById('scSend').textContent = t.send; document.getElementById('chTg').textContent = t.tg;
-    const items = [{ ts: 0, cls: 'ch-bot', name: t.botName, text: t.hello }];
+    const items = [letter ? { ts: letter.ts, cls: 'ch-a', name: lt[0], text: letter.text } : { ts: 0, cls: 'ch-bot', name: t.botName, text: t.hello }];
     srv.forEach(m => {
       const ts = Date.parse(m.at) || 0;
       if(m.sender === 'user') items.push({ ts, cls: 'ch-u', text: m.body, time: hhmm(m.at) });
       else if(m.sender === 'admin') items.push({ ts, cls: 'ch-a', name: t.opName, text: m.body, time: hhmm(m.at) });
       else if(m.kind === 'closed') items.push({ ts, cls: 'ch-s', text: t.closed });
-      else items.push({ ts, cls: 'ch-bot', name: t.botName, text: t.wait });
+      else if(!(letter && ts > letter.ts)) items.push({ ts, cls: 'ch-bot', name: t.botName, text: t.wait }); // в ответ на личное письмо робот не вмешивается
     });
     loc.forEach(m => items.push(m));
     items.sort((a, b) => a.ts - b.ts);
@@ -109,7 +112,7 @@
     if(near || !inited) box.scrollTop = box.scrollHeight; inited = true;
     const ch = document.getElementById('scChips');
     const last = srv.length ? srv[srv.length - 1] : null, live = !!last && !(last.sender === 'bot' && last.kind === 'closed');
-    ch.style.display = live ? 'none' : '';
+    ch.style.display = live || letter ? 'none' : '';
     ch.innerHTML = t.topics.map((x, i) => `<button class="ch-chip" data-i="${i}">${esc(x[0])}</button>`).join('') + `<button class="ch-chip op" data-op="1">👤 ${esc(t.op)}</button>`;
     ch.querySelectorAll('.ch-chip').forEach(b => b.onclick = () => b.dataset.op ? callOp() : pickTopic(+b.dataset.i));
   }
@@ -140,8 +143,9 @@
     } catch(e) {}
   }
   function stop() { if(timer) { clearInterval(timer); timer = null; } }
-  window.openChat = function() {
+  window.openChat = function(l) {
     if(!requireAuth()) return;
+    letter = l && typeof l.text === 'string' ? { text: l.text, ts: Date.parse(l.at) || 0 } : null;
     build(); srv = []; loc = []; lastId = 0; topic = ''; inited = false;
     openModal('supChatModal'); render(); poll();
     stop(); timer = setInterval(() => { const m = document.getElementById('supChatModal'); if(m && m.style.display === 'flex' && document.visibilityState === 'visible') poll(); else if(!m || m.style.display !== 'flex') stop(); }, 3000);
