@@ -2462,7 +2462,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 
     <script src="js/main0.js?v=5870b096"></script>
 <script src="js/supabase.js?v=a43eae34"></script>
-<script src="js/main1.js?v=5cf35249"></script>
+<script src="js/main1.js?v=08b2d830"></script>
 
 <script src="js/main2.js?v=1373ef38"></script>
 <script>
@@ -2535,7 +2535,7 @@ function adminReportsHtml(list) {
   list.forEach(r => { const k = String(r.user_id || r.name || '?'); if(!g.has(k)) g.set(k, { k, name: r.name || 'Участник', rows: [] }); g.get(k).rows.push(r); });
   return [...g.values()].map(u => {
     const pts = u.rows.reduce((s, r) => s + (Number(r.points) || 0), 0), last = u.rows[0], chs = new Set(u.rows.map(r => r.challenge)).size;
-    const rows = u.rows.map(r => `<div class="notif-item" style="border-radius:8px;margin-bottom:6px;"><b>${esc((CHALLENGES[r.challenge] || {}).title || r.challenge)}</b><p>${r.day} · +${r.points}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-outline" style="width:auto;padding:6px 14px" data-path="${esc(r.file_path || '')}" onclick="adminProof(this.dataset.path)">Открыть фото</button><button class="btn btn-outline" style="width:auto;padding:6px 14px;border-color:#ef4444;color:#f87171" onclick="adminReject(${r.id})">Отклонить</button></div></div>`).join('');
+    const rows = u.rows.map(r => `<div class="notif-item" style="border-radius:8px;margin-bottom:6px;"><b>${esc((CHALLENGES[r.challenge] || {}).title || r.challenge)}</b><p>${r.day} · +${r.points}</p>${r.note ? `<p style="margin-top:4px;color:#e9e3ff;overflow-wrap:anywhere">✍️ ${esc(r.note)}</p>` : ''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${r.note && !r.file_path ? '' : `<button class="btn btn-outline" style="width:auto;padding:6px 14px" data-path="${esc(r.file_path || '')}" onclick="adminProof(this.dataset.path)">Открыть фото</button>`}<button class="btn btn-outline" style="width:auto;padding:6px 14px;border-color:#ef4444;color:#f87171" onclick="adminReject(${r.id})">Отклонить</button></div></div>`).join('');
     return `<details class="adm-user" data-k="${esc(u.k)}" ${admOpen.has(u.k) ? 'open' : ''} ontoggle="this.open ? admOpen.add(this.dataset.k) : admOpen.delete(this.dataset.k)" style="border:1px solid var(--border-color);border-radius:12px;margin-bottom:8px;background:var(--card-bg)"><summary style="cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none"><span><b>${esc(u.name)}</b><br><small style="color:var(--text-secondary)">${u.rows.length} отч. · ${chs} челл. · последний ${esc(last.day || '')}</small></span><span style="color:#f6dc9a;font-weight:800;white-space:nowrap">+${pts} ⚡ ▾</span></summary><div style="padding:4px 12px 8px">${rows}</div></details>`;
   }).join('');
 }
@@ -5837,8 +5837,9 @@ try{Object.assign(UZ_EXACT,{"Первый полив": "Birinchi sug'orish", "П
 <script id="lcM3I18n">try{Object.assign(UZ_EXACT,{"Собери искры": "Uchqunlarni yig'", "Ходов:": "Yurishlar:", "Ещё раз": "Yana bir marta", "К дереву": "Daraxtga", "Капли для дерева:": "Daraxt uchun tomchilar:", "Победа!": "G'alaba!", "Ходы закончились": "Yurishlar tugadi", "Собери нужное число искр за отведённые ходы. Четыре в ряд дают золотую искру, пять в ряд дают вспышку, угол из пяти даёт бомбу.": "Belgilangan yurishlarda kerakli miqdordagi uchqunni yig'. To'rttasi qatorda oltin uchqun, beshtasi qatorda chaqnash, burchakda beshtasi bomba beradi.", "/ 12": "/ 12"});Object.assign(EN_EXACT,{"Собери искры": "Collect Sparks", "Ходов:": "Moves:", "Ещё раз": "Play again", "К дереву": "To the tree", "Капли для дерева:": "Drops for the tree:", "Победа!": "Victory!", "Ходы закончились": "Out of moves", "Собери нужное число искр за отведённые ходы. Четыре в ряд дают золотую искру, пять в ряд дают вспышку, угол из пяти даёт бомбу.": "Collect the required number of sparks within the move limit. Four in a row make a golden spark, five in a row make a flash, an L or T of five makes a bomb.", "/ 12": "/ 12"});if(typeof refreshLang==="function")refreshLang();}catch(e){}</script>
 <script id="lcNew11" src="js/lcNew11.js?v=63c4e59f"></script>
 <script id="lcNew45" src="js/lcNew45.js?v=99a94ba6"></script>
-<script id="lcNew46" src="js/lcNew46.js?v=4f2e6b76"></script>
-<script id="lcNew47" src="js/lcNew47.js?v=de7d23f0"></script>
+<script id="lcNew46" src="js/lcNew46.js?v=43337307"></script>
+<script id="lcNew47" src="js/lcNew47.js?v=6b3c2e54"></script>
+<script id="lcNoteJs" src="js/lcNote.js?v=b8740d69"></script>
 <script id="lcChat" src="js/lcChat.js?v=1e26f5b9"></script>
 
 <script>
@@ -6205,7 +6206,7 @@ async function dropChallenge(k) {
 <script id="lcStages">
 // ===================== Этапы 2 и 3 для всех челленджей: этап 1 бесплатно, этапы 2–3 в PRO, следующий этап после прохождения предыдущего =====================
 (function(){
-  const FILES = ["assets/stages/stg-c-aware.8ee29d27.json", "assets/stages/stg-c-conf.ee1c5a91.json", "assets/stages/stg-c-disc.c1763286.json", "assets/stages/stg-c-health.091c3f22.json", "assets/stages/stg-c-intel.e8c1612e.json", "assets/stages/stg-c-mind47.7a3774f5.json", "assets/stages/stg-c-strength.064d3207.json", "assets/stages/stg-g-biz.f7f11fa9.json", "assets/stages/stg-g-biz2.da129806.json", "assets/stages/stg-g-job.0f745b96.json", "assets/stages/stg-g-job2.dc86340d.json", "assets/stages/stg-g-mind.ddeeb9ff.json", "assets/stages/stg-g-mind2.a5ade687.json", "assets/stages/stg-g-money.88adfd45.json", "assets/stages/stg-g-money2.9ae08b90.json", "assets/stages/stg-g-office.b1b52ba4.json", "assets/stages/stg-g-pro.24fa64a7.json", "assets/stages/stg-g-crypto.eceb3472.json", "assets/stages/stg-g-actor.e0014d9f.json", "assets/stages/stg-g-actor2.7fe35f29.json", "assets/stages/stg-g-duo.b204596c.json", "assets/stages/stg-g-duo2.a40d4123.json", "assets/stages/stg-g-duo18.40c22c88.json"];
+  const FILES = ["assets/stages/stg-c-aware.8ee29d27.json", "assets/stages/stg-c-conf.ee1c5a91.json", "assets/stages/stg-c-disc.c1763286.json", "assets/stages/stg-c-health.091c3f22.json", "assets/stages/stg-c-intel.e8c1612e.json", "assets/stages/stg-c-mind47.1b24dc97.json", "assets/stages/stg-c-strength.064d3207.json", "assets/stages/stg-g-biz.f7f11fa9.json", "assets/stages/stg-g-biz2.da129806.json", "assets/stages/stg-g-job.0f745b96.json", "assets/stages/stg-g-job2.dc86340d.json", "assets/stages/stg-g-mind.ddeeb9ff.json", "assets/stages/stg-g-mind2.a5ade687.json", "assets/stages/stg-g-money.88adfd45.json", "assets/stages/stg-g-money2.9ae08b90.json", "assets/stages/stg-g-office.b1b52ba4.json", "assets/stages/stg-g-pro.24fa64a7.json", "assets/stages/stg-g-crypto.eceb3472.json", "assets/stages/stg-g-actor.e0014d9f.json", "assets/stages/stg-g-actor2.7fe35f29.json", "assets/stages/stg-g-duo.b204596c.json", "assets/stages/stg-g-duo2.a40d4123.json", "assets/stages/stg-g-duo18.40c22c88.json"];
   const ST = {}, BY = {}; // ST[stageKey] = data; BY[baseKey] = [stage2Key, stage3Key]
   const lm = () => { try { return langMode(); } catch(e) { return 'ru'; } };
   const li = m => ({ ru: 0, uz: 1, en: 2 })[m] || 0;

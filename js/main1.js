@@ -287,9 +287,11 @@ async function submitChallengeReport() {
   if(busy) return;
   const key = currentChallenge;
   if(!Array.from(document.querySelectorAll('.task-check')).every(c => c.checked)) return alert('Искры начисляются только после выполнения всех 3 заданий. Отметьте каждое выполненное задание.');
-  const file = document.getElementById('reportFile').files[0];
+  const note = window.lcNote ? lcNote.value(key) : null; // отчёт текстом (js/lcNote.js): null — обычный, с фото
+  if(note && note.err) return alert(note.err);
+  const file = note ? null : document.getElementById('reportFile').files[0];
   const optional = /^(r\d|w\d+(s[23])?)_title$/.test(String(key)); // «Восстановление» и «Для двоих 18+»: подтверждение необязательно // «Восстановление»: подтверждение необязательно
-  if(!file && !optional) return alert('Прикрепите фото или видео-подтверждение.');
+  if(!file && !optional && !note) return alert('Прикрепите фото или видео-подтверждение.');
   if(reportedToday.has(key)) return alert('Отчёт по этому челленджу за сегодня уже принят. Приходите завтра!');
   const fk = file ? fileKey(file) : null;
   if(fk && usedFiles.has(fk)) return alert('Этот файл уже использован в другом отчёте. Загрузите новое фото или видео.');
@@ -297,7 +299,8 @@ async function submitChallengeReport() {
   const btn = document.querySelector('#challengeModal .btn-gold'); if(btn) btn.disabled = true;
   try {
     const path = file ? await uploadProof(file, key) : null;
-    const r = await rpc('submit_report', { p_challenge: key, p_file_key: fk, p_hash: file ? pendingHash : null, p_file_path: path });
+    const r = note ? await rpc('submit_report_text', { p_challenge: key, p_note: note.text }) : await rpc('submit_report', { p_challenge: key, p_file_key: fk, p_hash: file ? pendingHash : null, p_file_path: path });
+    if(note) lcNote.sent(key);
     if(fk) usedFiles.add(fk); reportedToday.add(key);
     if(file && pendingHash) { usedHashes.push(pendingHash); if(usedHashes.length > 300) usedHashes.shift(); pendingHash = null; }
     try { stats.rep_by = stats.rep_by || {}; stats.rep_by[key] = (stats.rep_by[key] || 0) + 1; stats.rep_total = (stats.rep_total || 0) + 1; } catch(e) {}
