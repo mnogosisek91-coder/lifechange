@@ -64,7 +64,7 @@
     if(typeof sbUid === 'undefined' || !sbUid) { try { closeModal('payModal'); openModal('authModal'); } catch(e) {} return; }
     busy = true; const btn = document.querySelector('#clickBox .ck-btn'); if(btn) btn.disabled = true;
     try {
-      const o = await rpc('click_order_create', { p_plan: curPlan });
+      const o = await rpc('click_order_create', curPlan === 'pro1' && window.lcKlad && lcKlad.on() ? { p_plan: curPlan, p_klad: true } : { p_plan: curPlan });
       try { localStorage.setItem(KEY, JSON.stringify({ id: o.order_id, at: Date.now() })); } catch(e) {}
       try { track('click_pay_start'); } catch(e) {}
       const ret = location.origin + location.pathname + '?click_order=' + o.order_id;

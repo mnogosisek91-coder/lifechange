@@ -57,7 +57,7 @@
   const bank = num && num.parentElement, row = bank && bank.parentElement;
   if(row && bank) { row.classList.add('pm-cardrow'); bank.classList.add('pm-bank'); const chip = document.createElement('div'); chip.className = 'pm-chip'; bank.insertBefore(chip, bank.firstChild); }
   const steps = mc.querySelector('ol'); if(steps) steps.classList.add('pm-steps');
-  const legal = [...mc.querySelectorAll('p')].find(p => /оферт/i.test(p.textContent)); if(legal) legal.classList.add('pm-legal');
+  const legal = [...mc.querySelectorAll('p')].find(p => /оферт|ofert|showLegal/i.test(p.innerHTML)); if(legal) legal.classList.add('pm-legal');
 
   function dress(t){
     const s = String(t || '');
