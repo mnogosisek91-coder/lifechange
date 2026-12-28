@@ -489,6 +489,7 @@
         .notif-item p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin: 0; }
         .notif-item small { display: block; font-size: 0.7rem; color: #6b7280; margin-top: 4px; }
         .notif-item a { color: #a5b4fc; font-size: 0.82rem; }
+        .notif-reply { display: block; margin: 10px 0 2px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 12px; background: linear-gradient(#ffd75e, #f7a81b); color: #2a1500; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
     
         .seg { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.2rem; }
         .seg-btn { padding: 10px 18px; border-radius: 24px; border: 1px solid var(--border-color); background: transparent; color: #fff; font-weight: 700; cursor: pointer; font-family: inherit; }
@@ -2452,7 +2453,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="legal-note">Персональные данные пользователей (в том числе цели, привычки и обращения к специалисту) хранятся только в системе LifeChange и не публикуются и не раскрываются публично.</div>
     </footer>
 
-    <script src="js/main0.js?v=0f2d97fb"></script>
+    <script src="js/main0.js?v=f8ae4b9f"></script>
 <script src="js/supabase.js?v=a43eae34"></script>
 <script src="js/main1.js?v=a79ab85b"></script>
 
@@ -2722,9 +2723,11 @@ window.mergeNotifs = function() { NOTIFS = USER_NOTIFS.concat(window.GLOBAL_NOTI
 async function loadUserNotifs() {
   if(!sb || !sbUid) { USER_NOTIFS = []; window.mergeNotifs(); return; }
   try {
-    const { data, error } = await sb.from('user_notifications').select('id,title,text,created_at').order('created_at', { ascending: false }).limit(20);
+    const q = f => sb.from('user_notifications').select(f).order('created_at', { ascending: false }).limit(20);
+    let { data, error } = await q('id,title,text,created_at,can_reply');
+    if(error) ({ data, error } = await q('id,title,text,created_at'));
     if(error) return;
-    USER_NOTIFS = (data || []).map(r => Object.assign({ id: 'u' + r.id, title: r.title, text: r.text, date: String(r.created_at).slice(0, 10) }, NOTIF_X[r.title]));
+    USER_NOTIFS = (data || []).map(r => Object.assign({ id: 'u' + r.id, title: r.title, text: r.text, reply: !!r.can_reply, date: String(r.created_at).slice(0, 10) }, NOTIF_X[r.title]));
     window.mergeNotifs();
     nLoad();
     if(!window.__nbase) window.__nbase = new Set(USER_NOTIFS.map(n => n.id)); // первая загрузка в сессии: старое не показываем всплывашкой
