@@ -39,7 +39,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fbbf24;outline-offset:2p
 <script>
 (function(){
   var URL_ = 'https://eknhitligfpoqmoxaect.supabase.co/rest/v1/rpc/cert_check', KEY = 'sb_publishable_qGOiIts0uyg9xjU0QC_AWg_OEJ1ElOB'; // публичный ключ, как на главной
-  var TITLES = '/assets/cert/titles.f23ed012.json';
+  var TITLES = '/assets/cert/titles.3dc5cdc7.json';
   var T = {
     ru: { load: 'Проверяем сертификат…', ok: '✓ Сертификат настоящий', by: function(n, d){ return (n ? n + ', ' : '') + 'выдан ' + d; }, no: 'Такого сертификата нет', noS: 'Проверь ссылку или отсканируй QR-код ещё раз.', err: 'Не удалось проверить', errS: 'Нет связи с сервером. Обнови страницу.', go: 'Пройти такой же челлендж', go2: 'Открыть LifeChange', n: 'Сертификат подтверждает, что все отчёты челленджа сданы и приняты на lifechange.uz. Это не документ об образовании.' },
     uz: { load: 'Sertifikat tekshirilmoqda…', ok: '✓ Sertifikat haqiqiy', by: function(n, d){ return (n ? n + ', ' : '') + d + ' kuni berilgan'; }, no: "Bunday sertifikat yo'q", noS: 'Havolani tekshiring yoki QR-kodni qayta skanerlang.', err: "Tekshirib bo'lmadi", errS: "Server bilan aloqa yo'q. Sahifani yangilang.", go: "Shu chellenjdan o'tish", go2: "LifeChange'ni ochish", n: "Sertifikat chellenjning barcha hisobotlari lifechange.uz saytida topshirilgan va qabul qilinganini tasdiqlaydi. Bu ta'lim to'g'risidagi hujjat emas." },
