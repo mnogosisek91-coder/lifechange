@@ -2413,8 +2413,8 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('authModal')">&times;</span>
             <img class="auth-door" src="assets/i/auth-door.6689c0da.webp" alt="" width="378" height="560">
-            <h3 class="auth-h">Вход за 10 секунд</h3>
-            <p class="auth-s">Прогресс сохранится на любом телефоне</p>
+            <h3 class="auth-h" data-notr>Вход и регистрация</h3>
+            <p class="auth-s" data-notr>Прогресс сохранится на любом телефоне</p>
             <p id="authNotice" style="display:none; color:#f6dc9a; font-size:0.85rem; margin-bottom:10px;">Чтобы продолжить, создайте профиль: это займёт полминуты.</p>
             <div id="tgLoginWrap" style="display:none">
                 <button type="button" id="googleLoginBtn" class="lc-google-btn" style="display:none" onclick="lcGoogleLogin()"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Войти через Google</span></button>
@@ -3773,7 +3773,7 @@ window.lcTourMaybe = function(force) {
   const KEY = 'lc_welcome_seen';
   const SV = (id, n) => '<svg width="' + n + '" height="' + n + '" aria-hidden="true"><use href="#' + id + '"/></svg>';
   const pic = (src, alt, fb, n) => src ? '<img src="' + src + '" alt="' + alt + '" loading="eager">' : SV(fb, n);
-  const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch(e) { return true; } };
+  const seen = () => { try { return localStorage.getItem(KEY) === '1' || localStorage.getItem('lc_known') === '1'; } catch(e) { return true; } };
   const mark = () => { try { localStorage.setItem(KEY, '1'); } catch(e) {} };
   // есть сохранённая сессия Supabase или идёт вход через Google — значит не гость
   const hasSession = () => { try { if(localStorage.getItem('lc_oauth_pending')) return true; for(let k = 0; k < localStorage.length; k++) { const n = localStorage.key(k); if(/^sb-.*-auth-token$/.test(n) && localStorage.getItem(n)) return true; } } catch(e) {} return false; };
@@ -6743,6 +6743,7 @@ window.lcHoroOpen = function(){ window.__lcLeaving = true; var l = 'ru'; try { l
 #authModal #googleLoginBtn{width:100%;max-width:none;min-height:52px;margin:0 0 12px;border-radius:14px;font-size:1rem}
 #authModal #tgLoginBox{display:flex;justify-content:center;min-height:40px}
 #authModal .auth-mailb{display:block;width:100%;min-height:44px;margin-top:8px;background:none;border:0;color:#fcd98a;font:600 .92rem Inter,sans-serif;text-decoration:underline;cursor:pointer}
+#authModal.back .auth-door{display:none}#authModal.back .auth-h{margin-top:6px!important}#authModal.back .auth-s{color:#fcd98a}#authModal.l-google #googleLoginBtn{box-shadow:0 0 0 2px #0f172a,0 0 0 4px #fbbf24}#authModal.l-tg #tgLoginBox{order:-1}#authModal.l-tg #tgLoginWrap{display:flex;flex-direction:column;gap:12px}#authModal.l-tg #tgLoginWrap[style*="none"]{display:none}#authModal.l-tg #googleLoginBtn{order:2}
 #authMail{margin-top:10px}#authModal.mail .auth-door{height:min(16vh,110px)}
 @media (max-height:640px){#authModal .auth-door{height:120px}}
 #chResFold:has(#resultBox:empty){display:none}
@@ -6750,15 +6751,31 @@ window.lcHoroOpen = function(){ window.__lcLeaving = true; var l = 'ru'; try { l
 #challengeModal .rem-fold{border:1px solid rgba(165,180,252,.22);border-radius:14px;padding:12px 14px}
 </style>
 <script>
+// кто уже входил на этом устройстве (lc_known), видит короткое окно без двери: «С возвращением» и чем входил в прошлый раз (lc_last_auth: google / tg / mail)
+const AUTH_T = {
+  ru: { h: 'Вход и регистрация', s: 'Прогресс сохранится на любом телефоне', bh: 'С возвращением!', bs: 'Войдите, ваш прогресс на месте', google: 'В прошлый раз вы входили через Google', tg: 'В прошлый раз вы входили через Telegram', mail: 'В прошлый раз вы входили по почте', bn: 'Чтобы продолжить, войдите в свой профиль.', n: 'Чтобы продолжить, создайте профиль: это займёт полминуты.', m: 'Войти или создать профиль по почте', bm: 'Войти по почте' },
+  uz: { h: "Kirish va ro'yxatdan o'tish", s: "Natijalaringiz istalgan telefonda saqlanadi", bh: 'Xush kelibsiz!', bs: "Kiring, natijalaringiz joyida", google: "O'tgan safar Google orqali kirgansiz", tg: "O'tgan safar Telegram orqali kirgansiz", mail: "O'tgan safar pochta orqali kirgansiz", bn: "Davom etish uchun profilingizga kiring.", bm: 'Pochta orqali kirish' },
+  en: { h: 'Sign in or sign up', s: 'Your progress is saved on any phone', bh: 'Welcome back!', bs: 'Sign in, your progress is safe', google: 'Last time you signed in with Google', tg: 'Last time you signed in with Telegram', mail: 'Last time you signed in by email', bn: 'Sign in to your profile to continue.', bm: 'Sign in by email' } };
+function authBack(){
+  let k = false, l = ''; try { k = localStorage.getItem('lc_known') === '1'; l = localStorage.getItem('lc_last_auth') || ''; } catch(e) {}
+  const a = document.getElementById('authModal'), t = AUTH_T[(() => { try { return langMode(); } catch(e) { return 'ru'; } })()] || AUTH_T.ru, back = k || l === 'mail', n = document.getElementById('authNotice'), mb = document.getElementById('authMailBtn');
+  a.classList.toggle('back', back); a.classList.toggle('l-google', back && l === 'google'); a.classList.toggle('l-tg', back && l === 'tg');
+  a.querySelector('.auth-h').textContent = back ? t.bh : t.h; a.querySelector('.auth-s').textContent = back ? (t[['google', 'tg', 'mail'].includes(l) ? l : 'bs']) : t.s;
+  if(back) { if(n.textContent === AUTH_T.ru.n || n.textContent === trAny(AUTH_T.ru.n)) n.textContent = t.bn; mb.textContent = t.bm; try { setAuthMode('login'); } catch(e) {} }
+  return back && l === 'mail';
+}
+{ const _h = hydrate; hydrate = async function(){ const r = await _h.apply(this, arguments); try { if(sbUid && user) { localStorage.setItem('lc_known', '1');
+    if(!localStorage.getItem('lc_last_auth') && sb) { const d = (await sb.auth.getSession()).data, u = d && d.session && d.session.user; if(u) localStorage.setItem('lc_last_auth', (u.app_metadata || {}).provider === 'google' ? 'google' : /@users\.lifechange\.uz$/i.test(u.email || '') ? 'tg' : 'mail'); } } } catch(e) {} return r; }; }
+{ const _t = track; track = function(n){ try { const m = { login_google: 'google', login_telegram: 'tg' }[n]; if(m) localStorage.setItem('lc_last_auth', m); } catch(e) {} return _t.apply(this, arguments); }; }
 // вход: сначала Google и Telegram, почта по нажатию. Если быстрые входы недоступны, форма открыта сразу
 function authMail(on){ const f = document.getElementById('authMail'); f.hidden = !on; document.getElementById('authMailBtn').style.display = on ? 'none' : ''; document.getElementById('authModal').classList.toggle('mail', !!on); if(on) { const e = [...f.querySelectorAll('input')].find(x => x.offsetParent && x.type !== 'checkbox'); if(e && matchMedia('(hover:hover)').matches) e.focus(); } }
 { const _om = openModal; openModal = function(id){ const r = _om.apply(this, arguments);
-    if(id === 'authModal') { let m = false; try { m = localStorage.getItem('lc_last_auth') === 'mail'; } catch(e) {} authMail(m);
+    if(id === 'authModal') { const m = authBack(); authMail(m);
       if(!m) setTimeout(() => { const g = document.getElementById('googleLoginBtn'), t = document.querySelector('#tgLoginBox iframe'); if((!g || g.style.display === 'none') && !t) authMail(true); }, 3000); }
     return r; }; }
-Object.assign(UZ_EXACT, { 'Вход за 10 секунд': '10 soniyada kirish', 'Прогресс сохранится на любом телефоне': "Natijalaring istalgan telefonda saqlanadi", 'Войти или создать профиль по почте': "Pochta orqali kirish yoki profil yaratish",
+Object.assign(UZ_EXACT, { 'Войти или создать профиль по почте': "Pochta orqali kirish yoki profil yaratish",
   'Какой будет результат': "Natija qanday bo'ladi", 'Сертификат в конце': 'Yakunda sertifikat', '⚙️ Настройки челленджа': '⚙️ Chellenj sozlamalari', 'Отметь 3 задания, приложи фото или видео и отправь отчёт.': "3 ta vazifani belgila, rasm yoki video biriktir va hisobotni yubor.", 'Отметь 3 задания и отправь отчёт. Фото или видео по желанию.': "3 ta vazifani belgila va hisobotni yubor. Rasm yoki video ixtiyoriy." });
-try { if(window.EN_EXACT) Object.assign(window.EN_EXACT, { 'Вход за 10 секунд': 'Sign in within 10 seconds', 'Прогресс сохранится на любом телефоне': 'Your progress is saved on any phone', 'Войти или создать профиль по почте': 'Sign in or sign up by email',
+try { if(window.EN_EXACT) Object.assign(window.EN_EXACT, { 'Войти или создать профиль по почте': 'Sign in or sign up by email',
   'Какой будет результат': 'What results to expect', 'Сертификат в конце': 'Certificate at the end', '⚙️ Настройки челленджа': '⚙️ Challenge settings', 'Отметь 3 задания, приложи фото или видео и отправь отчёт.': 'Tick 3 tasks, attach a photo or video and send your report.', 'Отметь 3 задания и отправь отчёт. Фото или видео по желанию.': 'Tick 3 tasks and send your report. A photo or video is optional.' }); } catch(e) {}
 </script>
 <script id="lcFirstJs" src="js/lcFirst.js?v=ef467a48"></script>
