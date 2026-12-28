@@ -266,10 +266,10 @@
   };
   // ---------- подключение к состоянию ----------
   // ---------- подтверждение (фото/видео) необязательно ----------
-  const P_INTRO = 'Отметьте все 3 задания дня. Фото или видео по желанию. Искры начисляются только за полностью выполненный день.';
+  const P_INTRO = 'Отметь 3 задания и отправь отчёт. Фото или видео по желанию.';
   const P_LABEL = '📎 Прикрепить фото или видео (необязательно)';
-  const P_INTRO0 = 'Отметьте все 3 задания дня и прикрепите подтверждение. Искры начисляются только за полностью выполненный день.', P_LABEL0 = '📎 Прикрепить фото или видео';
-  try { UZ_EXACT[P_INTRO] = "Kunning barcha 3 topshirig'ini belgilang. Foto yoki video ixtiyoriy. Uchqunlar faqat to'liq bajarilgan kun uchun beriladi."; UZ_EXACT[P_LABEL] = "📎 Foto yoki video ilova qilish (ixtiyoriy)"; } catch(e) {}
+  const P_INTRO0 = 'Отметь 3 задания, приложи фото или видео и отправь отчёт.', P_LABEL0 = '📎 Прикрепить фото или видео';
+  try { UZ_EXACT[P_LABEL] = "📎 Foto yoki video ilova qilish (ixtiyoriy)"; } catch(e) {}
   try { UZ_PAT.push([/^Если захотите приложить: (.+)\.$/, m => 'Xohlasangiz, ilova qiling: ' + trUz(m[1]) + '.']); } catch(e) {}
   function proofMode(k){
     const m = document.querySelector('#challengeModal .modal-content'); if(!m) return;

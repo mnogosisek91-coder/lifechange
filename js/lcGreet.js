@@ -39,7 +39,7 @@
     night: { e: '🌙', bg: 'linear-gradient(135deg,#1e3a8a,#4c1d95 70%,#0f172a)' }
   };
   const TX = {
-    report: ['Сдать отчёт', 'Hisobot topshirish', 'Submit report'], my: ['Мои челленджи', 'Chellenjlarim', 'My challenges'],
+    start: ['Начать', 'Boshlash', 'Start'], report: ['Сдать отчёт', 'Hisobot topshirish', 'Submit report'], my: ['Мои челленджи', 'Chellenjlarim', 'My challenges'],
     pick: ['Выбрать челлендж', 'Chellenj tanlash', 'Pick a challenge'], go: ['Продолжить', 'Davom etish', 'Continue'],
     dragon: ['К дракону', 'Ajdarga', 'To the dragon'], prizes: ['Награды', 'Sovg\'alar', 'Rewards'], later: ['Позже', 'Keyinroq', 'Later'],
     pro: ['Открыть PRO', 'PRO ochish', 'Get PRO'], close: ['Скрыть до завтра', 'Ertagacha yashirish', 'Hide till tomorrow'],
@@ -88,6 +88,9 @@
         : 'Тебя не было ' + b(dW(away)) + '. Дракон заждался' + (gap > 0 && gap <= 1500 ? ', а до эспандера осталось всего ' + b(gap + ' искр') + ' 🎁' : ' 🐉'), btn: ['go', 'dragon'] };
     }
     const hist = !!reportedToday.size || Object.keys((stats && stats.rep_by) || {}).some(k => repN(k) > 0);
+    { const p = ls('lc_first_plan'); // выбрал челлендж в первые минуты, но ещё не сдавал отчётов
+      if(!hist && p && p.u === sbUid && CHALLENGES[p.ch]) { const nx = p.day === TODAY, nm = q(chName(p.ch));
+        return { k: 'none', t: uz ? (nx ? 'Ertaga 1-kun: ' + nm + '. Bugunoq boshlasang ham bo\'ladi ⚡' : 'Bugun 1-kun: ' + nm + '. Uchtagina vazifa ⚡') : !ru ? (nx ? 'Tomorrow is day 1: ' + nm + '. You can start today too ⚡' : 'Today is day 1: ' + nm + '. Just three tasks ⚡') : (nx ? 'Завтра день 1: ' + nm + '. Можно начать и сегодня ⚡' : 'Сегодня день 1: ' + nm + '. Всего три задания ⚡'), btn: ['start', 'pick'], go: p.ch }; } }
     if(!s.act.length && !hist) return { k: 'none', t: uz ? 'Bugun birinchi qadam uchun ajoyib kun. Chellenj tanla — 1-bosqich bepul 🚀' : !ru ? 'Great day for a first step. Pick a challenge — stage 1 is free 🚀' : 'Отличный день для первого шага. Выбери челлендж — этап 1 бесплатный 🚀', btn: ['pick'] };
     if(s.left.length) {
       const one = s.left.length === 1 ? ' ' + q(chName(s.left[0])) : '';
@@ -162,7 +165,7 @@
     return true;
   }
   function act(a, info) {
-    if(a === 'report') { const k = info.go; if(k) { try { switchTab('challenges'); openChallengeModal(k); return; } catch(e) {} } switchTab('challenges'); }
+    if(a === 'report' || a === 'start') { const k = info.go; if(k) { try { switchTab('challenges'); openChallengeModal(k); return; } catch(e) {} } switchTab('challenges'); }
     else if(a === 'my' || a === 'go' || a === 'pick') switchTab('challenges');
     else if(a === 'dragon') switchTab('pet');
     else if(a === 'prizes') switchTab('shop');

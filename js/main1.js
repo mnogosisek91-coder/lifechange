@@ -122,7 +122,7 @@ async function processRegistration() {
     } else {
       const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
       if(error) return alert(errMsg(error));
-      sbUid = data.session.user.id; await hydrate(); track('login');
+      sbUid = data.session.user.id; await hydrate(); track('login'); try { localStorage.setItem('lc_last_auth', 'mail'); } catch(e) {}
       closeModal('authModal'); document.getElementById('authNotice').style.display = 'none';
     }
     document.getElementById('authPass').value = '';
@@ -304,7 +304,7 @@ async function submitChallengeReport() {
     xpAdd(r.gain); points = r.points; histDays.add(srvToday || TODAY); streak = computeStreak();
     if(userPlan === 'free') activeChallenges.add(key);
     syncUI(); initHabitGrid(); tickTimer(); playSound('success'); track('report_accepted');
-    closeModal('challengeModal'); hydrate();
+    closeModal('challengeModal'); hydrate(); setTimeout(askCheckin, 4000);
     if(!r.gain && !r.ref_bonus) alert('Отчёт принят! ✅ Прогресс засчитан. На бесплатном тарифе искры начисляются за 5 отчётов в день, сегодняшний лимит уже набран. В PRO лимита нет и искры x2.'); else alert('Отчёт принят! Вам начислено ' + r.gain + ' искр. 🔥' + (r.ref_bonus ? '\n🎁 Плюс ' + r.ref_bonus + ' искр бонус по приглашению: 3 дня с нами!' : ''));
   } catch(e) { alert(errMsg(e)); }
   finally { busy = false; if(btn) btn.disabled = false; }

@@ -2358,8 +2358,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('challengeModal')">&times;</span>
             <h3 id="modalChallengeTitle" style="margin-bottom: 1rem;">Челлендж</h3>
-            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">Отметьте все 3 задания дня и прикрепите подтверждение. Искры начисляются только за полностью выполненный день.</p>
-            <div id="resultBox"></div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">Отметь 3 задания, приложи фото или видео и отправь отчёт.</p>
             <div id="taskList"></div>
             <p id="proofHint" style="color: var(--text-secondary); font-size: 0.8rem; margin: 6px 0;"></p>
             
@@ -2372,11 +2371,15 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
             <label for="reportFile" class="file-btn">📎 Прикрепить фото или видео</label>
             <span id="fileName" class="file-name">Файл не выбран</span>
             <button class="btn" onclick="submitChallengeReport()" data-i18n="btn_send_report">Отправить отчёт</button>
-            <details class="rem-fold" style="margin-top:14px"><summary style="cursor:pointer;color:var(--gold-color);font-size:.9rem">⏰ Напоминать о сдаче отчёта</summary>
+            <details class="ch-fold" id="chResFold" style="margin-top:18px"><summary>Какой будет результат</summary><div id="resultBox"></div></details>
+            <details class="ch-fold" id="chCertFold" style="display:none"><summary data-notr></summary><div id="chCertBody"></div></details>
+            <details class="rem-fold" style="margin-top:12px"><summary style="cursor:pointer;color:var(--gold-color);font-size:.9rem">⏰ Напоминать о сдаче отчёта</summary>
               <div class="rem-row" style="margin-top:10px"><input type="time" id="remTime" value="20:00"><button class="btn btn-outline" style="width:auto" onclick="enableReminder()">🔔 Включить в браузере</button><button class="btn btn-outline" style="width:auto" onclick="downloadICS()">📅 В календарь</button></div>
               <p class="note" style="margin-top:8px">Напоминание в браузере работает, пока приложение открыто. Чтобы оно приходило на закрытый телефон, добавьте его в календарь.</p>
             </details>
-            <button class="btn btn-outline" type="button" id="chalDropBtn" style="margin-top:14px;display:none" onclick="dropChallenge(currentChallenge)">Завершить челлендж</button>
+            <details class="ch-fold" id="chSetFold" style="display:none"><summary>⚙️ Настройки челленджа</summary><div>
+            <button class="btn btn-outline" type="button" id="chalDropBtn" style="display:none" onclick="dropChallenge(currentChallenge)">Завершить челлендж</button>
+            </div></details>
         </div>
     </div>
 
@@ -2409,8 +2412,16 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
     <div class="modal" id="authModal">
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('authModal')">&times;</span>
-            <h3 style="margin-bottom: 1rem;" data-i18n="auth_title">Вход / Регистрация</h3>
+            <img class="auth-door" src="assets/i/auth-door.6689c0da.webp" alt="" width="378" height="560">
+            <h3 class="auth-h">Вход за 10 секунд</h3>
+            <p class="auth-s">Прогресс сохранится на любом телефоне</p>
             <p id="authNotice" style="display:none; color:#f6dc9a; font-size:0.85rem; margin-bottom:10px;">Чтобы продолжить, создайте профиль: это займёт полминуты.</p>
+            <div id="tgLoginWrap" style="display:none">
+                <button type="button" id="googleLoginBtn" class="lc-google-btn" style="display:none" onclick="lcGoogleLogin()"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Войти через Google</span></button>
+                <div id="tgLoginBox"></div>
+            </div>
+            <button type="button" class="auth-mailb" id="authMailBtn" onclick="authMail(true)">Войти или создать профиль по почте</button>
+            <div id="authMail" hidden>
             <div class="auth-reg"><input type="text" id="regName" placeholder="Ваше Имя / Никнейм" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;"></div>
             <input type="email" id="authEmail" placeholder="Email" autocomplete="email" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;">
             <input type="password" id="authPass" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password" style="width:100%; padding: 10px; margin-bottom: 10px; background: var(--bg-color); border:1px solid var(--border-color); border-radius:8px; color:#fff;">
@@ -2420,12 +2431,8 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
             <button id="authSubmit" class="btn btn-gold" onclick="processRegistration()">Создать профиль</button>
             <p id="authToggle" class="link" style="text-align:center; margin-top:12px; font-size:0.85rem;" onclick="toggleAuthMode()">Уже есть профиль? Войти</p>
             <p id="forgotLink" class="link" style="display:none; text-align:center; margin-top:8px; font-size:0.82rem;" onclick="forgotPassword()">Забыли пароль?</p>
-            <div id="tgLoginWrap" style="display:none; text-align:center; margin-top:16px; border-top:1px solid var(--border-color); padding-top:14px;">
-                <p class="note" style="margin:0 0 10px;">или</p>
-                <div id="tgLoginBox" style="display:flex; justify-content:center; min-height:40px;"></div>
-                <button type="button" id="googleLoginBtn" class="lc-google-btn" style="display:none" onclick="lcGoogleLogin()"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Войти через Google</span></button>
-                <p class="note" style="font-size:0.72rem; margin-top:10px;">Продолжая через Telegram или Google, вы подтверждаете, что вам 18+, и принимаете <span class="link" onclick="closeModal('authModal'); showLegal('offer')">оферту</span> и <span class="link" onclick="closeModal('authModal'); showLegal('privacy')">политику конфиденциальности</span>.</p>
             </div>
+                <p class="note" style="font-size:0.72rem; margin:12px 0 0; text-align:center;"  id="authTerms">Продолжая через Telegram или Google, вы подтверждаете, что вам 18+, и принимаете <span class="link" onclick="closeModal('authModal'); showLegal('offer')">оферту</span> и <span class="link" onclick="closeModal('authModal'); showLegal('privacy')">политику конфиденциальности</span>.</p>
         </div>
     </div>
 
@@ -2453,9 +2460,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="legal-note">Персональные данные пользователей (в том числе цели, привычки и обращения к специалисту) хранятся только в системе LifeChange и не публикуются и не раскрываются публично.</div>
     </footer>
 
-    <script src="js/main0.js?v=8086c814"></script>
+    <script src="js/main0.js?v=5870b096"></script>
 <script src="js/supabase.js?v=a43eae34"></script>
-<script src="js/main1.js?v=a79ab85b"></script>
+<script src="js/main1.js?v=5cf35249"></script>
 
 <script src="js/main2.js?v=1373ef38"></script>
 <script>
@@ -2644,7 +2651,7 @@ try { if(window.EN_EXACT) Object.assign(window.EN_EXACT, {"👋 Добро по�
     let n = 0; (function go(){
       const busy = [...document.querySelectorAll('.modal')].some(m => m.id !== 'onbModal' && getComputedStyle(m).display !== 'none');
       if(busy && n++ < 30) return setTimeout(go, 700);
-      showing = true; openModal('onbModal');
+      showing = true; if(window.lcFirstStart) return window.lcFirstStart(() => { showing = false; mark(); }); openModal('onbModal');
     })();
   };
   function finish(){
@@ -3625,15 +3632,15 @@ window.lcTourMaybe = function(force) {
     ru: { h: 'В тебе есть искра', sub: 'Она есть у каждого. Воля решает, погаснет она или разгорится.', r1: '<b>Каждый отчёт</b> — новые искры', r2: '<b>Дни подряд</b> — твоя искра разгорается', r3: '<b>Путь искры</b> — от Новичка до Властелина Воли', go: 'Зажечь искру', skip: 'Пропустить',
       tip: 'Это твой первый челлендж — он под твою цель. Нажми <b>«Начать челлендж»</b> и сдай первый отчёт сегодня: так зажжётся твоя искра.', ok: 'Понятно',
       note: 'Отметь все 3 задания, приложи фото или видео и нажми <b>«Отправить отчёт»</b>. Первый отчёт зажжёт твою искру.',
-      lit: 'Твоя искра зажглась!', litSub: 'Первый отчёт сдан. Завтра ещё один, и она начнёт разгораться.', gain: n => '+' + n + ' искр', cont: 'Продолжить' },
+      lit: 'Искра разгорелась!', litSub: 'Первый отчёт сдан. Завтра ещё один, и пойдёт серия.', gain: n => '+' + n + ' искр', cont: 'Продолжить' },
     uz: { h: 'Sende uchqun bor', sub: "U har kimda bor. U so'nadimi yoki alangalanadimi — buni iroda hal qiladi.", r1: '<b>Har bir hisobot</b> — yangi uchqunlar', r2: '<b>Ketma-ket kunlar</b> — uchquning alangalanadi', r3: "<b>Uchqun yo'li</b> — Yangi boshlovchidan Iroda hukmdorigacha", go: 'Uchqunni yoqish', skip: "O'tkazib yuborish",
       tip: "Bu sening birinchi chellenjing — u maqsadingga mos. <b>«Boshlash»</b> tugmasini bos va bugun birinchi hisobotni topshir: uchquning shunday yonadi.", ok: 'Tushunarli',
       note: "Barcha 3 vazifani belgila, rasm yoki video biriktir va <b>«Hisobotni yuborish»</b>ni bos. Birinchi hisobot uchquningni yoqadi.",
-      lit: 'Uchquning yondi!', litSub: "Birinchi hisobot topshirildi. Ertaga yana bittasi — va u alangalana boshlaydi.", gain: n => '+' + n + ' uchqun', cont: 'Davom etish' },
+      lit: 'Uchqun alangalandi!', litSub: "Birinchi hisobot topshirildi. Ertaga yana bittasi — va seriya boshlanadi.", gain: n => '+' + n + ' uchqun', cont: 'Davom etish' },
     en: { h: 'There is a spark in you', sub: 'Everyone has one. Your will decides whether it fades or catches fire.', r1: '<b>Every report</b> — new sparks', r2: '<b>Days in a row</b> — your spark grows', r3: '<b>Path of the spark</b> — from Novice to Lord of Will', go: 'Light the spark', skip: 'Skip',
       tip: 'This is your first challenge, picked for your goal. Tap <b>“Start challenge”</b> and send your first report today to light your spark.', ok: 'Got it',
       note: 'Tick all 3 tasks, attach a photo or video and tap <b>“Send report”</b>. Your first report lights your spark.',
-      lit: 'Your spark is lit!', litSub: 'First report done. One more tomorrow and it starts to grow.', gain: n => '+' + n + ' sparks', cont: 'Continue' }
+      lit: 'Your spark is growing!', litSub: 'First report done. One more tomorrow and your streak begins.', gain: n => '+' + n + ' sparks', cont: 'Continue' }
   };
   const L = () => { const l = (typeof currentLang !== 'undefined' && currentLang) || 'ru'; return T[l] || T.ru; };
   const FLAME = '<img class="lsp-spark" src="assets/i/spark512.19ee2892.webp" alt="" width="104" height="104">';
@@ -4298,6 +4305,7 @@ window.addEventListener('load', function(){ try { if (typeof sbUid !== 'undefine
   }
   function start(tab){
     if(run || seen(tab) || !STEPS[tab] || window.__tourPending) return;
+    try { if(user && !histDays.size && localStorage.getItem('lc_first_plan')) return; } catch(e) {} // новичок с планом: экскурсии после первого отчёта, чтобы не мешали начать
     if(Array.from(document.querySelectorAll('.modal')).some(m => m.style.display === 'flex' || getComputedStyle(m).display === 'flex')) return;
     const list = STEPS[tab].map(s => ({ el: s.el, t: s.t })).filter(s => resolve(s)); if(!list.length) return;
     const root = document.createElement('div'); root.className = 'lct';
@@ -4442,7 +4450,7 @@ window.addEventListener('load', function(){ try { if (typeof sbUid !== 'undefine
 <style>
 body.rehab-norandom .rnd{display:none!important}
 </style>
-<script src="js/main5.js?v=9a4d7d41"></script>
+<script src="js/main5.js?v=ec71286b"></script>
 <script>
 // ===================== Обновление страницы: остаёмся на той же вкладке =====================
 (function(){
@@ -5073,7 +5081,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 })();
 </script>
 
-<script id="lcGreet" src="js/lcGreet.js?v=609f24a4"></script>
+<script id="lcGreet" src="js/lcGreet.js?v=bc086e17"></script>
 
 <script id="lcUpd">
 // ===== Обновление главной: свежая версия пришла в фоне (sw.js v5) =====
@@ -5247,6 +5255,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
     render();
   }
 
+  window.lcPushState = state; window.lcPushEnable = enable;
   let lastRep = -1, lastUser = null, lastLang = '';
   setInterval(() => {
     const u = logged(), n = reportedToday.size, lg = L();
@@ -6187,7 +6196,7 @@ async function dropChallenge(k) {
   openChallengeModal = function(k) {
     if(droppedCh.has(k) && !(userPlan === 'free' && groupTaken(k))) { droppedCh.delete(k); dropSave(); try { rpc('challenge_resume', { p_challenge: k }).catch(() => {}); } catch(e) {} try { refreshLocks(); } catch(e) {} }
     const r = _ocd.apply(this, arguments);
-    try { const b = document.getElementById('chalDropBtn'); if(b) b.style.display = (/^r\d_title$/.test(String(k)) || !chalStarted(k)) ? 'none' : ''; } catch(e) {}
+    try { const b = document.getElementById('chalDropBtn'); if(b) b.style.display = (/^r\d_title$/.test(String(k)) || !chalStarted(k)) ? 'none' : ''; { const f = document.getElementById('chSetFold'); if(f && b) { f.style.display = b.style.display; f.open = false; } } } catch(e) {}
     return r;
   };
 }
@@ -6721,7 +6730,33 @@ window.lcHoroOpen = function(){ window.__lcLeaving = true; var l = 'ru'; try { l
 })();
 </script>
 <script id="lcCertDrawJs" src="js/lcCertDraw.js?v=316db384"></script>
-<script id="lcCert" src="js/lcCert.js?v=62a1b922"></script>
+<script id="lcCert" src="js/lcCert.js?v=71658985"></script>
 <script id="lcAccDel" src="js/lcAccDel.js?v=d1ff0e01"></script>
+<style id="lcAuthCss">
+#authModal .auth-door{display:block;height:min(30vh,230px);width:auto;margin:0 auto 6px;filter:drop-shadow(0 0 26px rgba(251,191,36,.35))}
+#authModal .auth-h{margin:0!important;text-align:center}#authModal .auth-s{margin:4px 0 16px;text-align:center;color:#c7c3ee;font-size:.92rem}
+#authModal #tgLoginWrap{border:0!important;margin:0;padding:0;text-align:center}
+#authModal #googleLoginBtn{width:100%;max-width:none;min-height:52px;margin:0 0 12px;border-radius:14px;font-size:1rem}
+#authModal #tgLoginBox{display:flex;justify-content:center;min-height:40px}
+#authModal .auth-mailb{display:block;width:100%;min-height:44px;margin-top:8px;background:none;border:0;color:#fcd98a;font:600 .92rem Inter,sans-serif;text-decoration:underline;cursor:pointer}
+#authMail{margin-top:10px}#authModal.mail .auth-door{height:min(16vh,110px)}
+@media (max-height:640px){#authModal .auth-door{height:120px}}
+#chResFold:has(#resultBox:empty){display:none}
+.ch-fold{margin-top:12px;border:1px solid rgba(165,180,252,.22);border-radius:14px;padding:0 14px}.ch-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;list-style:none}.ch-fold>summary::-webkit-details-marker{display:none}.ch-fold>summary::after{content:"▾";margin-left:auto;opacity:.7}.ch-fold[open]>summary::after{transform:rotate(180deg)}.ch-fold>div{padding-bottom:14px}
+#challengeModal .rem-fold{border:1px solid rgba(165,180,252,.22);border-radius:14px;padding:12px 14px}
+</style>
+<script>
+// вход: сначала Google и Telegram, почта по нажатию. Если быстрые входы недоступны, форма открыта сразу
+function authMail(on){ const f = document.getElementById('authMail'); f.hidden = !on; document.getElementById('authMailBtn').style.display = on ? 'none' : ''; document.getElementById('authModal').classList.toggle('mail', !!on); if(on) { const e = [...f.querySelectorAll('input')].find(x => x.offsetParent && x.type !== 'checkbox'); if(e && matchMedia('(hover:hover)').matches) e.focus(); } }
+{ const _om = openModal; openModal = function(id){ const r = _om.apply(this, arguments);
+    if(id === 'authModal') { let m = false; try { m = localStorage.getItem('lc_last_auth') === 'mail'; } catch(e) {} authMail(m);
+      if(!m) setTimeout(() => { const g = document.getElementById('googleLoginBtn'), t = document.querySelector('#tgLoginBox iframe'); if((!g || g.style.display === 'none') && !t) authMail(true); }, 3000); }
+    return r; }; }
+Object.assign(UZ_EXACT, { 'Вход за 10 секунд': '10 soniyada kirish', 'Прогресс сохранится на любом телефоне': "Natijalaring istalgan telefonda saqlanadi", 'Войти или создать профиль по почте': "Pochta orqali kirish yoki profil yaratish",
+  'Какой будет результат': "Natija qanday bo'ladi", 'Сертификат в конце': 'Yakunda sertifikat', '⚙️ Настройки челленджа': '⚙️ Chellenj sozlamalari', 'Отметь 3 задания, приложи фото или видео и отправь отчёт.': "3 ta vazifani belgila, rasm yoki video biriktir va hisobotni yubor.", 'Отметь 3 задания и отправь отчёт. Фото или видео по желанию.': "3 ta vazifani belgila va hisobotni yubor. Rasm yoki video ixtiyoriy." });
+try { if(window.EN_EXACT) Object.assign(window.EN_EXACT, { 'Вход за 10 секунд': 'Sign in within 10 seconds', 'Прогресс сохранится на любом телефоне': 'Your progress is saved on any phone', 'Войти или создать профиль по почте': 'Sign in or sign up by email',
+  'Какой будет результат': 'What results to expect', 'Сертификат в конце': 'Certificate at the end', '⚙️ Настройки челленджа': '⚙️ Challenge settings', 'Отметь 3 задания, приложи фото или видео и отправь отчёт.': 'Tick 3 tasks, attach a photo or video and send your report.', 'Отметь 3 задания и отправь отчёт. Фото или видео по желанию.': 'Tick 3 tasks and send your report. A photo or video is optional.' }); } catch(e) {}
+</script>
+<script id="lcFirstJs" src="js/lcFirst.js?v=ef467a48"></script>
 </body>
 </html>

@@ -117,9 +117,10 @@
   // ---------- окно челленджа: сертификат проявляется с каждым отчётом ----------
   function strip(){
     const h = document.getElementById('modalChallengeTitle'); if(!h) return; let k = null; try { k = currentChallenge; } catch(e) {}
-    let b = document.getElementById('ctProg'); if(!k || !CHALLENGES[k]) { if(b) b.style.display = 'none'; return; }
-    if(!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'ctProg'; b.setAttribute('data-notr', ''); b.setAttribute('data-noic', ''); b.onclick = () => window.lcCertTap(currentChallenge); h.insertAdjacentElement('afterend', b); }
+    let b = document.getElementById('ctProg'); if(!k || !CHALLENGES[k]) { if(b) b.style.display = 'none'; const f0 = document.getElementById('chCertFold'); if(f0) f0.style.display = 'none'; return; }
+    if(!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'ctProg'; b.setAttribute('data-notr', ''); b.setAttribute('data-noic', ''); b.onclick = () => window.lcCertTap(currentChallenge); const cb = document.getElementById('chCertBody'); cb ? cb.appendChild(b) : h.insertAdjacentElement('afterend', b); }
     const t = TR(), N = daysOf(k), n = rep(k), q = n / N, tr = D.tier(N);
+    { const f = document.getElementById('chCertFold'); if(f) { f.style.display = ''; f.querySelector('summary').textContent = '📜 ' + ({ uz: 'Sertifikat', en: 'Certificate' }[(typeof langMode === 'function' && langMode())] || 'Сертификат') + ': ' + Math.min(n, N) + ' / ' + N; } }
     b.style.display = ''; b.innerHTML = pic(tr, q) + '<span><b>' + esc(q >= 1 ? t.done : t.left(N - n)) + '</b><small>' + esc(q >= 1 ? t.open : t.hint(N, t.lv[tr], t.mt[tr]) + '. ' + t.sub) + '</small><span class="ct-bar" style="display:block"><i style="width:' + Math.round(q * 100) + '%"></i></span></span>';
   }
   try { const _o = openChallengeModal; openChallengeModal = function(){ const r = _o.apply(this, arguments); strip(); return r; }; } catch(e) {}

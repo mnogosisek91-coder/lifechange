@@ -572,6 +572,14 @@ function paintLb() {
             if(pendingChallenge) openChallengeModal(pendingChallenge);
         }
         function skipCheckin() { checkinSkipped = true; closeModal('checkinModal'); if(pendingChallenge) openChallengeModal(pendingChallenge); }
+        // «Как вы сегодня?» спрашиваем после отчёта, а не перед заданиями; ждём, пока закроются остальные окна
+        function askCheckin() {
+            let n = 0; const iv = setInterval(() => {
+                if(++n > 60 || checkins[TODAY] || checkinSkipped) return clearInterval(iv);
+                if(document.querySelector('.lsp') || [...document.querySelectorAll('.modal')].some(m => getComputedStyle(m).display !== 'none')) return;
+                clearInterval(iv); pendingChallenge = null; renderCheckin(); openModal('checkinModal');
+            }, 1000);
+        }
         function renderMood() {
             const box = document.getElementById('moodChart'); if(!box) return;
             const days = []; for(let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())); }
@@ -744,7 +752,6 @@ function paintLb() {
                 return;
             }
             currentChallenge = titleKey;
-            if(!checkins[TODAY] && !checkinSkipped) { pendingChallenge = titleKey; renderCheckin(); openModal('checkinModal'); return; }
             const c = CHALLENGES[titleKey];
             document.getElementById('modalChallengeTitle').textContent = translations[currentLang][titleKey] || (CHALLENGES[titleKey] && CHALLENGES[titleKey].title) || 'Челлендж';
             document.getElementById('taskList').innerHTML = c.tasks.map(t => `<label class="task-item"><input type="checkbox" class="task-check"><span><b>${t.t}</b>${t.h ? `<details><summary>Как это делать</summary>${t.h}</details>` : ''}</span></label>`).join('');
