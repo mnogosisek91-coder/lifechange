@@ -10,15 +10,15 @@
     ru: { t: 'Клад дракона', of: n => n + ' из 21', left: (k, p) => 'Ещё ' + k + ' ' + ruPl(k) + ' до −' + p + '%', ready: p => 'Скидка −' + p + '% готова', full: 'Клад полон, это максимум',
       r1: '1 день с отчётом = 1 монета', r2: 'Пропустил день: монеты не сгорают', r3: 'Скидка действует на месяц PRO, клад тратится после оплаты', get: p => 'Забрать скидку −' + p + '%', rep: 'Сдать отчёт сегодня', okb: 'Понятно',
       plus: '+1 монета в клад', open: p => 'Твоя скидка: −' + p + '%!', hint: 'Нажми: тут твоя скидка', save: s => 'Экономия ' + s + " So'm", use: 'Включить', off: 'Убрать', on: p => 'Скидка −' + p + '%', onS: 'Клад спишется после оплаты',
-      intro: 'Копи скидку на следующий месяц', mon: "So'm / мес", news: 'Дракон копит тебе скидку', newsS: 'До −20% на PRO за отчёты', nw: 'Новое', close: 'Закрыть', law: 'Оплачивая, вы принимаете', offer: 'оферту', aria: 'Клад дракона, открыть' },
+      intro: 'Копи скидку на следующий месяц', may: 'Получить скидку', mon: "So'm / мес", news: 'Дракон копит тебе скидку', newsS: 'До −20% на PRO за отчёты', nw: 'Новое', close: 'Закрыть', law: 'Оплачивая, вы принимаете', offer: 'оферту', aria: 'Клад дракона, открыть' },
     uz: { t: 'Ajdaho xazinasi', of: n => '21 tadan ' + n, left: (k, p) => '−' + p + '% gacha yana ' + k + ' tanga', ready: p => '−' + p + '% chegirma tayyor', full: "Xazina to'ldi, bu eng ko'pi",
       r1: 'Hisobotli 1 kun = 1 tanga', r2: "Kun o'tkazib yuborilsa, tangalar kuymaydi", r3: "Chegirma bir oylik PRO uchun, xazina to'lovdan keyin sarflanadi", get: p => '−' + p + '% chegirmani olish', rep: 'Bugun hisobot topshirish', okb: 'Tushunarli',
       plus: 'Xazinaga +1 tanga', open: p => 'Chegirmangiz: −' + p + '%!', hint: 'Bosing: chegirmangiz shu yerda', save: s => s + " So'm tejaysiz", use: 'Yoqish', off: "O'chirish", on: p => 'Chegirma −' + p + '%', onS: "Xazina to'lovdan so'ng ketadi",
-      intro: "Keyingi oy uchun chegirma yig'ing", mon: "So'm / oy", news: "Ajdaho sizga chegirma yig'adi", newsS: 'Hisobotlar uchun PRO −20% gacha', nw: 'Yangi', close: 'Yopish', law: "To'lash orqali siz qabul qilasiz:", offer: 'oferta', aria: 'Ajdaho xazinasi, ochish' },
+      intro: "Keyingi oy uchun chegirma yig'ing", may: 'Chegirma olish', mon: "So'm / oy", news: "Ajdaho sizga chegirma yig'adi", newsS: 'Hisobotlar uchun PRO −20% gacha', nw: 'Yangi', close: 'Yopish', law: "To'lash orqali siz qabul qilasiz:", offer: 'oferta', aria: 'Ajdaho xazinasi, ochish' },
     en: { t: "Dragon's hoard", of: n => n + ' of 21', left: (k, p) => k + ' more coin' + (k === 1 ? '' : 's') + ' to −' + p + '%', ready: p => '−' + p + '% discount ready', full: 'The hoard is full, this is the maximum',
       r1: '1 day with a report = 1 coin', r2: 'Miss a day and you keep your coins', r3: 'Works on one month of PRO; the hoard is spent after payment', get: p => 'Get my −' + p + '% discount', rep: 'Send a report today', okb: 'Got it',
       plus: '+1 coin to your hoard', open: p => 'Your discount: −' + p + '%!', hint: 'Tap: your discount is here', save: s => 'You save ' + s + " So'm", use: 'Turn on', off: 'Remove', on: p => 'Discount −' + p + '%', onS: 'Hoard is spent after payment',
-      intro: 'Collect a discount for next month', mon: "So'm / month", news: 'Your dragon is saving you a discount', newsS: 'Up to −20% on PRO for reports', nw: 'New', close: 'Close', law: 'By paying you accept the', offer: 'offer', aria: "Dragon's hoard, open" }
+      intro: 'Collect a discount for next month', may: 'Get a discount', mon: "So'm / month", news: 'Your dragon is saving you a discount', newsS: 'Up to −20% on PRO for reports', nw: 'New', close: 'Close', law: 'By paying you accept the', offer: 'offer', aria: "Dragon's hoard, open" }
   };
   const L = () => { try { return T[langMode()] || T.ru; } catch(e) { return T.ru; } };
   const $ = id => document.getElementById(id), fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ' ');
@@ -52,6 +52,7 @@
 .lsp-lit .kl-row{max-width:330px}
 .kl-use{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 10px;border-radius:12px;border:1.5px solid #f5b82e;background:linear-gradient(135deg,#2c2062,#211850);text-align:left;color:#f8fafc}.kl-use.no{border-color:rgba(255,255,255,.18);cursor:pointer}
 .kl-use{gap:8px!important;padding:8px!important}.kl-use b{font-size:.92rem}.kl-use small{font-size:.76rem;line-height:1.25}.kl-use img{width:36px;height:36px;flex:none}.kl-use button{flex:none;border:0;cursor:pointer;font:800 .84rem/1 inherit;font-family:inherit;padding:11px 11px;border-radius:10px;color:#1b1442;background:linear-gradient(135deg,#f6dc9a,#e9b949)}.kl-use.act button{color:#fff;background:rgba(255,255,255,.14)}.kl-use em{font-style:normal;font-weight:800;color:#fcd98a;font-size:.86rem;white-space:nowrap}
+.kl-use.slim{margin:8px 0 0;padding:5px 6px 5px 8px!important;min-height:44px;border-width:1px;border-radius:10px}.kl-use.slim img{width:26px;height:26px}.kl-use.slim b{font-size:.84rem;white-space:nowrap}.kl-use.slim button{padding:0 12px;min-height:34px;font-size:.8rem;border-radius:8px}.kl-use.slim em{font-size:.8rem;padding-right:4px}
 .kl-fx{position:absolute;pointer-events:none;z-index:5}.kl-pop{animation:klPop .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes klPop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:none}}.kl-sale{color:#fcd34d!important}
 #payModal.kl-on :is(.pm-cardrow,.pm-steps,.pm-legal,.ck-or,.pm>.btn-gold){display:none!important}.kl-law{display:none;text-align:center;font-size:.72rem;color:#94a3b8;margin:0 0 4px}#payModal.kl-on .kl-law{display:block}
 #klNews{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:7px 8px 7px 10px;border-radius:14px;border:1px solid rgba(245,184,46,.6);background:linear-gradient(135deg,rgba(44,32,98,.94),rgba(33,24,80,.94))}
@@ -108,9 +109,9 @@
   }
 
   // ---------- скидка в «Тарифах» и в окне оплаты ----------
-  function strip(el){
-    const t = L(), c = can(); el.className = 'kl-use' + (c ? on ? ' act' : '' : ' no'); el.setAttribute('data-notr', '');
-    el.innerHTML = '<img src="' + COIN + '" alt=""><span class="x"><b>' + (c ? t.on(K.pct) : t.t) + '</b><small>' + (c ? on ? t.onS : t.save(fmt(K.full - K.price)) : intro() ? t.intro : say()) + '</small></span>' + (c ? '<button type="button" aria-pressed="' + on + '">' + (on ? t.off : t.use) + '</button>' : '<em>' + K.coins + '/21</em>');
+  function strip(el, slim){
+    const t = L(), c = can(); el.className = 'kl-use' + (slim ? ' slim' : '') + (c ? on ? ' act' : '' : ' no'); el.setAttribute('data-notr', '');
+    el.innerHTML = '<img src="' + COIN + '" alt=""><span class="x"><b>' + (c ? t.on(K.pct) : slim ? t.may : t.t) + '</b>' + (slim ? '' : '<small>' + (c ? on ? t.onS : t.save(fmt(K.full - K.price)) : intro() ? t.intro : say()) + '</small>') + '</span>' + (c ? '<button type="button" aria-pressed="' + on + '">' + (on ? t.off : t.use) + '</button>' : '<em>' + K.coins + '/21' + (slim ? ' ›' : '') + '</em>');
     el.onclick = c ? null : () => open('plans');
   }
   const mainBtn = () => document.querySelector('#tab-plans button[data-pro-main]');
@@ -118,8 +119,8 @@
     const b = mainBtn(), card = b && b.closest('.pricing-card'); let u = $('klUse'); if(!card) return;
     if(!K || vip()) { if(u) u.remove(); return; }
     if(!u) { u = document.createElement('div'); u.id = 'klUse'; }
-    const pv = card.querySelector('.price-val'), after = card.querySelector('.promo-line') || pv; if(after.nextElementSibling !== u) after.insertAdjacentElement('afterend', u);
-    strip(u); const x = u.querySelector('button'); if(x) x.onclick = () => toggle(pv);
+    const pv = card.querySelector('.price-val'); if(b.nextElementSibling !== u) b.insertAdjacentElement('afterend', u);
+    strip(u, true); const x = u.querySelector('button'); if(x) x.onclick = () => toggle(pv);
     price(pv);
   }
   function price(pv){ if(!on || !K) return; pv.innerHTML = '<span class="old-price">' + fmt(K.full) + '</span><b class="kl-sale" style="font-weight:inherit">' + fmt(K.price) + '</b> <span data-notr>' + L().mon + '</span>'; }
@@ -128,8 +129,9 @@
     if(busy) return; on = !on && can(); try { if(on) track('klad_on'); } catch(e) {}
     if(!on) { syncPromo(); return; }
     if(calm()) { use(); return; }
-    busy = true; strip($('klUse')); $('klUse').querySelector('button').onclick = () => toggle(pv);
-    slash(pv, () => { price(pv); const s = pv.querySelector('.kl-sale'); s.style.display = 'inline-block'; s.classList.add('kl-pop'); }, () => { busy = false; });
+    busy = true; strip($('klUse'), true); $('klUse').querySelector('button').onclick = () => toggle(pv);
+    const far = pv.getBoundingClientRect().top < 125; if(far) pv.closest('.pricing-card').scrollIntoView({ behavior: 'smooth', block: 'center' }); // цена выше экрана: сначала показываем её
+    setTimeout(() => slash(pv, () => { price(pv); const s = pv.querySelector('.kl-sale'); s.style.display = 'inline-block'; s.classList.add('kl-pop'); }, () => { busy = false; }), far ? 550 : 0);
   }
   { const _s = syncPromo; syncPromo = function(){ const r = _s.apply(this, arguments); if(!can()) on = false; use(); return r; }; }
   { const _p = openPayModal; openPayModal = function(t, p){
