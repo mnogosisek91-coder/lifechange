@@ -500,8 +500,17 @@ function paintLb() {
         const YM_ID = 113574122; // номер счётчика Яндекс.Метрики (metrika.yandex.ru)
         (function() {
             if(!YM_ID) return;
-            (function(m, e, t, r, i, k, a) { m[i] = m[i] || function() { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+            window.ym = window.ym || function() { (window.ym.a = window.ym.a || []).push(arguments); }; window.ym.l = 1 * new Date();
             window.ym(YM_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+            // После входа через Google или по ссылке из письма в адресе лежит ключ входа (#access_token=…). Метрику грузим,
+            // только когда Supabase его забрал и убрал из адреса, иначе ключ уходит в статистику. События до этого копятся в очереди.
+            const secret = () => /(access|refresh|provider)_token=/.test(location.hash);
+            const load = () => { const k = document.createElement('script'); k.async = true; k.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.appendChild(k); };
+            if(!secret()) return load();
+            const t0 = Date.now(), iv = setInterval(() => {
+                if(secret()) { if(Date.now() - t0 < 10000) return; try { history.replaceState(null, '', location.pathname + location.search); } catch(e) { clearInterval(iv); return; } }
+                clearInterval(iv); load();
+            }, 100);
         })();
         function track(goal) { try { if(YM_ID && window.ym) window.ym(YM_ID, 'reachGoal', goal); } catch(e) {} }
 
