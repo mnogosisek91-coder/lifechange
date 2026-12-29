@@ -35,7 +35,9 @@
   function vis(st){if(!st)return 1;if(st.hatched)return Math.max(3,st.stage);return st.stage>=2?2:1}
   var SKBON={sk_gold:[5,5,5],sk_obs:[12,18,4,'Каменная кожа','Закалка'],sk_frost:[8,10,10,'Лунная стужа','Иней'],sk_cosmic:[8,6,18,'Звёздопад','Притяжение'],sk_clock:[10,10,10,'Остановка времени','Перемотка']};
   function skinOf(st){var k=st&&st.equipped&&st.equipped.skin;return SKA[k]?k:'sk_gold'}
-  function imgOf(st){var v=vis(st);if(v===1)return B+PET.egg;if(v===2)return B+PET.egg2;if(v===6&&SKF[skinOf(st)])return B+SKF[skinOf(st)];return B+PET['s'+v][(st&&st.color&&PET.s3[st.color])?st.color:'violet']}
+  /* купленный облик виден со взрослого дракона (этап 5): с этого же этапа его продают */
+  function skOn(st){return vis(st)>=5&&!!SKF[skinOf(st)]}
+  function imgOf(st){var v=vis(st);if(v===1)return B+PET.egg;if(v===2)return B+PET.egg2;if(skOn(st))return B+SKF[skinOf(st)];return B+PET['s'+v][(st&&st.color&&PET.s3[st.color])?st.color:'violet']}
   var ERR={max_heat:'Тепла уже достаточно для взрослого дракона.',too_much_heat:'Это больше, чем нужно до взрослого. Выбери меньше.',bad_amount:'Не получилось. Попробуй ещё раз.',not_enough_gems:'Не хватает самоцветов.',bad_name:'Имя не подходит: 2–16 букв или цифр, без грубых слов и без смеси латиницы и кириллицы.',name_cooldown:'Имя можно менять только за самоцветы.',same_name:'Это имя уже стоит.',stage_too_low:'Это откроется на следующем этапе дракона.',already_owned:'Эта вещь уже у тебя есть.',not_owned:'Сначала купи эту вещь.',not_for_sale:'Эта вещь не продаётся.',rate_limit:'Слишком много покупок подряд. Подожди минуту.',bonus_claimed:'Бонус за сегодня уже получен.',bonus_not_ready:'Сначала сдай отчёт сегодня.',already_hatched:'Дракон уже вылупился.',not_hatched:'Сначала вылупи дракона.',bad_color:'Выбери цвет из списка.',not_admin:'Только для админа.',bad_item:'Такой вещи нет.',bad_slot:'Такой вещи нет.'};
   try{Object.assign(ERRMAP,{gems_negative:'Нельзя списать больше, чем есть на балансе.'})}catch(e){}
   function perr(e){var m=String((e&&(e.message||e.error_description))||e||'');for(var k in ERR)if(m.indexOf(k)>=0)return ERR[k];try{return errMsg(e)}catch(x){return 'Не получилось. Попробуй ещё раз.'}}
@@ -47,7 +49,7 @@
   function fmt(n){try{return Number(n).toLocaleString('ru-RU')}catch(e){return String(n)}}
 
   function render(){
-    var st=S, v=vis(st), a=v===6?SKA[skinOf(st)]:A[v], dw=$('petWrap');
+    var st=S, v=vis(st), a=(v===6||skOn(st))?SKA[skinOf(st)]:A[v], dw=$('petWrap');
     if(!dw)return;
     $('petGemsN').textContent=fmt(st?st.gems:0);
     $('petImg').src=imgOf(st);
@@ -57,7 +59,7 @@
     var fl=META[eq.floor]||META.marble, fi=$('petFloor');fi.src=B+PET.floor;fi.style.filter=fl.fl||'none';fi.style.opacity=v<3?0:1;
     var sleepy=st&&(st.mood==='sad'||st.mood==='sleepy');
     dw.className='pt-dwrap'+(v<3?' pt-egg':'')+(sleepy?' pt-sleepy':'');
-    if(v<3){dw.style.width='42%';dw.style.bottom='5%'}else{dw.style.width=a.w+'%';dw.style.bottom=(v===6?a.b:a.b+(v<5?5:7))+'%'}
+    if(v<3){dw.style.width='42%';dw.style.bottom='5%'}else{dw.style.width=a.w+'%';dw.style.bottom=((v===6||skOn(st))?a.b:a.b+(v<5?5:7))+'%'}
     var box=$('petItems');box.innerHTML='';
     if(v>=3){['head','face','neck'].forEach(function(sl){var k=eq[sl],it=META[k];if(!k||!it||!it.f)return;var d=document.createElement('img');d.className='pt-it';d.src=B+(isF(k)?it.ff:it.f);d.alt='';
       var ed=a.ed,ar=a.ar,ia=isF(k)?it.iarf:it.iar,w,top,hg;

@@ -1159,7 +1159,7 @@ function skinB(){return SKB[SKIN]||SKB.sk_gold}
 function hasP(k){return skinB().ps===k}
 function UNL(){var a=P.unlocked.slice(),m=skinB().mg;if(m&&a.indexOf(m)<0)a.push(m);return a}
 var SB_URL='https://eknhitligfpoqmoxaect.supabase.co',SB_KEY='sb_publishable_qGOiIts0uyg9xjU0QC_AWg_OEJ1ElOB';
-function skLook(){return SKIN!=='sk_gold'&&!!DR[SKIN]&&(!!window.__skinKeep||!PLATST||PLATST.v>=6)}
+function skLook(){return SKIN!=='sk_gold'&&!!DR[SKIN]&&(!!window.__skinKeep||!PLATST||PLATST.v>=5)}
 function skPre(){setTimeout(function(){try{({stoneskin:['st'],moonfrost:['mf'],starfall:['sm','sb'],timestop:['ts']}[skinB().mg]||[]).forEach(skFxLoad)}catch(e){}},400)}
 function setSkin(k){SKIN=SKB[k]?k:'sk_gold';skPre();try{localStorage.setItem('ldd_skin',SKIN)}catch(e){}try{if(window.dsync)window.dsync()}catch(e){}}
 function loadSkin(){
