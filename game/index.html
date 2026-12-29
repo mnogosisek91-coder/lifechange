@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><meta charset="utf-8"><script>(function(){var l='';try{var q=/[?&]l=(uz|en|ru)\b/.exec(location.search);l=q?q[1]:(localStorage.getItem('lc_lang')||'')}catch(e){}if(!l&&/^uz/i.test(navigator.language||''))l='uz';if(l==='uz'||l==='en')document.write('<script src="i18n-'+l+'.js?v=2"><\/script>')})()</script>
+<html lang="ru"><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><meta charset="utf-8"><script>(function(){var l='';try{var q=/[?&]l=(uz|en|ru)\b/.exec(location.search);l=q?q[1]:(localStorage.getItem('lc_lang')||'')}catch(e){}if(!l&&/^uz/i.test(navigator.language||''))l='uz';if(l==='uz'||l==='en')document.write('<script src="i18n-'+l+'.js?v=3"><\/script>')})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Хранитель привычек</title>
 <style>
@@ -1072,7 +1072,9 @@ function showTasks(tab){
     else{x=(k[0]==='d'?q.ds:q.ws)[+k.slice(1)];if(!x||x.c||x.p<x.n)return;x.c=true;giveRC(Object.assign({},x.r));
       if(k[0]==='d'&&!q.db&&q.ds.every(function(z){return z.c})){q.db=true;P.gems+=gemEarn(1)}}
     save();hud();showTasks()}})}
-function lvl(id){return P.lv[id]||1}
+/* магии обликов не качаются за золото: их уровень равен уровню дракона */
+var SKLV={starfall:1,moonfrost:1};
+function lvl(id){return SKLV[id]?Math.min(SPMAX,dLevel().l):(P.lv[id]||1)}
 var SPMAX=50;
 function smul(L){return L<=5?1+.25*(L-1):2+.1*(L-5)}
 function sdur(L){return L<=5?1+.1*(L-1):1.4+.03*(L-5)}
@@ -1170,7 +1172,7 @@ function loadSkin(){
   if(!at){if(SKIN!=='sk_gold'&&!window.__skinKeep)setSkin('sk_gold');return}
   try{fetch(SB_URL+'/rest/v1/rpc/pet_get',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)petSet(d);if(!d||window.__skinKeep)return;var k=d.equipped&&d.equipped.skin;if(!st||!st.running)setSkin(k||'sk_gold')}).catch(function(){})}catch(e){}}
 loadSkin();document.addEventListener('visibilitychange',function(){if(!document.hidden)loadSkin()});
-function skinCard(){var b=skinB(),p=function(x){return '+'+Math.round(x*100)+'%'},row=function(id){var x=SKN[id];return '<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><img src="'+SKIMG[id]+'" style="width:44px;height:44px;border-radius:9px;flex:none"><div style="text-align:left"><b style="font-size:12px">'+(x.ps?'Навык: ':'Магия: ')+x.n+'</b><div style="font-size:11px;opacity:.75;line-height:1.25">'+x.d+'</div></div></div>'};
+function skinCard(){var b=skinB(),p=function(x){return '+'+Math.round(x*100)+'%'},row=function(id){var x=SKN[id];return '<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><img src="'+SKIMG[id]+'" style="width:44px;height:44px;border-radius:9px;flex:none"><div style="text-align:left"><b style="font-size:12px">'+(x.ps?'Навык: ':'Магия: ')+x.n+'</b><div style="font-size:11px;opacity:.75;line-height:1.25">'+(SKLV[id]?spNum(id,lvl(id)):x.d)+(SKLV[id]?'</div><div style="font-size:11px;color:#f6dc9a;margin-top:2px">Ур. '+lvl(id)+' · Сильнее с уровнем дракона':'')+'</div></div></div>'};
   return '<div style="margin:8px 0;padding:9px 11px;border:1px solid #5b5fc7;border-radius:12px;background:rgba(30,35,71,.6)"><div style="font-size:11px;opacity:.7;text-align:left">ОБЛИК ДРАКОНА (меняется на платформе)</div><b style="font-size:14px;display:block;text-align:left">'+b.n+'</b><div style="font-size:12px;text-align:left;margin-top:2px">❤️ '+p(b.hp)+' &nbsp; 🛡️ '+p(b.arm)+' &nbsp; ⚔️ '+p(b.dmg)+'</div>'+(b.mg?row(b.mg)+row(b.ps):'<div style="font-size:11px;opacity:.65;text-align:left;margin-top:4px">Особых магии и навыка нет — только бонус к характеристикам</div>')+'</div>'}
 var SCD={stoneskin:22,moonfrost:24,starfall:16,timestop:40,fire:3,bolt:4,poison:6,flash:8,blind:8,shield:10,ice:9,meteor:12,wind:7,heal:40,stealth:10,drain:6,warcry:14,curse:20,bloodveil:25,beam:12,endure:25};
 function slotCd(id){var b=SCD[id]||4;return Math.max(b*.4,b*(1-A('rl')-.08*PS('paw')))}
@@ -1834,6 +1836,8 @@ function spNum(id,L){var m=smul(L),d=sdur(L)+A('dur'),k=dmgMul(),r=Math.round,f=
   else if(id==='shield')a.push('+3 заряда стены (макс. 6); враг у стены получает 45% своего здоровья');
   else if(id==='ice')a.push('Урон '+r(22*m*k*VX)+'; оглушение '+f(4*d)+' с (босс '+f(2*d)+' с); заморозка '+f(5*d)+' с, +40% урона по ним');
   else if(id==='meteor'){var c=5+Math.min(5,L)+Math.min(7,Math.floor(Math.max(0,L-5)/6));a.push(c+' метеоров по '+r(55*m*k*VX)+' урона по площади')}
+  else if(id==='starfall')a.push('8 метеоров по '+r(110*m*k*VX)+' урона по площади');
+  else if(id==='moonfrost')a.push('Оглушение '+f(4*d)+' с (босс '+f(3*d)+' с); заморозка '+f(4*d)+' с, +40% урона по ним');
   else if(id==='wind')a.push('Отбрасывает врагов назад, замедление '+f(2.5*d)+' с');
   else if(id==='heal')a.push('Лечит 2 жизни (в дуэлях 20% здоровья)');
   else if(id==='stealth')a.push('Невидимость '+f(4*d)+' с, враги замедлены на это время');
