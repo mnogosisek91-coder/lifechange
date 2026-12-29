@@ -35,7 +35,7 @@
   const st = document.createElement('style'); st.textContent = `
 .kl-ch{position:absolute;right:2.5%;bottom:3%;width:31%;min-width:0;min-height:0;padding:0!important;margin:0;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;z-index:3;font-family:inherit}
 .kl-ch img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 7px rgba(0,0,0,.6))}
-.kl-ch b{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);white-space:nowrap;font-size:.7rem;font-weight:800;color:#fcd98a;background:linear-gradient(135deg,#2c2062,#211850);border:1.5px solid #f5b82e;border-radius:11px;padding:1px 8px}
+.kl-ch b{position:absolute;right:0;bottom:-3px;white-space:nowrap;font-size:.7rem;font-weight:800;color:#fcd98a;background:linear-gradient(135deg,#2c2062,#211850);border:1.5px solid #f5b82e;border-radius:11px;padding:1px 8px 1px 5px}
 .kl-ch i{position:absolute;right:0;bottom:100%;margin-bottom:5px;font-style:normal;font-size:.74rem;font-weight:700;color:#1b1442;background:linear-gradient(135deg,#f6dc9a,#e9b949);border-radius:10px;padding:5px 9px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .kl-ch i:after{content:"";position:absolute;right:22%;top:100%;border:6px solid transparent;border-top-color:#e9b949;border-bottom:0}
 .kl-ch.new img{animation:klWob 2.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes klWob{0%,70%,100%{transform:none}76%{transform:rotate(-4deg) scale(1.04)}84%{transform:rotate(4deg) scale(1.04)}92%{transform:rotate(-2deg)}}
@@ -57,6 +57,7 @@
 #payModal.kl-on :is(.pm-cardrow,.pm-steps,.pm-legal,.ck-or,.pm>.btn-gold){display:none!important}.kl-law{display:none;text-align:center;font-size:.72rem;color:#94a3b8;margin:0 0 4px}#payModal.kl-on .kl-law{display:block}
 #klNews{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:7px 8px 7px 10px;border-radius:14px;border:1px solid rgba(245,184,46,.6);background:linear-gradient(135deg,rgba(44,32,98,.94),rgba(33,24,80,.94))}
 #klNews .g{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;color:#f8fafc;text-align:left;padding:0;cursor:pointer;font-family:inherit}#klNews img{width:46px;height:auto;flex:none}#klNews b{display:block;font-size:.92rem;line-height:1.2}#klNews small{color:#cbd5e1;font-size:.8rem}#klNews .x{border:0;background:none;color:#cbd5e1;font-size:1.2rem;width:40px;height:40px;cursor:pointer;flex:none}
+.kl-ch b img.kl-c,#kladModal img.kl-c{display:inline-block;width:18px;height:18px;margin:0 4px 0 0;vertical-align:-4px;animation:none;filter:none;position:static}#kladModal img.kl-c{width:22px;height:22px;margin:0 0 0 3px;vertical-align:-6px}
 @media (prefers-reduced-motion:reduce){.kl-ch img,.kl-row img,.kl-pop{animation:none!important}}`;
   document.head.appendChild(st);
 
@@ -76,7 +77,7 @@
     if(!K) { if(c) c.remove(); return; }
     if(!c) { c = document.createElement('button'); c.type = 'button'; c.id = 'klChest'; c.className = 'kl-ch'; c.setAttribute('data-notr', ''); c.onclick = () => open('pet'); s.appendChild(c); }
     const seen = ls.get('lc_klad_seen'), t = L(); c.classList.toggle('new', !seen || can()); c.setAttribute('aria-label', t.aria);
-    c.innerHTML = (seen ? '' : '<i>' + t.hint + '</i>') + '<img src="' + B + CH[lvl(K.coins)] + '" alt=""><b>' + K.coins + '/21' + (K.pct ? ' · −' + K.pct + '%' : '') + '</b>';
+    c.innerHTML = (seen ? '' : '<i>' + t.hint + '</i>') + '<img src="' + B + CH[lvl(K.coins)] + '" alt=""><b><img class="kl-c" src="' + COIN + '" alt="">' + K.coins + '/21' + (K.pct ? ' · −' + K.pct + '%' : '') + '</b>';
   }
 
   // ---------- окно клада ----------
@@ -84,7 +85,7 @@
     const t = L(), n = K.coins, m = $('kladModal'); let done = false; try { done = reportedToday.size > 0; } catch(e) {}
     m.querySelector('.modal-content').innerHTML = '<span class="close-modal" role="button" aria-label="' + t.close + '">&times;</span><img class="kl-big" src="' + B + CH[lvl(n)] + '" alt=""><h3>' + t.t + ': ' + t.of(n) + '</h3><p class="kl-s">' + (K.pct && n < 21 ? t.ready(K.pct) + '. ' : '') + say() + '</p>'
       + '<div class="kl-tr"><i style="width:' + n / 21 * 100 + '%"></i>' + [[7, 10], [14, 15], [21, 20]].map(x => '<span class="' + (n >= x[0] ? 'on' : '') + '" style="left:' + x[0] / 21 * 100 + '%"><em>' + x[0] + ' · −' + x[1] + '%</em></span>').join('') + '</div>'
-      + '<ul><li>' + t.r1 + '</li><li>' + t.r2 + '</li><li>' + t.r3 + '</li></ul><button type="button" class="btn btn-gold">' + (can() ? t.get(K.pct) : done ? t.okb : t.rep) + '</button>';
+      + '<ul><li>' + t.r1 + ' <img class="kl-c" src="' + COIN + '" alt="">' + '</li><li>' + t.r2 + '</li><li>' + t.r3 + '</li></ul><button type="button" class="btn btn-gold">' + (can() ? t.get(K.pct) : done ? t.okb : t.rep) + '</button>';
     const cl = () => closeModal('kladModal'); m.querySelector('.close-modal').onclick = cl;
     m.querySelector('.btn').onclick = () => { cl(); if(can()) goPlans(); else if(!done) switchTab('challenges'); };
   }
