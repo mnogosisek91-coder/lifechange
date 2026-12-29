@@ -3,7 +3,7 @@
 // полоса со скидкой в карточке PRO и в окне оплаты (коготь рассекает цену), полоска-новинка на главной. В приложении Android скрыто (оплаты там нет).
 (function(){
   if(document.documentElement.classList.contains('lc-android')) return;
-  const B = 'assets/klad/', COIN = B + 'coin.7b830a93.webp', CH = ['chest0.5c144d09.webp', 'chest1.9e603407.webp', 'chest2.3ef7fcdd.webp', 'chest3.d926b64c.webp'];
+  const B = 'assets/klad/', COIN = B + 'coin.f67ce9b6.webp', CH = ['chest0.5c144d09.webp', 'chest1.9e603407.webp', 'chest2.3ef7fcdd.webp', 'chest3.d926b64c.webp'];
   const PLAN = 'Pro Intizom (PRO)', NEW_UNTIL = '2027-01-31';
   const ruPl = n => n % 10 === 1 && n % 100 !== 11 ? 'монета' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? 'монеты' : 'монет';
   const T = {
