@@ -38,6 +38,7 @@
         ['Psychologist consultation', 'Details and prices of consultations are on the Psychologist tab. If you want to book or have questions, call an operator.'],
         ['Something else', null] ] }
   };
+  if(window.LC_ANDROID) Object.values(S).forEach(x => { x.topics = x.topics.filter(q => !/психолог|psixolog|psycholog/i.test(q[0])); }); // в приложении психолога нет
   const T = () => S[lang()] || S.ru;
   let srv = [], loc = [], lastId = 0, timer = null, bgTimer = null, busy = false, topic = '', inited = false;
 

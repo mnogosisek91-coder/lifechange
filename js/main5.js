@@ -36,7 +36,7 @@
   // ---------- группа челленджей R ----------
   const NOTE = 'Эти челленджи дополняют лечение, а не заменяют его. Если стало тяжело, нажмите «Мне плохо» или позвоните куратору.';
   function buildGroup(){
-    if($('grpR')) return;
+    if(window.LC_ANDROID || $('grpR')) return;
     const first = document.querySelector('#tab-challenges details.grp'); if(!first) return;
     const d = document.createElement('details'); d.className = 'grp'; d.id = 'grpR'; d.style.display = 'none';
     d.innerHTML = '<summary class="grp-title">🌿 Восстановление <span class="grp-count">(' + IDS.length + ')</span></summary>'
@@ -129,7 +129,7 @@
     if(REHAB && REHAB.role === 'member' && !REHAB.consent && !asked) { asked = true; setTimeout(askConsent, 1200); }
   }
   async function load(){
-    if(typeof sbUid === 'undefined' || !sbUid) { REHAB = null; return apply(); }
+    if(window.LC_ANDROID || typeof sbUid === 'undefined' || !sbUid) { REHAB = null; return apply(); }
     try { REHAB = await rpc('rehab_my'); } catch(e) { REHAB = null; }
     apply();
   }

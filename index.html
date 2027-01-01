@@ -3,7 +3,7 @@
 <head>
 <script id="lcAppMode">/* Android-приложение (TWA из Google Play): старт с ?app=android или referrer android-app://uz.lifechange.app. Внутри приложения покупки не показываем (правила оплаты Google Play), купленный на сайте PRO работает. */
 (function(){try{var q=/[?&]app=android(&|$)/.test(location.search),r=(document.referrer||'').indexOf('android-app://uz.lifechange.app')===0;if(q||r)sessionStorage.setItem('lc_app','android');if(sessionStorage.getItem('lc_app')==='android'){document.documentElement.classList.add('lc-android');window.LC_ANDROID=true;if(q){var u=location.search.replace(/([?&])app=android(&|$)/,'$1').replace(/[?&]$/,'');history.replaceState(null,'',location.pathname+u+location.hash)}}}catch(e){}})()</script>
-<style>html.lc-android [onclick*="openPayModal"],html.lc-android #tab-plans>*:not(#lcAppPlans),html.lc-android .price-val{display:none!important}#lcAppPlans{display:none}html.lc-android #lcAppPlans{display:block}</style>
+<style>html.lc-android [onclick*="openPayModal"],html.lc-android #tab-plans>*:not(#lcAppPlans),html.lc-android .price-val{display:none!important}#lcAppPlans{display:none}html.lc-android #lcAppPlans{display:block}html.lc-android :is(.lc-noapp,.nvi-psy,#tab-psychology,#tab-psycab,#psychologyModal,#psyOpenBtn,#sosClinicsLink,#grpR,#rehabLine,#curatorOpenBtn,#curatorMenuBtn,[onclick*="'psychology'"],[onclick*="'psycab'"],[onclick*="'c3_title'"]){display:none!important}</style>
 <script>(function(){try{if(/[?&](ch|tab|auth)=/.test(location.search)){window.__lcDeep=true;return;}var t=sessionStorage.getItem('lc_tab');if(!t&&!/[?&](tour|game|join)=/.test(location.search)&&(!location.hash||/^#tgWebApp/.test(location.hash))){try{var o=JSON.parse(localStorage.getItem('lc_last')||'null');if(o&&o.t&&Date.now()-o.ts<18e5){t=o.t;sessionStorage.setItem('lc_tab',t);}}catch(e){}}if(t&&t!=='home'&&!/[?&]tour=/.test(location.search)){var d=document.documentElement;d.classList.add('lc-boot');window.__lcBootOff=function(){d.classList.remove('lc-boot')};setTimeout(window.__lcBootOff,3500)}}catch(e){}})()</script>
 <style>html.lc-boot body{opacity:0}body{transition:opacity .15s}</style>
     <meta charset="UTF-8">
@@ -2460,6 +2460,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="legal-note">Персональные данные пользователей (в том числе цели, привычки и обращения к специалисту) хранятся только в системе LifeChange и не публикуются и не раскрываются публично.</div>
     </footer>
 
+    <script src="js/lcAndroid.js?v=a18afe58"></script>
     <script src="js/main0.js?v=fa89196e"></script>
 <script src="js/supabase.js?v=a43eae34"></script>
 <script src="js/main1.js?v=08b2d830"></script>
@@ -3158,7 +3159,7 @@ function badgeHtml2(b, cur) {
   return `<div class="badge ${on ? 'on' : ''}"><div class="b-ico">${b.ico}</div><b>${b.t}</b><p>${b.d}</p><div class="b-bar"><i style="width:${pct}%"></i></div><small>${Math.min(cur, b.n)} / ${b.n}</small>${rew ? `<span class="b-rew">${on ? '✅ Получено' : '+' + String(rew).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ⚡'}</span>` : ''}</div>`;
 }
 renderBadges = function() {
-  const fin = Object.keys(CHALLENGES).filter(k => CHALLENGES[k].days).map(k => ({ id: 'ch_' + k, ico: '🎖️', t: `«${CHALLENGES[k].title}» пройден`, d: `${CHALLENGES[k].days} дней в челлендже`, m: 'ch:' + k, n: CHALLENGES[k].days, r: CHALLENGES[k].days * 10 }));
+  const fin = Object.keys(CHALLENGES).filter(k => CHALLENGES[k].days && !(window.LC_ANDROID && /^(c3|r\d+)(s\d)?_title$/.test(k))).map(k => ({ id: 'ch_' + k, ico: '🎖️', t: `«${CHALLENGES[k].title}» пройден`, d: `${CHALLENGES[k].days} дней в челлендже`, m: 'ch:' + k, n: CHALLENGES[k].days, r: CHALLENGES[k].days * 10 }));
   document.getElementById('badgesGrid').innerHTML = BADGES.map(b => badgeHtml2(b, metric(b.m))).join('');
   document.getElementById('badgesChall').innerHTML = fin.map(b => badgeHtml2(b, metric(b.m))).join('');
   const all = [...BADGES, ...fin];
@@ -3407,6 +3408,7 @@ function renderPsyPosts() {
 }
 window.mergeNotifs = function() { NOTIFS = USER_NOTIFS.concat(PSY_NOTIFS, window.GLOBAL_NOTIFS); renderNotifs(false); };
 async function loadPsyPosts() {
+  if(window.LC_ANDROID) return;
   try {
     PSY_POSTS = (await rpc('get_psy_posts')) || [];
     PSY_NOTIFS = PSY_POSTS.slice(0, 3).map(p => ({ id: 'psy' + p.id, title: '🧠 Новая публикация психолога', title_uz: "🧠 Psixolog yangi e'lon qo'ydi", text: p.title, text_uz: p.title_uz || p.title, tab: 'psychology', date: String(p.created_at).slice(0, 10) }));
@@ -3649,10 +3651,10 @@ window.lcTourMaybe = function(force) {
   // цель из анкеты → первый челлендж; «стресс / психолог» → раздел «Психолог»
   function target(goal){
     const g = String(goal || '').toLowerCase();
-    if(/курит|вредн/.test(g)) return { ch: 'c3_title' };
+    if(!window.LC_ANDROID && /курит|вредн/.test(g)) return { ch: 'c3_title' };
     if(/вес|похуд/.test(g)) return { ch: 'c1_title' };
     if(/масс/.test(g)) return { ch: 'c2_title' };
-    if(/ментал|стресс|психолог/.test(g)) return { tab: 'psychology' };
+    if(!window.LC_ANDROID && /ментал|стресс|психолог/.test(g)) return { tab: 'psychology' };
     if(/чтени|книг/.test(g)) return { ch: 'c4_title' };
     return { ch: 'c5_title' };
   }
@@ -4036,7 +4038,7 @@ try { CH_GROUPS.D.push('c33_title'); } catch(e) {}
 // ===================== «Письмо себе» + аскеза =====================
 (function(){
   const $ = id => document.getElementById(id);
-  const PRESETS = ['Без сладкого', 'Без соцсетей', 'Подъём в 6 утра', 'Без сигарет и вейпа', 'Без фастфуда', 'Без алкоголя', 'Без жалоб'];
+  const PRESETS = ['Без сладкого', 'Без соцсетей', 'Подъём в 6 утра', 'Без сигарет и вейпа', 'Без фастфуда', 'Без алкоголя', 'Без жалоб'].filter(x => !(window.LC_ANDROID && /сигарет|алкогол/.test(x)));
   const DAYS = [7, 14, 30, 60];
   let ST = null, form = { asc: '', days: 30, body: '', wish: '' }, opened = null, confirmGive = false, result = null, busyL = false;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4451,7 +4453,7 @@ window.addEventListener('load', function(){ try { if (typeof sbUid !== 'undefine
 <style>
 body.rehab-norandom .rnd{display:none!important}
 </style>
-<script src="js/main5.js?v=ec71286b"></script>
+<script src="js/main5.js?v=7b942579"></script>
 <script>
 // ===================== Обновление страницы: остаёмся на той же вкладке =====================
 (function(){
@@ -4684,6 +4686,7 @@ body.rehab-norandom .rnd{display:none!important}
     code = localStorage.getItem(KEYJ);
   } catch(e) {}
   async function joinNow(){
+    if(window.LC_ANDROID) return; // «Восстановления» в приложении нет
     let c = null; try { c = localStorage.getItem(KEYJ); } catch(e) {}
     if(!c) return;
     try { localStorage.removeItem(KEYJ); } catch(e) {}
@@ -5842,7 +5845,7 @@ try{Object.assign(UZ_EXACT,{"Первый полив": "Birinchi sug'orish", "П
 <script id="lcNew47" src="js/lcNew47.js?v=6b3c2e54"></script>
 <script id="lcNoteJs" src="js/lcNote.js?v=b8740d69"></script>
 <script id="lcKladJs" src="js/lcKlad.js?v=850632e5"></script>
-<script id="lcChat" src="js/lcChat.js?v=1e26f5b9"></script>
+<script id="lcChat" src="js/lcChat.js?v=0a91172b"></script>
 
 <script>
 Object.assign(UZ_EXACT, {"Изменить цель…": "Maqsadni o'zgartirish…", "🔑 Сменить пароль": "🔑 Parolni almashtirish", "Повторите новый пароль": "Yangi parolni takrorlang", "Пароли не совпадают.": "Parollar mos kelmadi.", "Пароль изменён.": "Parol o'zgartirildi."});
@@ -6778,6 +6781,7 @@ Object.assign(UZ_EXACT, { 'Войти или создать профиль по 
 try { if(window.EN_EXACT) Object.assign(window.EN_EXACT, { 'Войти или создать профиль по почте': 'Sign in or sign up by email',
   'Какой будет результат': 'What results to expect', 'Сертификат в конце': 'Certificate at the end', '⚙️ Настройки челленджа': '⚙️ Challenge settings', 'Отметь 3 задания, приложи фото или видео и отправь отчёт.': 'Tick 3 tasks, attach a photo or video and send your report.', 'Отметь 3 задания и отправь отчёт. Фото или видео по желанию.': 'Tick 3 tasks and send your report. A photo or video is optional.' }); } catch(e) {}
 </script>
-<script id="lcFirstJs" src="js/lcFirst.js?v=ef467a48"></script>
+<script id="lcFirstJs" src="js/lcFirst.js?v=3a8aa9fb"></script>
+<script>window.lcAndroidEnd && lcAndroidEnd()</script>
 </body>
 </html>
