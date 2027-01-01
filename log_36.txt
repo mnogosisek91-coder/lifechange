@@ -1,0 +1,150 @@
+01-01 11:29:44.819   615   928 V WifiLastResortWatchdog: "AndroidWifi": 1, HasEverConnected: false, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}
+01-01 11:29:44.837   615   686 E AppHibernationService: Package uz.lifechange.app is not installed for user 0
+01-01 11:29:44.844   615   686 E AppHibernationService: Package uz.lifechange.app is not installed for any user
+01-01 11:29:44.844   615   686 E AppHibernationService: Package uz.lifechange.app is not installed for user 0
+01-01 11:29:44.844   615   686 E AppHibernationService: Package uz.lifechange.app is not installed for any user
+01-01 11:29:44.855   615   986 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='uz.lifechange.app, mAppProcessToken='null'}
+01-01 11:29:44.858   615   962 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package uz.lifechange.app isStopped false
+01-01 11:29:44.874   615   975 D ShortcutService: adding package: uz.lifechange.app userId=0
+01-01 11:29:44.930  3071  3071 D TWALauncherActivity: Using url from Manifest: https://lifechange.uz/?app=android
+01-01 11:29:44.932  3071  3071 D TWAProviderPicker: Found TWA provider, finishing search: com.android.chrome
+01-01 11:29:44.964   521   549 D NativePermissionController: updatePackagesForUid, UidPackageState{uid: 10216, packageNames: [uz.lifechange.app]}
+01-01 11:29:45.000   615   692 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=uz.lifechange.app
+01-01 11:29:45.231   615  2014 D CoreBackPreview: Window{f1f739f u0 uz.lifechange.app/uz.lifechange.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a3ba925, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+01-01 11:29:45.241   615   692 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=uz.lifechange.app
+01-01 11:29:45.241   615   692 D LauncherAppsService: onPackageAdded: Skipping - package filtered for user=UserHandle{0}, packageName=uz.lifechange.app
+01-01 11:29:45.241   615   692 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=uz.lifechange.app
+01-01 11:29:45.244  1300  1319 D LauncherAppsCallbackImpl: onPackageAdded triggered for packageName=uz.lifechange.app, user=UserHandle{0}
+01-01 11:29:45.244  1300  1319 D PackageUpdatedTask: Package updated: mOp=ADD packages=[uz.lifechange.app], user=UserHandle{0}
+01-01 11:29:45.250   615   615 I AppsFilter: interaction: PackageSetting{1e95e4c com.android.microdroid.empty_payload/10207} -> PackageSetting{cb94cc6 uz.lifechange.app/10216} BLOCKED
+01-01 11:29:45.471  1300  1319 D AlphabeticIndexCompat: computeSectionName: cs: LifeChange sectionName: L
+01-01 11:29:45.473  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:45.474  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:45.482  1671  1671 I AiAiEcho: AppFetcherImplV2 updateApps package:[uz.lifechange.app], userId:[0], reason:[package is added.].
+01-01 11:29:45.606   615   684 I ActivityTaskManager: Displayed uz.lifechange.app/.LauncherActivity for user 0: +1s100ms
+01-01 11:29:45.608   615   684 V WindowManager: Sent Transition (#8) createdAt=01-01 11:29:44.534 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=uz.lifechange.app/.LauncherActivity } baseActivity=ComponentInfo{uz.lifechange.app/uz.lifechange.app.LauncherActivity} topActivity=ComponentInfo{uz.lifechange.app/uz.lifechange.app.LauncherActivity} origActivity=null realActivity=ComponentInfo{uz.lifechange.app/uz.lifechange.app.LauncherActivity} numActivities=1 lastActiveTime=57094 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1943506 Task{62e6020 #8 type=standard A=10216:uz.lifechange.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{ce697c7 uz.lifechange.app.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true isActivityStackTransparent=true lastNonFullscreenBounds=Rect(74, 160 - 246, 480) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 320, 640) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 8 }
+01-01 11:29:45.616   615   684 V WindowManager:         {WCT{RemoteToken{1943506 Task{62e6020 #8 type=standard A=10216:uz.lifechange.app}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=8)/@0x5c51c32 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) epz=Point(320, 640) d=0 taskParent=-1}
+01-01 11:29:45.653   615   780 I ImeTracker: uz.lifechange.app:8a543b59: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 11:29:45.656  3071  3071 I ImeTracker: uz.lifechange.app:8a543b59: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 11:29:45.674  1497  1497 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=uz.lifechange.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 11:29:45.680   615  1947 W PackageConfigPersister: App-specific configuration not found for packageName: uz.lifechange.app and userId: 0
+01-01 11:29:45.892  1671  2687 I AiAiEcho: AppIndexer Package:[uz.lifechange.app] UserProfile:[0] Enabled:[true].
+01-01 11:29:45.893  1671  2687 I AiAiEcho: AppFetcherImplV2 updateApps package:[uz.lifechange.app], userId:[0], reason:[package is updated.].
+01-01 11:29:46.000   615   975 D ShortcutService: changing package: uz.lifechange.app userId=0
+01-01 11:29:46.016  1146  1414 I SatelliteAppTracker: onPackageAdded : uz.lifechange.app
+01-01 11:29:46.019  1146  1414 I SatelliteAppTracker: onPackageModified : uz.lifechange.app
+01-01 11:29:46.097  1300  1319 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[uz.lifechange.app], user=UserHandle{0}
+01-01 11:29:46.171  1300  1319 D AlphabeticIndexCompat: computeSectionName: cs: LifeChange sectionName: L
+01-01 11:29:46.228  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:46.229  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:47.063  3071  3071 D TwaLauncher: Storing delegation token for established TWA session (provider=com.android.chrome).
+01-01 11:29:47.261  1590  2080 I IntentFilterIntentOp: Verifying IntentFilter. verificationId:8 scheme:"https" hosts:"lifechange.uz" package:"uz.lifechange.app". [CONTEXT service_id=244 ]
+01-01 11:29:47.319   615   718 I AppsFilter: interaction: PackageSetting{1e95e4c com.android.microdroid.empty_payload/10207} -> PackageSetting{cb94cc6 uz.lifechange.app/10216} BLOCKED
+01-01 11:29:47.572  3071  3175 D SharedPreferencesImpl: Time required to fsync /data/user/0/uz.lifechange.app/shared_prefs/splashImagePrefs.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+01-01 11:29:47.643   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:29:47.651   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:29:47.866  1590  2080 I IntentFilterIntentOp: Verification 8 complete. Success:false. Failed hosts:lifechange.uz. [CONTEXT service_id=244 ]
+01-01 11:29:48.312   615   975 D ShortcutService: changing package: uz.lifechange.app userId=0
+01-01 11:29:48.427  1671  2687 I AiAiEcho: AppIndexer Package:[uz.lifechange.app] UserProfile:[0] Enabled:[true].
+01-01 11:29:48.428  1671  2687 I AiAiEcho: AppFetcherImplV2 updateApps package:[uz.lifechange.app], userId:[0], reason:[package is updated.].
+01-01 11:29:48.468  3071  3071 D TwaLauncher: Launching Trusted Web Activity.
+01-01 11:29:48.554   615  2014 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://lifechange.uz/... xflg=0x4 pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10216 (sr=102822691) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 11:29:48.558  1018  1078 V WindowManagerShell: Transition requested (#9): android.os.BinderProxy@dbed93a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=uz.lifechange.app/.LauncherActivity } baseActivity=ComponentInfo{uz.lifechange.app/uz.lifechange.app.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{uz.lifechange.app/uz.lifechange.app.LauncherActivity} numActivities=2 lastActiveTime=61102 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d4e59eb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{841348 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true isActivityStackTransparent=true lastNonFullscreenBounds=Rect(74, 160 - 246, 480) capturedLink=https://lifechange.uz/?app=android capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 320, 616) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 9 }
+01-01 11:29:48.963  1146  1146 D CarrierSvcBindHelper: onPackageAdded: uz.lifechange.app
+01-01 11:29:49.005  1146  1409 D ImsResolver: maybeAddedImsService, packageName: uz.lifechange.app
+01-01 11:29:49.005  1146  1409 V ImsResolver: searchForImsServices: package=uz.lifechange.app, users=[UserHandle{0}]
+01-01 11:29:49.011  1146  1146 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain uz.lifechange.app
+01-01 11:29:49.013  1146  1146 D CarrierSvcBindHelper: onPackageModified: uz.lifechange.app
+01-01 11:29:49.013  1146  1409 V ImsResolver: searchForImsServices: package=uz.lifechange.app, users=[UserHandle{0}]
+01-01 11:29:49.053   615   666 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://lifechange.uz/... flg=0x2810000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} with LAUNCH_MULTIPLE from uid 10160 (sr=82055489) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 11:29:49.072  1146  1409 D ImsResolver: maybeAddedImsService, packageName: uz.lifechange.app
+01-01 11:29:49.073  1146  1409 V ImsResolver: searchForImsServices: package=uz.lifechange.app, users=[UserHandle{0}]
+01-01 11:29:49.078  1146  1409 V ImsResolver: searchForImsServices: package=uz.lifechange.app, users=[UserHandle{0}]
+01-01 11:29:49.108  1146  1146 D SatelliteController: packageStateChanged: package:uz.lifechange.app DefaultSmsPackageName:com.google.android.apps.messaging
+01-01 11:29:49.382  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:49.383  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:49.400  2069  2488 D DefaultGoogleWallpaperPreferences: getDefaultRecentWallpapers -> had defaults, returning
+01-01 11:29:49.401  2069  2488 D DefaultGoogleWallpaperPreferences: getDefaultRecentWallpapers -> had defaults, returning
+01-01 11:29:50.199  1018  1078 V WindowManagerShell:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{102822691 u0 uz.lifechange.app/.LauncherActivity)/@0xf035592 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) epz=Point(320, 640) d=0 component=uz.lifechange.app/.LauncherActivity opt={t=CUSTOM enterResId=0 changeResId=0 exitResId=0 mUserId=0}}
+01-01 11:29:50.205  1018  1078 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{80679647 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xad76f1d sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) epz=Point(320, 640) d=-1->0 r=-1->0:-1 component=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity opt={t=CUSTOM enterResId=0 changeResId=0 exitResId=0 mUserId=0}},{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{102822691 u0 uz.lifechange.app/.LauncherActivity)/@0xf035592 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) epz=Point(320, 640) d=0 component=uz.lifechange.app/.LauncherActivity opt={t=CUSTOM enterResId=0 changeResId=0 exitResId=0 mUserId=0}}]}
+01-01 11:29:50.206  1018  1078 V WindowManagerShell: start default transition animation, info = {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{80679647 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xad76f1d sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) epz=Point(320, 640) d=-1->0 r=-1->0:-1 component=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity opt={t=CUSTOM enterResId=0 changeResId=0 exitResId=0 mUserId=0}},{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{102822691 u0 uz.lifechange.app/.LauncherActivity)/@0xf035592 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) epz=Point(320, 640) d=0 component=uz.lifechange.app/.LauncherActivity opt={t=CUSTOM enterResId=0 changeResId=0 exitResId=0 mUserId=0}}]}
+01-01 11:29:50.239   615   684 V WindowManager: Sent Transition (#9) createdAt=01-01 11:29:48.536 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=uz.lifechange.app/.LauncherActivity } baseActivity=ComponentInfo{uz.lifechange.app/uz.lifechange.app.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{uz.lifechange.app/uz.lifechange.app.LauncherActivity} numActivities=2 lastActiveTime=61102 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1943506 Task{62e6020 #8 type=standard A=10216:uz.lifechange.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{f891865 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true isActivityStackTransparent=true lastNonFullscreenBounds=Rect(74, 160 - 246, 480) capturedLink=https://lifechange.uz/?app=android capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 320, 616) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 9 }
+01-01 11:29:50.240   615   684 V WindowManager:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{102822691 u0 uz.lifechange.app/.LauncherActivity)/@0xf9e2e30 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) epz=Point(320, 640) d=0 component=uz.lifechange.app/.LauncherActivity opt={t=CUSTOM enterResId=0 changeResId=0 exitResId=0 mUserId=0}}
+01-01 11:29:50.679   615   747 D CoreBackPreview: Window{f1f739f u0 uz.lifechange.app/uz.lifechange.app.LauncherActivity}: Setting back callback null
+01-01 11:29:50.771  3071  3310 D ProfileInstaller: Installing profile for uz.lifechange.app
+01-01 11:29:50.962  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:50.962  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:51.232  1300  1319 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[uz.lifechange.app], user=UserHandle{0}
+01-01 11:29:51.411  1300  1319 D AlphabeticIndexCompat: computeSectionName: cs: LifeChange sectionName: L
+01-01 11:29:51.427  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:51.427  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:51.716  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:51.717  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:51.874  1031  1031 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: uz.lifechange.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-01 11:29:55.176   615   928 D WifiHealthMonitor: Miss current software build info from memory
+01-01 11:29:57.028  1590  2666 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package uz.lifechange.app [CONTEXT service_id=258 ]
+01-01 11:29:59.273  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:29:59.273  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:00.115  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:00.115  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:00.954  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:00.954  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:01.423  1274  1284 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.update.SoftwareUpdateController
+01-01 11:30:02.635  1274  3631 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.update.SoftwareUpdateController
+01-01 11:30:02.771  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:02.771  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:03.394  1274  1283 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.update.SoftwareUpdateController
+01-01 11:30:05.044   615   928 V WifiLastResortWatchdog: updateAvailableNetworks: size = 0
+01-01 11:30:05.045   615   928 V WifiLastResortWatchdog: mWatchdogFeatureEnabled: true
+01-01 11:30:05.045   615   928 V WifiLastResortWatchdog: mWatchdogAllowedToTrigger: true
+01-01 11:30:05.045   615   928 V WifiLastResortWatchdog: mRecentAvailableNetworks: 1
+01-01 11:30:05.045   615   928 V WifiLastResortWatchdog:  02:15:b2:00:00:01: "AndroidWifi" HasEverConnected: false, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}, Age: 3
+01-01 11:30:05.045   615   928 V WifiLastResortWatchdog: mSsidFailureCount:
+01-01 11:30:05.045   615   928 V WifiLastResortWatchdog: "AndroidWifi": 1, HasEverConnected: false, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}
+01-01 11:30:10.516  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:10.516  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:12.579   615  1787 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=uz.lifechange.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 11:30:12.918  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:12.918  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:13.658  3071  3075 W .lifechange.app: Cleared Reference was only reachable from finalizer (only reported once)
+01-01 11:30:18.625  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:18.625  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:19.487  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:19.487  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:20.551  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:20.551  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:25.400   615   761 D ActivityManager: freezing 3071 uz.lifechange.app
+01-01 11:30:26.645  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:26.679  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:35.619  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:35.619  1300  1300 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LifeChange
+01-01 11:30:38.894   615  2010 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=uz.lifechange.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 11:30:42.089   615  4395 E SettingsToPropertiesMapper: invalid flag name: software_pno_enabled
+01-01 11:30:44.871   615   928 V WifiLastResortWatchdog: updateAvailableNetworks: size = 0
+01-01 11:30:44.871   615   928 V WifiLastResortWatchdog: mWatchdogFeatureEnabled: true
+01-01 11:30:44.871   615   928 V WifiLastResortWatchdog: mWatchdogAllowedToTrigger: true
+01-01 11:30:44.871   615   928 V WifiLastResortWatchdog: mRecentAvailableNetworks: 1
+01-01 11:30:44.871   615   928 V WifiLastResortWatchdog:  02:15:b2:00:00:01: "AndroidWifi" HasEverConnected: false, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}, Age: 4
+01-01 11:30:44.871   615   928 V WifiLastResortWatchdog: mSsidFailureCount:
+01-01 11:30:44.871   615   928 V WifiLastResortWatchdog: "AndroidWifi": 1, HasEverConnected: false, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}
+01-01 11:30:51.858   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:30:52.003   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:30:52.438   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:30:52.478   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:30:52.495  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.495  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.495  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.495  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.495  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.495  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.524   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:30:52.554   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:30:52.737   615  4395 E SettingsToPropertiesMapper: invalid flag name: software_pno_enabled
+01-01 11:30:52.826   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:30:52.833   520   520 I WVCdm   : "soc_model": "Software",
+01-01 11:30:52.839  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.841  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.841  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.841  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.841  3101  3315 E cr_media: "soc_model": "Software",
+01-01 11:30:52.842  3101  3315 E cr_media: "soc_model": "Software",

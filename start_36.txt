@@ -1,0 +1,23 @@
+Starting: Intent { cmp=uz.lifechange.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: uz.lifechange.app/.LauncherActivity
+TotalTime: 1100
+WaitTime: 1105
+Complete
+Starting: Intent { cmp=uz.lifechange.app/.LauncherActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 0
+WaitTime: 491
+Complete
+Starting: Intent { cmp=uz.lifechange.app/.LauncherActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 0
+WaitTime: 53
+Complete
