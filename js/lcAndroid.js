@@ -12,7 +12,7 @@
   { const A = [...OFF].map(b => b + '_title'), sel = A.map(k => '[onclick*="\'' + k + '\'"],[data-stk="' + k + '"]').join(',');
     const st = document.createElement('style'); st.id = 'lcAppCss';
     st.textContent = '#tab-challenges .card:has(' + sel + '),' + sel + ',#tab-challenges details.lc-empty,#grp_office,#grp_money,#grp_crypto,#lcFltBar [data-f="health"],#lcFltBar [data-f="office"],'
-      + '#checkinModal,#petChkBtn,.pcard:has(#moodChart),#tab-expander,[onclick*="\'expander\'"],[onclick*="\'shop\'"],#parCats,#tab-clinics .clin-note,.clin-disc,.bk-promo,section:has(>.exp-hero .exp-img),.support-widget-btn[onclick*="crisisModal"]{display:none!important}';
+      + '#checkinModal,#petChkBtn,.pcard:has(#moodChart),#tab-expander,[onclick*="\'expander\'"],[onclick*="\'shop\'"],#parCats,#tab-clinics .clin-note,.clin-disc,#challengeModal .notice,.bk-promo,section:has(>.exp-hero .exp-img),.support-widget-btn[onclick*="crisisModal"]{display:none!important}';
     st.textContent += '#tab-clinics .par-hero{background-image:none!important;min-height:0!important;aspect-ratio:auto!important}'; // на картинке клиника и гантели
     document.head.appendChild(st); }
 
