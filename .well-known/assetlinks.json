@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "uz.lifechange.app",
       "sha256_cert_fingerprints": [
-        "65:43:9E:45:16:AE:12:8E:42:68:FA:7E:96:40:6F:8F:B8:20:E8:AB:03:D6:C4:D3:5F:AD:2C:15:4C:14:E8:CE"
+        "65:43:9E:45:16:AE:12:8E:42:68:FA:7E:96:40:6F:8F:B8:20:E8:AB:03:D6:C4:D3:5F:AD:2C:15:4C:14:E8:CE",
+        "D9:5C:5B:90:C8:F3:4A:E8:A1:AA:34:FB:E5:9B:8C:F5:BA:61:65:E6:E2:51:AC:06:74:6E:27:D8:24:87:0B:65"
       ]
     }
   }
