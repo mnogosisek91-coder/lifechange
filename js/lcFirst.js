@@ -68,7 +68,7 @@
 
   function goalStep(){
     const t = L();
-    screen('<h2>' + t.gh + '</h2><p class="lsp-sub">' + t.gs + '</p><div class="lcf-list">' + GOALS.map((g, i) => window.LC_ANDROID && g.ch === 'c3_title' ? '' : row(g.i, t.g[i], '', i)).join('') + '</div><button type="button" class="lsp-skip" data-look>' + t.look + '</button>');
+    screen('<h2>' + t.gh + '</h2><p class="lsp-sub">' + t.gs + '</p><div class="lcf-list">' + GOALS.map((g, i) => window.LC_ANDROID && /^(arm|chain|lotus)$/.test(g.i) ? '' : row(g.i, t.g[i], '', i)).join('') + '</div><button type="button" class="lsp-skip" data-look>' + t.look + '</button>');
     const pick = async (i, real) => {
       if(busy) return; const g = GOALS[i]; st.ch = g.ch; st.goal = 1; save();
       if(real) { user.goal = g.v; rpc('set_goal', { p_goal: g.v }).catch(() => {}); try { syncUI(); } catch(e) {} }

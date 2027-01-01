@@ -27,7 +27,7 @@
   const CAT = { all: ['Все', 'Hammasi', 'All'], hab: ['Привычки', 'Odatlar', 'Habits'], focus: ['Фокус и время', 'Diqqat va vaqt', 'Focus & time'], mind: ['Мышление', 'Fikrlash', 'Mindset'], money: ['Деньги', 'Pul', 'Money'], talk: ['Общение', 'Muloqot', 'People'], health: ['Здоровье', "Sog'liq", 'Health'], phil: ['Философия', 'Falsafa', 'Philosophy'] };
   const T = {
     h: ['📚 Книги', '📚 Kitoblar', '📚 Books'],
-    sub: ['Подборка лучших книг про дисциплину, привычки и рост. Покупай в Topar со скидкой 10% по нашему промокоду.', "Intizom, odatlar va o'sish haqidagi eng yaxshi kitoblar to'plami. Topar'dan promokodimiz bilan 10% chegirmada xarid qiling.", 'The best books on discipline, habits and growth. Buy them at Topar with 10% off using our promo code.'],
+    sub: window.LC_ANDROID ? ['Подборка лучших книг про дисциплину, привычки и рост.', "Intizom, odatlar va o'sish haqidagi eng yaxshi kitoblar to'plami.", 'The best books on discipline, habits and growth.'] : ['Подборка лучших книг про дисциплину, привычки и рост. Покупай в Topar со скидкой 10% по нашему промокоду.', "Intizom, odatlar va o'sish haqidagi eng yaxshi kitoblar to'plami. Topar'dan promokodimiz bilan 10% chegirmada xarid qiling.", 'The best books on discipline, habits and growth. Buy them at Topar with 10% off using our promo code.'],
     ph: ['Название книги или автор', 'Kitob nomi yoki muallif', 'Book title or author'],
     any: ['Искать «{q}» в Topar:', "«{q}»ni Topar'dan qidirish:", 'Search «{q}» at Topar:'],
     pick: ['Подборка LifeChange', "LifeChange to'plami", 'LifeChange picks'],

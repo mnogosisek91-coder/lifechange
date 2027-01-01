@@ -2460,7 +2460,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
         <div class="legal-note">Персональные данные пользователей (в том числе цели, привычки и обращения к специалисту) хранятся только в системе LifeChange и не публикуются и не раскрываются публично.</div>
     </footer>
 
-    <script src="js/lcAndroid.js?v=a18afe58"></script>
+    <script src="js/lcAndroid.js?v=6933ddcf"></script>
     <script src="js/main0.js?v=fa89196e"></script>
 <script src="js/supabase.js?v=a43eae34"></script>
 <script src="js/main1.js?v=08b2d830"></script>
@@ -3159,7 +3159,7 @@ function badgeHtml2(b, cur) {
   return `<div class="badge ${on ? 'on' : ''}"><div class="b-ico">${b.ico}</div><b>${b.t}</b><p>${b.d}</p><div class="b-bar"><i style="width:${pct}%"></i></div><small>${Math.min(cur, b.n)} / ${b.n}</small>${rew ? `<span class="b-rew">${on ? '✅ Получено' : '+' + String(rew).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ⚡'}</span>` : ''}</div>`;
 }
 renderBadges = function() {
-  const fin = Object.keys(CHALLENGES).filter(k => CHALLENGES[k].days && !(window.LC_ANDROID && /^(c3|r\d+)(s\d)?_title$/.test(k))).map(k => ({ id: 'ch_' + k, ico: '🎖️', t: `«${CHALLENGES[k].title}» пройден`, d: `${CHALLENGES[k].days} дней в челлендже`, m: 'ch:' + k, n: CHALLENGES[k].days, r: CHALLENGES[k].days * 10 }));
+  const fin = Object.keys(CHALLENGES).filter(k => CHALLENGES[k].days && !(window.lcAppClosed && lcAppClosed(k))).map(k => ({ id: 'ch_' + k, ico: '🎖️', t: `«${CHALLENGES[k].title}» пройден`, d: `${CHALLENGES[k].days} дней в челлендже`, m: 'ch:' + k, n: CHALLENGES[k].days, r: CHALLENGES[k].days * 10 }));
   document.getElementById('badgesGrid').innerHTML = BADGES.map(b => badgeHtml2(b, metric(b.m))).join('');
   document.getElementById('badgesChall').innerHTML = fin.map(b => badgeHtml2(b, metric(b.m))).join('');
   const all = [...BADGES, ...fin];
@@ -3771,6 +3771,11 @@ window.lcTourMaybe = function(force) {
       r: [['Challenges for your goal', 'sport, reading, languages, quitting bad habits'], ['Start for free', 'the first stage of any challenge'], ['Real prizes', 'merch, books, partner discounts']],
       go: 'Start: sign in in 10 seconds', via: 'with Google or Telegram', skip: 'Look around first' }
   };
+  if(window.LC_ANDROID) { // в приложении нет призов за искры и спорта
+    T.ru.sub = 'Выполняй челленджи, сдавай отчёты и расти своего дракона.'; T.ru.r[0][1] = 'дисциплина, чтение, языки, речь'; T.ru.r[2] = ['Дракон и игра', 'растут вместе с тобой'];
+    T.uz.sub = "Chellenjlarni bajar, hisobot topshir va ajdahongni o'stir."; T.uz.r[0][1] = 'intizom, kitob, tillar, nutq'; T.uz.r[2] = ["Ajdaho va o'yin", "sen bilan birga o'sadi"];
+    T.en.sub = 'Complete challenges, send reports and grow your dragon.'; T.en.r[0][1] = 'discipline, reading, languages, speech'; T.en.r[2] = ['A dragon and a game', 'grow along with you'];
+  }
   const L = () => { try { if(window.UI_EN) return T.en; return T[currentLang] || T.ru; } catch(e) { return T.ru; } };
   const KEY = 'lc_welcome_seen';
   const SV = (id, n) => '<svg width="' + n + '" height="' + n + '" aria-hidden="true"><use href="#' + id + '"/></svg>';
@@ -4792,7 +4797,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
 <script id="lcClick" src="js/lcClick.js?v=10d4d8d9"></script>
 <script id="lcPayUi" src="js/lcPayUi.js?v=032c5133"></script>
 <script id="lcAdmin" src="js/lcAdmin.js?v=b59cad1b"></script>
-<script id="lcBooks" src="js/lcBooks.js?v=38a7b9ea"></script>
+<script id="lcBooks" src="js/lcBooks.js?v=36f01d8e"></script>
 <script id="lcAvatar" src="js/lcAvatar.js?v=fee325f7"></script>
 <script id="lcFeed" src="js/lcFeed.js?v=85c85341"></script>
 <script id="lcFreeLine">
@@ -4857,6 +4862,7 @@ textarea::placeholder,input::placeholder{font-size:16px;line-height:1.5;opacity:
     uz: { all: 'Barchasi', health: 'Salomatlik', dev: 'Rivojlanish', work: 'Ish va pul', office: 'Wellness' },
     en: { all: 'All', health: 'Health', dev: 'Growth', work: 'Work & money', office: 'Wellness' }
   };
+  if(window.LC_ANDROID) { T.ru.work = 'Работа'; T.uz.work = 'Ish'; T.en.work = 'Work'; }
   const ORDER = ['all', 'office', 'health', 'dev', 'work'];
   // «Wellness»: группа «Wellness в офисе» целиком + подходящие офису челленджи из других групп
   const OFFICE = new Set(['c23_title', 'c14_title', 'c28_title', 'c35_title', 'c36_title', 'c33_title', 'c42_title', 'c38_title', 'c9_title', 'c7_title', 'c32_title', 'c41_title']);
@@ -5839,7 +5845,7 @@ try{Object.assign(UZ_EXACT,{"Первый полив": "Birinchi sug'orish", "П
 <script>try{Object.assign(UZ_EXACT,{"Попытка 1 из 8": "1-urinish, 8 tadan", "Попытка 2 из 8": "2-urinish, 8 tadan", "Попытка 3 из 8": "3-urinish, 8 tadan", "Попытка 4 из 8": "4-urinish, 8 tadan", "Попытка 5 из 8": "5-urinish, 8 tadan", "Попытка 6 из 8": "6-urinish, 8 tadan", "Попытка 7 из 8: поле больше!": "7-urinish, 8 tadan: maydon kattaroq!", "Последняя попытка 8 из 8: самая сложная!": "Oxirgi urinish, 8 tadan 8-si: eng qiyin!", "Дневной лимит капель достигнут. Приходи завтра!": "Kunlik tomchi limiti to'ldi. Ertaga keling!"});Object.assign(EN_EXACT,{"Попытка 1 из 8": "Attempt 1 of 8", "Попытка 2 из 8": "Attempt 2 of 8", "Попытка 3 из 8": "Attempt 3 of 8", "Попытка 4 из 8": "Attempt 4 of 8", "Попытка 5 из 8": "Attempt 5 of 8", "Попытка 6 из 8": "Attempt 6 of 8", "Попытка 7 из 8: поле больше!": "Attempt 7 of 8: bigger board!", "Последняя попытка 8 из 8: самая сложная!": "Final attempt 8 of 8: the hardest one!", "Дневной лимит капель достигнут. Приходи завтра!": "Daily drop limit reached. Come back tomorrow!"});if(typeof refreshLang==='function')refreshLang();}catch(e){}</script>
 <script>try{Object.assign(UZ_EXACT,{"🌳 Дерево выросло!": "🌳 Daraxt o'sdi!", "Твоё дерево выросло до нового этапа!": "Daraxting yangi bosqichga o'sdi!"});Object.assign(EN_EXACT,{"🌳 Дерево выросло!": "🌳 Your tree has grown!", "Твоё дерево выросло до нового этапа!": "Your tree has reached a new stage!"});if(typeof refreshLang==='function')refreshLang();}catch(e){}</script>
 <script id="lcM3I18n">try{Object.assign(UZ_EXACT,{"Собери искры": "Uchqunlarni yig'", "Ходов:": "Yurishlar:", "Ещё раз": "Yana bir marta", "К дереву": "Daraxtga", "Капли для дерева:": "Daraxt uchun tomchilar:", "Победа!": "G'alaba!", "Ходы закончились": "Yurishlar tugadi", "Собери нужное число искр за отведённые ходы. Четыре в ряд дают золотую искру, пять в ряд дают вспышку, угол из пяти даёт бомбу.": "Belgilangan yurishlarda kerakli miqdordagi uchqunni yig'. To'rttasi qatorda oltin uchqun, beshtasi qatorda chaqnash, burchakda beshtasi bomba beradi.", "/ 12": "/ 12"});Object.assign(EN_EXACT,{"Собери искры": "Collect Sparks", "Ходов:": "Moves:", "Ещё раз": "Play again", "К дереву": "To the tree", "Капли для дерева:": "Drops for the tree:", "Победа!": "Victory!", "Ходы закончились": "Out of moves", "Собери нужное число искр за отведённые ходы. Четыре в ряд дают золотую искру, пять в ряд дают вспышку, угол из пяти даёт бомбу.": "Collect the required number of sparks within the move limit. Four in a row make a golden spark, five in a row make a flash, an L or T of five makes a bomb.", "/ 12": "/ 12"});if(typeof refreshLang==="function")refreshLang();}catch(e){}</script>
-<script id="lcNew11" src="js/lcNew11.js?v=63c4e59f"></script>
+<script id="lcNew11" src="js/lcNew11.js?v=3592cec2"></script>
 <script id="lcNew45" src="js/lcNew45.js?v=99a94ba6"></script>
 <script id="lcNew46" src="js/lcNew46.js?v=43337307"></script>
 <script id="lcNew47" src="js/lcNew47.js?v=6b3c2e54"></script>
@@ -6239,6 +6245,7 @@ async function dropChallenge(k) {
   function addTr(ru, uz, en){ if(!ru) return; try { if(uz && uz !== ru) UZ_EXACT[ru] = uz; } catch(e) {} try { if(en && window.EN_EXACT && en !== ru) window.EN_EXACT[ru] = en; } catch(e) {} }
   function register(list){
     list.forEach(d => {
+      if(window.lcAppClosed && lcAppClosed(d.base)) return; // Android: челлендж закрыт (js/lcAndroid.js)
       const k = d.key; ST[k] = d; (BY[d.base] = BY[d.base] || [null, null])[d.st - 2] = k;
       const base = CHALLENGES[d.base] || {};
       let tasks;
@@ -6781,7 +6788,7 @@ Object.assign(UZ_EXACT, { 'Войти или создать профиль по 
 try { if(window.EN_EXACT) Object.assign(window.EN_EXACT, { 'Войти или создать профиль по почте': 'Sign in or sign up by email',
   'Какой будет результат': 'What results to expect', 'Сертификат в конце': 'Certificate at the end', '⚙️ Настройки челленджа': '⚙️ Challenge settings', 'Отметь 3 задания, приложи фото или видео и отправь отчёт.': 'Tick 3 tasks, attach a photo or video and send your report.', 'Отметь 3 задания и отправь отчёт. Фото или видео по желанию.': 'Tick 3 tasks and send your report. A photo or video is optional.' }); } catch(e) {}
 </script>
-<script id="lcFirstJs" src="js/lcFirst.js?v=3a8aa9fb"></script>
+<script id="lcFirstJs" src="js/lcFirst.js?v=becf4a77"></script>
 <script>window.lcAndroidEnd && lcAndroidEnd()</script>
 </body>
 </html>
