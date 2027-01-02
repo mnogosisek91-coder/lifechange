@@ -2,8 +2,9 @@
 -- Новой валюты нет: искра одна, здесь только подсчёт. Пока spark_epoch_cfg.live = false, на сайте ничего не показывается.
 -- Включить, когда Султан утвердит пороги: update public.spark_epoch_cfg set live = true;
 begin;
-create table if not exists public.spark_epochs (n int primary key, upto bigint, pct int not null check (pct between 1 and 100));
-insert into public.spark_epochs (n, upto, pct) values (1, 1000000, 100), (2, 3000000, 75), (3, 6000000, 50), (4, null, 25) on conflict (n) do nothing;
+create table if not exists public.spark_epochs (n int primary key, upto bigint, pct int not null check (pct between 1 and 100), pub boolean not null default false);   -- pub: порог и награда объявлены людям
+-- план Султана от 02.01.2027: потолок 50 млн. Людям объявлена только Первая эпоха, остальное до объявления (pub = true) можно менять
+insert into public.spark_epochs (n, upto, pct, pub) values (1, 250000, 100, true), (2, 5000000, 75, false), (3, 20000000, 50, false), (4, 50000000, 25, false) on conflict (n) do nothing;
 create table if not exists public.spark_epoch_cfg (id int primary key default 1 check (id = 1), live boolean not null default false,
   mined bigint not null default 0, burned bigint not null default 0, miners int not null default 0, at timestamptz not null default 'epoch',
   ep int not null default 1);   -- эпоха только растёт: отклонённый отчёт не вернёт её назад
@@ -23,7 +24,7 @@ begin
          count(distinct l.user_id) filter (where l.kind = 'report')
     into m, b, w from public.ledger l join public.profiles p on p.id = l.user_id and not p.is_admin where l.kind in ('report', 'reject') or l.points < 0;
   update public.spark_epoch_cfg set mined = greatest(m, 0), burned = b, miners = w,
-    ep = greatest(ep, (select min(n) from public.spark_epochs where upto is null or upto > m)) where id = 1;
+    ep = greatest(ep, coalesce((select min(n) from public.spark_epochs where upto is null or upto > m), ep)) where id = 1;
 end $$;
 
 create or replace function public.epoch_get() returns jsonb
@@ -34,7 +35,7 @@ begin
   select * into c from public.spark_epoch_cfg where id = 1;
   if not c.live and not coalesce((select is_admin from public.profiles where id = u), false) then return null; end if;
   return jsonb_build_object('live', c.live, 'mined', c.mined, 'burned', c.burned, 'miners', c.miners, 'ep', c.ep,
-    'list', (select jsonb_agg(jsonb_build_object('n', n, 'upto', upto, 'pct', pct) order by n) from public.spark_epochs),
+    'list', (select jsonb_agg(jsonb_build_object('n', n, 'upto', case when pub or n <= c.ep then upto end, 'pct', case when pub or n <= c.ep then pct else 0 end) order by n) from public.spark_epochs),
     'me', case when u is not null then (select jsonb_build_object('mined', greatest(coalesce(sum(points), 0), 0), 'reps', count(*) filter (where kind = 'report'),
              'since', min((created_at at time zone 'Asia/Tashkent')::date) filter (where kind = 'report')) from public.ledger where user_id = u and kind in ('report', 'reject')) end);
 end $$;
