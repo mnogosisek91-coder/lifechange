@@ -81,11 +81,13 @@
     const f = v.el.querySelector('.ct-f');
     const buttons = () => {
       v.form = false; v.el.classList.remove('name');
-      f.innerHTML = '<div class="ct-btns"><button type="button" class="btn btn-gold" disabled>' + esc(t.sh) + '</button><button type="button" class="btn btn-outline" disabled>' + esc(t.dl) + '</button></div>';
+      const W = window.lcWalk && !priv(c.k) && lcWalk.ready() ? window.lcWalk : null; v.el.classList.toggle('wk', !!W);   // «По моим следам» (js/lcWalk.js)
+      f.innerHTML = (W ? W.plate(c.no) : '') + '<div class="ct-btns"><button type="button" class="btn btn-gold" disabled>' + esc(W ? W.call() : t.sh) + '</button><button type="button" class="btn btn-outline" disabled>' + esc(t.dl) + '</button></div>';
       const [sh, dl] = f.querySelectorAll('.btn'), fn = 'lifechange-sertifikat-' + String(c.no).padStart(6, '0') + '.png';
       const save = () => { const a = document.createElement('a'); a.href = v.url; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); };
       dl.onclick = save;
       sh.onclick = async () => { const file = new File([v.blob], fn, { type: 'image/png' });
+        if(W) { W.share(c, file); return; }
         if(navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: t.txt + ': https://lifechange.uz/sertifikat/?c=' + link(c) }); } catch(e) { if(!e || e.name !== 'AbortError') save(); } } else save(); };
       paint(v, data(c));
     };
@@ -153,7 +155,7 @@
     el.innerHTML = '<h4>' + esc(t.shelf) + (certs.length ? ' <span class="note">' + certs.length + '</span>' : '') + '</h4>' +
       (certs.length || act.length ? '<div class="ct-row">' + certs.map(c => '<button type="button" class="ct-it" onclick="lcCertOpen(' + c.no + ')">' + pic(c.t, 1, c.d) + '<span class="ct-t">' + esc(title(c.k, c.t) || name(c.k)) + '</span><span class="ct-s">' + esc(t.lv[c.t]) + '</span></button>').join('') +
         act.map(k => { const N = daysOf(k), n = rep(k); return '<button type="button" class="ct-it off" onclick="lcCertTap(\'' + k + '\')">' + pic(D.tier(N), n / N * .85) + '<span class="ct-t">' + esc(name(k)) + '</span><span class="ct-s">' + esc(t.of(n, N)) + '</span></button>'; }).join('') + '</div>'
-      : '<div class="ct-none">' + pic('b', 0) + '<div><p class="note" style="margin:0 0 10px">' + esc(t.empty) + '</p><button type="button" class="btn btn-gold" style="width:auto" onclick="switchTab(\'challenges\')">' + esc(t.first) + '</button></div></div>');
+      : '<div class="ct-none">' + pic('b', 0) + '<div><p class="note" style="margin:0 0 10px">' + esc(t.empty) + '</p><button type="button" class="btn btn-gold" style="width:auto" onclick="switchTab(\'challenges\')">' + esc(t.first) + '</button></div></div>') + (window.lcWalk && certs.some(c => !priv(c.k)) ? lcWalk.plate() : '');
   }
 
   // ---------- выдача: ждём, пока закроются поздравления и другие окна ----------
@@ -187,5 +189,5 @@
   { const _l = window.setLang; if(typeof _l === 'function') window.setLang = function(){ const r = _l.apply(this, arguments); relang(); return r; }; }
   document.addEventListener('toggle', e => { if(e.target && e.target.classList && e.target.classList.contains('grp') && e.target.open) hints(); }, true);
   setInterval(hints, 3000);
-  window.__lcCert = { sync, state: () => S, title, titles: () => { const o = {}; Object.keys(CHALLENGES).forEach(k => { o[k] = daysOf(k); }); return o; } };
+  window.__lcCert = { sync, shelf, link, state: () => S, title, demo: (c, name) => { S = { name, certs: [c] }; openCert(c); }, titles: () => { const o = {}; Object.keys(CHALLENGES).forEach(k => { o[k] = daysOf(k); }); return o; } };
 })();

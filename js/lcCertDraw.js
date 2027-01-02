@@ -63,5 +63,5 @@ window.lcCertDraw = (function(){
     { const y = col[4]; x.save(); x.shadowColor = 'rgba(255,255,255,.35)'; x.shadowOffsetY = S; x.fillStyle = col[3]; x.font = '700 38px LCm, sans-serif'; x.fillText(String(c.d), M, y - 14); x.font = '700 12px LCm, sans-serif'; spaced(x, t.day(c.d), M, y + 6, 2); x.restore(); }
     return cv;
   }
-  return { draw, tier, thumb: t => DIR + F[t + '-th'], T };
+  return { draw, fonts, tier, thumb: t => DIR + F[t + '-th'], T };
 })();
