@@ -135,7 +135,7 @@
     [/^👑 Тебе месяц PRO$/, () => ['👑 Sizga bir oylik PRO', "Izingizdan uch kishi oxirigacha yetdi. PRO 30 kunga yoqildi."]]];
   try { const _m = window.mergeNotifs; window.mergeNotifs = function(){ try { USER_NOTIFS.forEach(o => { if(o.title_uz) return; for(const [r, f] of M) { const m = r.exec(o.title || ''); if(m) { const z = f(m[1], String(o.text || '').match(/\d+/g) || [], m[2], o.text || ''); o.title_uz = (m[1] ? '👣 ' : '') + z[0]; o.text_uz = z[1]; break; } } }); } catch(e) {} return _m.apply(this, arguments); }; } catch(e) {}
 
-  window.lcWalk = { ready, plate, open, share, call: () => TR().call };
+  window.lcWalk = { css: st.textContent, img: IMG, ready, plate, open, share, call: () => TR().call };
 
   // ---------- пример: /?sled=demo ----------
   try { if(new URLSearchParams(location.search).get('sled') === 'demo') {
