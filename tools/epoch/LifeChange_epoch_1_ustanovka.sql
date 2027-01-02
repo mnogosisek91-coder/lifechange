@@ -4,7 +4,7 @@
 begin;
 create table if not exists public.spark_epochs (n int primary key, upto bigint, pct int not null check (pct between 1 and 100), pub boolean not null default false);   -- pub: порог и награда объявлены людям
 -- план Султана от 02.01.2027: потолок 50 млн. Людям объявлена только Первая эпоха, остальное до объявления (pub = true) можно менять
-insert into public.spark_epochs (n, upto, pct, pub) values (1, 250000, 100, true), (2, 5000000, 75, false), (3, 20000000, 50, false), (4, 50000000, 25, false) on conflict (n) do nothing;
+insert into public.spark_epochs (n, upto, pct, pub) values (1, 500000, 100, true), (2, 5000000, 75, false), (3, 20000000, 50, false), (4, 50000000, 25, false) on conflict (n) do nothing;
 create table if not exists public.spark_epoch_cfg (id int primary key default 1 check (id = 1), live boolean not null default false,
   mined bigint not null default 0, burned bigint not null default 0, miners int not null default 0, at timestamptz not null default 'epoch',
   ep int not null default 1);   -- эпоха только растёт: отклонённый отчёт не вернёт её назад
